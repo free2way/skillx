@@ -1,0 +1,303 @@
+.vnote,
+.vversion,
+.vcontrols,
+.vversion span,
+.vnote span,
+.vbusy,
+.vendorTile .cardtitles b,
+.sourceCompare,
+.vbrand,
+.vcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.vnote {
+  background: linear-gradient(
+    110deg,
+    var(--light),
+    color-mix(in srgb, var(--light) 30%, var(--panel))
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--edge));
+  color: var(--accent);
+  padding: 17px 21px;
+  border-radius: 15px;
+  margin-bottom: 21px;
+  gap: 14px;
+}
+.vnote small,
+.vbrowse small,
+.vdiff small {
+  display: block;
+  margin-top: 3px;
+}
+.vnote small {
+  color: var(--sub);
+}
+.vnote span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.vendorTile {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 20px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vendorTile.enabled {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--edge));
+}
+.vbrand {
+  border-radius: 13px;
+  width: 45px;
+  height: 45px;
+  justify-content: center;
+  background: white;
+  border: 1px solid #e8eceb;
+  flex: none;
+}
+.vbrand img {
+  width: 27px;
+  height: 27px;
+}
+.vbrand.openai,
+.vbrand.cursor,
+.vbrand.vercel-labs {
+  background: #161d1c;
+  border-color: transparent;
+}
+.vbrand.openai img,
+.vbrand.cursor img,
+.vbrand.vercel-labs img {
+  filter: invert(1);
+}
+.vbrand.anthropics {
+  background: #f6e6d7;
+  border-color: transparent;
+}
+.vendorTile .cardtitles b {
+  font-size: 16px;
+  gap: 5px;
+}
+.vendorTile .cardtitles svg,
+.vbusy,
+.vversion span {
+  color: var(--accent);
+}
+.vendorTile .cardtitles a {
+  font-size: 11.5px;
+  display: block;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+.vendorTile .cardtitles a:hover,
+.vbrowse a:hover {
+  color: var(--accent);
+}
+.vendorTile .cardtitles a svg {
+  vertical-align: middle;
+  color: inherit;
+}
+.vcount {
+  font-size: 12px;
+  color: var(--sub);
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.vendorTile .descr {
+  margin: 12px 0 2px;
+  min-height: 2.7em;
+}
+.vversion {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 32px;
+}
+.vversion a {
+  margin-right: auto;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.vversion span {
+  gap: 3px;
+}
+.vcontrols {
+  border-top: 1px solid var(--edge);
+  margin-top: 9px;
+  padding-top: 13px;
+  font-size: 12px;
+  gap: 4px;
+}
+.vcontrols .link {
+  margin-right: auto;
+  font-size: 12px;
+  gap: 1px;
+}
+.vcontrols .bare,
+.vversion .bare {
+  width: 26px;
+  height: 26px;
+}
+.vcontrols .smalladd {
+  padding: 6px 10px;
+}
+.vfoot {
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.vbrowse {
+  max-height: 45vh;
+  overflow: auto;
+}
+.vbrowse a,
+.vdiff {
+  display: flex;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  gap: 9px;
+  border-bottom: 1px solid var(--edge);
+  padding: 13px 2px;
+  overflow-wrap: anywhere;
+}
+.vbrowse a > div,
+.vdiff small {
+  flex: 1;
+}
+.vbrowse .tag {
+  flex: none;
+}
+.vdiff {
+  display: block;
+}
+.matrixBox {
+  display: grid;
+  gap: 10px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.matrix > div {
+  background: var(--soft);
+  text-align: center;
+  border-radius: 9px;
+  padding: 9px 3px;
+  font-size: 12px;
+}
+.matrix small {
+  display: block;
+  margin-top: 4px;
+}
+.ok {
+  color: var(--accent);
+}
+.warn {
+  color: var(--sub);
+}
+.sourceCompare {
+  flex-wrap: wrap;
+}
+.sourceCompare button {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sourceCompare button.chosen {
+  background: var(--light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.original {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--sub);
+}
+.original summary {
+  cursor: pointer;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.vcaption {
+  font-size: 12px;
+  color: var(--sub);
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.vcaption button {
+  color: var(--accent);
+  font-weight: 550;
+}
+.skill .tag.flag {
+  font-size: 11px;
+  padding: 3px 6px;
+}
+.skill .tag.standard {
+  color: var(--accent);
+  background: var(--light);
+}
+.skill .tag.variants {
+  color: var(--accent);
+  font-weight: 600;
+}
+.cardfoot {
+  flex-wrap: wrap;
+}
+@media (min-width: 1151px) and (max-width: 1260px) {
+  .vendorTile {
+    padding: 16px 13px;
+  }
+  .vendorTile .cardhead {
+    gap: 7px;
+  }
+  .vendorTile .cardtitles b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .vendors .heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .vnote span {
+    display: none;
+  }
+  .matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-height: 900px) {
+  aside nav button {
+    height: 36px;
+  }
+  aside .section:not(:first-child) {
+    margin-top: 10px;
+    padding-top: 14px;
+  }
+  aside .brand {
+    margin-top: 20px;
+  }
+}
+
+.vendorTile .cardtitles b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sourceCompare button {
+  transition: none;
+}

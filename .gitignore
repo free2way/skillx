@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.sqlite*
+._*
+*.dmg
+skillX-*.zip
+skillX-*-SHA256.txt
+.venv/
+.env*
+build/
+dist/

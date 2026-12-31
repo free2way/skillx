@@ -1,0 +1,4642 @@
+[
+ {
+  "name": "17track",
+  "title": "17TRACK",
+  "url": "https://agents.17track.net/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "17track",
+  "extra": false
+ },
+ {
+  "name": "3dstudio",
+  "title": "3Dstudio.co AI Render Studio",
+  "url": "https://app.3dstudio.co/api/mcp/auth",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "3dstudio",
+  "extra": false
+ },
+ {
+  "name": "3gpp-scout",
+  "title": "3GPP Scout",
+  "url": "https://api.3gppscout.com/mcp/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "3gpp-scout",
+  "extra": false
+ },
+ {
+  "name": "a-versus-b",
+  "title": "A Versus B",
+  "url": "https://www.aversusb.net/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "a-versus-b",
+  "extra": false
+ },
+ {
+  "name": "acquisity",
+  "title": "Acquisity",
+  "url": "https://api.acquisity.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "acquisity",
+  "extra": false
+ },
+ {
+  "name": "admoji",
+  "title": "Admoji",
+  "url": "https://connect.admoji.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "admoji",
+  "extra": false
+ },
+ {
+  "name": "adplug",
+  "title": "AdPlug",
+  "url": "https://api.adplug.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "adplug",
+  "extra": false
+ },
+ {
+  "name": "adrenalinelist",
+  "title": "Adrenaline List",
+  "url": "https://mcp.adrenalinelist.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "adrenalinelist",
+  "extra": false
+ },
+ {
+  "name": "affogato-ai",
+  "title": "Affogato AI",
+  "url": "https://api.affogato.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "affogato-ai",
+  "extra": false
+ },
+ {
+  "name": "agentline",
+  "title": "AgentLine",
+  "url": "https://api.agentline.cloud/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "agentline",
+  "extra": false
+ },
+ {
+  "name": "agentmash",
+  "title": "AgentMash",
+  "url": "https://agentmash.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "agentmash",
+  "extra": false
+ },
+ {
+  "name": "agile-growth-labs",
+  "title": "Agile Growth Labs",
+  "url": "https://connect.agilegrowthlabs.com/discovery",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "agile-growth-labs",
+  "extra": false
+ },
+ {
+  "name": "ahrefs",
+  "title": "Ahrefs",
+  "url": "https://api.ahrefs.com/mcp/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ahrefs",
+  "extra": false
+ },
+ {
+  "name": "aiapply",
+  "title": "AiApply",
+  "url": "https://aiapply.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "aiapply",
+  "extra": false
+ },
+ {
+  "name": "airtasker",
+  "title": "Airtasker",
+  "url": "https://mcp.airtasker.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "airtasker",
+  "extra": false
+ },
+ {
+  "name": "ajel",
+  "title": "Ajel",
+  "url": "https://mcp.ajel.sa/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ajel",
+  "extra": false
+ },
+ {
+  "name": "alchemy",
+  "title": "Alchemy",
+  "url": "https://mcp.alchemy.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "alchemy",
+  "extra": false
+ },
+ {
+  "name": "alfredcamera",
+  "title": "AlfredCamera",
+  "url": "https://service.mcp.alfredcamera.cloud/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "alfredcamera",
+  "extra": false
+ },
+ {
+  "name": "ambrook",
+  "title": "Ambrook",
+  "url": "https://api.ambrook.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ambrook",
+  "extra": false
+ },
+ {
+  "name": "amplemarket",
+  "title": "Amplemarket",
+  "url": "https://mcp.amplemarket.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "amplemarket",
+  "extra": false
+ },
+ {
+  "name": "anydo",
+  "title": "Any.do",
+  "url": "https://mcp.any.do/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "anydo",
+  "extra": false
+ },
+ {
+  "name": "apero",
+  "title": "Apero",
+  "url": "https://api.aperoreserve.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "apero",
+  "extra": false
+ },
+ {
+  "name": "apitally",
+  "title": "Apitally",
+  "url": "https://mcp.apitally.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "apitally",
+  "extra": false
+ },
+ {
+  "name": "apogee",
+  "title": "Apogee",
+  "url": "https://app.apogee.ad/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "apogee",
+  "extra": false
+ },
+ {
+  "name": "arfiti",
+  "title": "Arfiti",
+  "url": "https://mcp.arfiti.com/streamable/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "arfiti",
+  "extra": false
+ },
+ {
+  "name": "armorial",
+  "title": "Armorial",
+  "url": "https://mcp.armorial.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "armorial",
+  "extra": false
+ },
+ {
+  "name": "artificial-analysis",
+  "title": "Artificial Analysis",
+  "url": "https://mcp.artificialanalysis.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "artificial-analysis",
+  "extra": false
+ },
+ {
+  "name": "artisthub24",
+  "title": "artisthub24",
+  "url": "https://artisthub24.com/api/claude-connector/mcp.php",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "artisthub24",
+  "extra": false
+ },
+ {
+  "name": "artlist",
+  "title": "Artlist",
+  "url": "https://mcp.artlist.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "artlist",
+  "extra": false
+ },
+ {
+  "name": "ashby",
+  "title": "Ashby",
+  "url": "https://mcp.ashbyhq.com/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ashby",
+  "extra": false
+ },
+ {
+  "name": "asinrating",
+  "title": "ASINRating",
+  "url": "https://asinrating.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "asinrating",
+  "extra": false
+ },
+ {
+  "name": "askedith",
+  "title": "AskEdith",
+  "url": "https://mcp.askedith.org/grok/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "askedith",
+  "extra": false
+ },
+ {
+  "name": "assemblyai",
+  "title": "AssemblyAI",
+  "url": "https://mcp.assemblyai.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "assemblyai",
+  "extra": false
+ },
+ {
+  "name": "assignpoint",
+  "title": "AssignPoint",
+  "url": "https://app.assignpoint.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "assignpoint",
+  "extra": false
+ },
+ {
+  "name": "astorie",
+  "title": "Astorie",
+  "url": "https://astorie.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "astorie",
+  "extra": false
+ },
+ {
+  "name": "attio",
+  "title": "Attio",
+  "url": "https://mcp.attio.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "attio",
+  "extra": false
+ },
+ {
+  "name": "auction-scout",
+  "title": "Auction Scout",
+  "url": "https://portal-api.auctionscout.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "auction-scout",
+  "extra": false
+ },
+ {
+  "name": "axiom",
+  "title": "Axiom",
+  "url": "https://mcp.axiom.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "axiom",
+  "extra": false
+ },
+ {
+  "name": "badonion",
+  "title": "BadOnion",
+  "url": "https://badonion.co.kr/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "badonion",
+  "extra": false
+ },
+ {
+  "name": "beacons",
+  "title": "Beacons",
+  "url": "https://beacons.ai/api/v001/creator/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "beacons",
+  "extra": false
+ },
+ {
+  "name": "beagle-401k",
+  "title": "Beagle 401(k)",
+  "url": "https://mcp.meetbeagle.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "beagle-401k",
+  "extra": false
+ },
+ {
+  "name": "beehiiv",
+  "title": "beehiiv",
+  "url": "https://mcp.beehiiv.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "beehiiv",
+  "extra": false
+ },
+ {
+  "name": "befit",
+  "title": "Befit",
+  "url": "https://mcp.appbefit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "befit",
+  "extra": false
+ },
+ {
+  "name": "bigcommerce",
+  "title": "BigCommerce",
+  "url": "https://api.bigcommerce.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bigcommerce",
+  "extra": false
+ },
+ {
+  "name": "biking-network-routes",
+  "title": "Biking Network",
+  "url": "https://biking.network/mcp/routes",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "biking-network",
+  "extra": false
+ },
+ {
+  "name": "biking-network-races",
+  "title": "Biking Network",
+  "url": "https://biking.network/mcp/races",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "biking-network",
+  "extra": false
+ },
+ {
+  "name": "biking-network-bikes",
+  "title": "Biking Network",
+  "url": "https://biking.network/mcp/bikes",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "biking-network",
+  "extra": false
+ },
+ {
+  "name": "bilance",
+  "title": "Bilance",
+  "url": "https://mcp.bilanceapp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bilance",
+  "extra": false
+ },
+ {
+  "name": "bill",
+  "title": "BILL",
+  "url": "https://gateway.prod.bill.com/ai-mcp-server/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bill",
+  "extra": false
+ },
+ {
+  "name": "binance",
+  "title": "Binance",
+  "url": "https://mcp.binance.com/mcp_server/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "binance",
+  "extra": false
+ },
+ {
+  "name": "bitget",
+  "title": "Bitget",
+  "url": "https://agent.bitget.com/mcp/cursor",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bitget",
+  "extra": false
+ },
+ {
+  "name": "bitly",
+  "title": "Bitly",
+  "url": "https://api-ssl.bitly.com/v4/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bitly",
+  "extra": false
+ },
+ {
+  "name": "blogr",
+  "title": "blogr",
+  "url": "https://blogr.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "blogr",
+  "extra": false
+ },
+ {
+  "name": "blotato",
+  "title": "Blotato",
+  "url": "https://mcp.blotato.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "blotato",
+  "extra": false
+ },
+ {
+  "name": "blueprint-by-sourcy",
+  "title": "Blueprint by Sourcy",
+  "url": "https://mcp.blueprintbysourcy.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "blueprint-by-sourcy",
+  "extra": false
+ },
+ {
+  "name": "bonez",
+  "title": "Bonez",
+  "url": "https://gateway.bonez.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bonez",
+  "extra": false
+ },
+ {
+  "name": "boom-pay",
+  "title": "Boom Pay",
+  "url": "https://mcp.boompay.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "boom-pay",
+  "extra": false
+ },
+ {
+  "name": "bots-incorporated",
+  "title": "Bots Incorporated",
+  "url": "https://botsincorporated.com/mall/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "bots-incorporated",
+  "extra": false
+ },
+ {
+  "name": "brain-memory",
+  "title": "Brain Memory",
+  "url": "https://mcp.brainmemory.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "brain-memory",
+  "extra": false
+ },
+ {
+  "name": "brevo",
+  "title": "Brevo",
+  "url": "https://mcp.brevo.com/v1/brevo/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "brevo",
+  "extra": true
+ },
+ {
+  "name": "brex",
+  "title": "Brex",
+  "url": "https://api.brex.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "brex",
+  "extra": false
+ },
+ {
+  "name": "brightturn",
+  "title": "brightturn",
+  "url": "https://brightturn.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "brightturn",
+  "extra": false
+ },
+ {
+  "name": "buffer",
+  "title": "Buffer",
+  "url": "https://mcp.buffer.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "buffer",
+  "extra": false
+ },
+ {
+  "name": "buildy",
+  "title": "Buildy",
+  "url": "https://www.buildy.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "buildy",
+  "extra": false
+ },
+ {
+  "name": "buzzfy",
+  "title": "Buzzfy",
+  "url": "https://mcp.buzzfy.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "buzzfy",
+  "extra": false
+ },
+ {
+  "name": "calendly",
+  "title": "Calendly",
+  "url": "https://mcp.calendly.com/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "calendly",
+  "extra": false
+ },
+ {
+  "name": "campfire",
+  "title": "Campfire",
+  "url": "https://api.meetcampfire.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "campfire",
+  "extra": false
+ },
+ {
+  "name": "canny",
+  "title": "Canny",
+  "url": "https://api.canny.io/api/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "canny",
+  "extra": false
+ },
+ {
+  "name": "capital-one-shopping",
+  "title": "Capital One Shopping",
+  "url": "https://connector.capitaloneshopping.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "capital-one-shopping",
+  "extra": false
+ },
+ {
+  "name": "carat-hunter",
+  "title": "Carat Hunter",
+  "url": "https://carathunter.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "carat-hunter",
+  "extra": false
+ },
+ {
+  "name": "career-adapter",
+  "title": "Career Adapter",
+  "url": "https://mcp.careeradapter.ai/mcp-grok-v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "career-adapter",
+  "extra": false
+ },
+ {
+  "name": "chartd",
+  "title": "Chartd",
+  "url": "https://mcp.chartdapp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "chartd",
+  "extra": false
+ },
+ {
+  "name": "chat613",
+  "title": "Chat613",
+  "url": "https://www.chat613.com/mcp/grok",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "chat613",
+  "extra": false
+ },
+ {
+  "name": "cheapestinindia",
+  "title": "CheapestInIndia",
+  "url": "https://mcp.cheapestinindia.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "cheapestinindia",
+  "extra": false
+ },
+ {
+  "name": "checkmyads",
+  "title": "CheckMyAds",
+  "url": "https://mcp.checkmyads.ai/google-ads",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "checkmyads",
+  "extra": false
+ },
+ {
+  "name": "cinebody",
+  "title": "Cinebody",
+  "url": "https://app.cinebody.com/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "cinebody",
+  "extra": false
+ },
+ {
+  "name": "circleback",
+  "title": "Circleback",
+  "url": "https://circleback.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "circleback",
+  "extra": false
+ },
+ {
+  "name": "clappie",
+  "title": "Clappie",
+  "url": "https://getclappie.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clappie",
+  "extra": false
+ },
+ {
+  "name": "clarifo",
+  "title": "Clarifo",
+  "url": "https://mcp.clarifo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clarifo",
+  "extra": false
+ },
+ {
+  "name": "clave",
+  "title": "Clave",
+  "url": "https://www.clave.restaurant/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clave",
+  "extra": false
+ },
+ {
+  "name": "clay",
+  "title": "Clay",
+  "url": "https://api.clay.com/v3/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clay",
+  "extra": false
+ },
+ {
+  "name": "cleri",
+  "title": "Cleri",
+  "url": "https://cleribot.cleri.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "cleri",
+  "extra": false
+ },
+ {
+  "name": "clickmassa",
+  "title": "ClickMassa",
+  "url": "https://mcp.mensagem.dev/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clickmassa",
+  "extra": false
+ },
+ {
+  "name": "clipy",
+  "title": "Clipy",
+  "url": "https://clipy.online/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "clipy",
+  "extra": false
+ },
+ {
+  "name": "close",
+  "title": "Close",
+  "url": "https://mcp.close.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "close",
+  "extra": false
+ },
+ {
+  "name": "cobl",
+  "title": "Cobl",
+  "url": "https://app.cobl.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "cobl",
+  "extra": false
+ },
+ {
+  "name": "coda",
+  "title": "Coda",
+  "url": "https://docs.superhuman.com/apis/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "coda",
+  "extra": false
+ },
+ {
+  "name": "codekagu",
+  "title": "CodeKagu",
+  "url": "https://app.codekagu.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "codekagu",
+  "extra": false
+ },
+ {
+  "name": "coinbase",
+  "title": "Coinbase",
+  "url": "https://agents.coinbase.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "coinbase",
+  "extra": false
+ },
+ {
+  "name": "coinbeacon",
+  "title": "CoinBeacon",
+  "url": "https://api.coinbeacon.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "coinbeacon",
+  "extra": false
+ },
+ {
+  "name": "compabase",
+  "title": "Compabase",
+  "url": "https://compabase.com/api/mcp/connect",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "compabase",
+  "extra": false
+ },
+ {
+  "name": "connecteam",
+  "title": "Connecteam",
+  "url": "https://mcp.connecteam.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "connecteam",
+  "extra": false
+ },
+ {
+  "name": "contentgrove",
+  "title": "contentgrove",
+  "url": "https://app.contentgrove.io/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "contentgrove",
+  "extra": false
+ },
+ {
+  "name": "contentscout",
+  "title": "ContentScout",
+  "url": "https://app.contentscout.co/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "contentscout",
+  "extra": false
+ },
+ {
+  "name": "contextqa",
+  "title": "ContextQA",
+  "url": "https://mcp.contextqa.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "contextqa",
+  "extra": false
+ },
+ {
+  "name": "convirza",
+  "title": "Convirza",
+  "url": "https://connect.convirza.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "convirza",
+  "extra": false
+ },
+ {
+  "name": "convoke",
+  "title": "Convoke",
+  "url": "https://mcp.convoke.bio/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "convoke",
+  "extra": false
+ },
+ {
+  "name": "covanic",
+  "title": "Covanic",
+  "url": "https://mcp.covanic.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "covanic",
+  "extra": false
+ },
+ {
+  "name": "craft",
+  "title": "Craft",
+  "url": "https://mcp.craft.do/my/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "craft",
+  "extra": false
+ },
+ {
+  "name": "createos",
+  "title": "CreateOS",
+  "url": "https://api-createos.nodeops.network/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "createos",
+  "extra": true
+ },
+ {
+  "name": "creative-claw",
+  "title": "Creative Claw",
+  "url": "https://app.creativeclaw.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "creative-claw",
+  "extra": false
+ },
+ {
+  "name": "crewforce",
+  "title": "Crewforce",
+  "url": "https://mcp.crewforce.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "crewforce",
+  "extra": false
+ },
+ {
+  "name": "crimson-health",
+  "title": "Crimson Health",
+  "url": "https://mcp.crimson.healthcare/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "crimson-health",
+  "extra": false
+ },
+ {
+  "name": "cs2-pulse",
+  "title": "CS2 Pulse",
+  "url": "https://cs2.goatwatch.media/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "cs2-pulse",
+  "extra": false
+ },
+ {
+  "name": "customer-io",
+  "title": "Customer.io",
+  "url": "https://mcp.customer.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "customer-io",
+  "extra": false
+ },
+ {
+  "name": "customergpt",
+  "title": "CustomerGPT",
+  "url": "https://api.customergpt.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "customergpt",
+  "extra": false
+ },
+ {
+  "name": "dadan",
+  "title": "Dadan",
+  "url": "https://mcp.dadan.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dadan",
+  "extra": false
+ },
+ {
+  "name": "daloopa",
+  "title": "Daloopa",
+  "url": "https://mcp.daloopa.com/server/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "daloopa",
+  "extra": false
+ },
+ {
+  "name": "dashlink",
+  "title": "Dashlink",
+  "url": "https://mcp.dashlink.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dashlink",
+  "extra": false
+ },
+ {
+  "name": "data4ai",
+  "title": "data4ai",
+  "url": "https://data4ai.xyz/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "data4ai",
+  "extra": false
+ },
+ {
+  "name": "davinci-ai",
+  "title": "DaVinci AI",
+  "url": "https://mcp.davinci.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "davinci-ai",
+  "extra": false
+ },
+ {
+  "name": "daydream",
+  "title": "Daydream",
+  "url": "https://gen.daydream.live/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "daydream",
+  "extra": false
+ },
+ {
+  "name": "dealmachine",
+  "title": "DealMachine",
+  "url": "https://mcp.dealmachine.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dealmachine",
+  "extra": false
+ },
+ {
+  "name": "dearcfo",
+  "title": "Dear CFO",
+  "url": "https://app.dearcfo.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dearcfo",
+  "extra": false
+ },
+ {
+  "name": "deliverect",
+  "title": "Deliverect",
+  "url": "https://mcp.deliverect.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "deliverect",
+  "extra": false
+ },
+ {
+  "name": "denkbot",
+  "title": "DenkBot",
+  "url": "https://mcp.denkbot.nl/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "denkbot",
+  "extra": false
+ },
+ {
+  "name": "depthcarve",
+  "title": "DepthCarve",
+  "url": "https://depthcarve.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "depthcarve",
+  "extra": false
+ },
+ {
+  "name": "desert-luxury-estates",
+  "title": "Desert Luxury Estates",
+  "url": "https://api.desertluxuryestates.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "desert-luxury-estates",
+  "extra": false
+ },
+ {
+  "name": "dewa",
+  "title": "DEWA",
+  "url": "https://aios.dewa.gov.ae/v2/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dewa",
+  "extra": false
+ },
+ {
+  "name": "ditty-cards",
+  "title": "Ditty Cards",
+  "url": "https://ditty.studio/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ditty-cards",
+  "extra": false
+ },
+ {
+  "name": "docusign",
+  "title": "Docusign",
+  "url": "https://mcp.docusign.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "docusign",
+  "extra": true
+ },
+ {
+  "name": "domoai",
+  "title": "DomoAI",
+  "url": "https://api.domoai.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "domoai",
+  "extra": false
+ },
+ {
+  "name": "dotsy",
+  "title": "Dotsy",
+  "url": "https://mcp.dotsy.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dotsy",
+  "extra": false
+ },
+ {
+  "name": "dover",
+  "title": "Dover",
+  "url": "https://app.dover.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dover",
+  "extra": false
+ },
+ {
+  "name": "dx",
+  "title": "dx",
+  "url": "https://dxmcp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "dx",
+  "extra": false
+ },
+ {
+  "name": "easypdf",
+  "title": "easyPDF",
+  "url": "https://www.easypdf.fr/mcp/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "easypdf",
+  "extra": false
+ },
+ {
+  "name": "easyregistry",
+  "title": "EasyRegistry",
+  "url": "https://mcp.easyregistry.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "easyregistry",
+  "extra": false
+ },
+ {
+  "name": "easyship",
+  "title": "Easyship",
+  "url": "https://mcp.easyship.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "easyship",
+  "extra": false
+ },
+ {
+  "name": "eclincher",
+  "title": "Eclincher",
+  "url": "https://app.eclincher.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "eclincher",
+  "extra": false
+ },
+ {
+  "name": "eight-sleep",
+  "title": "Eight Sleep",
+  "url": "https://public-api.8slp.net/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "eight-sleep",
+  "extra": false
+ },
+ {
+  "name": "elioplus",
+  "title": "Elioplus",
+  "url": "https://mcp.elioplus.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "elioplus",
+  "extra": false
+ },
+ {
+  "name": "emailit",
+  "title": "Emailit",
+  "url": "https://api.emailit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "emailit",
+  "extra": false
+ },
+ {
+  "name": "emma",
+  "title": "Emma",
+  "url": "https://mcp.emma-app.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "emma",
+  "extra": false
+ },
+ {
+  "name": "employment-fyi",
+  "title": "employment.fyi",
+  "url": "https://employment.fyi/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "employment-fyi",
+  "extra": false
+ },
+ {
+  "name": "empyrean",
+  "title": "Empyrean",
+  "url": "https://app.empyreandynamics.ca/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "empyrean",
+  "extra": false
+ },
+ {
+  "name": "engine",
+  "title": "Engine",
+  "url": "https://mcp.engine.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "engine",
+  "extra": false
+ },
+ {
+  "name": "enterpret",
+  "title": "Enterpret",
+  "url": "https://wisdom-api.enterpret.com/server/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "enterpret",
+  "extra": false
+ },
+ {
+  "name": "esky",
+  "title": "eSky",
+  "url": "https://mcp.esky.com/claude",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "esky",
+  "extra": false
+ },
+ {
+  "name": "estatereimagine",
+  "title": "EstateReimagine",
+  "url": "https://mcp.estatereimagine.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "estatereimagine",
+  "extra": false
+ },
+ {
+  "name": "etoro-trading",
+  "title": "etoro",
+  "url": "https://mcp.public-api.etoro.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "etoro-trading",
+  "extra": false
+ },
+ {
+  "name": "evaboot",
+  "title": "Evaboot",
+  "url": "https://mcp.evaboot.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "evaboot",
+  "extra": false
+ },
+ {
+  "name": "everyn",
+  "title": "Everyn",
+  "url": "https://mcp.everyn.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "everyn",
+  "extra": false
+ },
+ {
+  "name": "everything-marketplaces",
+  "title": "Everything Marketplaces",
+  "url": "https://www.everythingmarketplaces.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "everything-marketplaces",
+  "extra": false
+ },
+ {
+  "name": "evpick",
+  "title": "EVPick",
+  "url": "https://api.evpick.ai/functions/v1/mcp-public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "evpick",
+  "extra": false
+ },
+ {
+  "name": "excalidraw",
+  "title": "Excalidraw",
+  "url": "https://mcp.excalidraw.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "excalidraw",
+  "extra": true
+ },
+ {
+  "name": "exhibitview",
+  "title": "ExhibitView",
+  "url": "https://mcp.exhibitview.net/public/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "exhibitview",
+  "extra": false
+ },
+ {
+  "name": "expandeo",
+  "title": "Expandeo.com",
+  "url": "https://mcp.expandeo.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "expandeo",
+  "extra": false
+ },
+ {
+  "name": "expedia",
+  "title": "Expedia",
+  "url": "https://www.expedia.com/playground/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "expedia",
+  "extra": true
+ },
+ {
+  "name": "expensify",
+  "title": "Expensify",
+  "url": "https://www.expensify.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "expensify",
+  "extra": false
+ },
+ {
+  "name": "faceless-video",
+  "title": "Faceless.video",
+  "url": "https://mcp.faceless.video/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "faceless-video",
+  "extra": false
+ },
+ {
+  "name": "factset",
+  "title": "FactSet",
+  "url": "https://mcp.factset.com/content/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "factset",
+  "extra": false
+ },
+ {
+  "name": "facturadirecta",
+  "title": "FacturaDirecta",
+  "url": "https://mcp.facturadirecta.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "facturadirecta",
+  "extra": false
+ },
+ {
+  "name": "fair-value-calculator",
+  "title": "Fair Value Calculator",
+  "url": "https://www.fairvalue-calculator.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fair-value-calculator",
+  "extra": false
+ },
+ {
+  "name": "fastexpert",
+  "title": "FastExpert",
+  "url": "https://feai-services-api.fastexpert.com/mcp/user",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fastexpert",
+  "extra": false
+ },
+ {
+  "name": "fathom",
+  "title": "Fathom",
+  "url": "https://api.fathom.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fathom",
+  "extra": false
+ },
+ {
+  "name": "feishu",
+  "title": "Feishu",
+  "url": "https://mcp.feishu.cn/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "feishu",
+  "extra": false
+ },
+ {
+  "name": "filify",
+  "title": "Filify",
+  "url": "https://mcp.filify.app/creator",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "filify",
+  "extra": false
+ },
+ {
+  "name": "finance",
+  "title": "Finance",
+  "url": "https://connectors-gateway.grok.com/gateway/v1/finance/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "finance",
+  "extra": false
+ },
+ {
+  "name": "finary",
+  "title": "Finary",
+  "url": "https://public-api.finary.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "finary",
+  "extra": false
+ },
+ {
+  "name": "find-your-great",
+  "title": "Find Your Great",
+  "url": "https://findyourgreat.com/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "find-your-great",
+  "extra": false
+ },
+ {
+  "name": "finimpulse",
+  "title": "FinImpulse",
+  "url": "https://mcp.finimpulse.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "finimpulse",
+  "extra": false
+ },
+ {
+  "name": "fire-your-coach",
+  "title": "Fire Your Coach",
+  "url": "https://app.fireyourcoach.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fire-your-coach",
+  "extra": false
+ },
+ {
+  "name": "fireflies",
+  "title": "Fireflies",
+  "url": "https://api.fireflies.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fireflies",
+  "extra": false
+ },
+ {
+  "name": "fiscal-ai",
+  "title": "Fiscal.ai",
+  "url": "https://api.fiscal.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fiscal-ai",
+  "extra": false
+ },
+ {
+  "name": "fish-audio",
+  "title": "Fish Audio",
+  "url": "https://api.fish.audio/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fish-audio",
+  "extra": false
+ },
+ {
+  "name": "fitbest",
+  "title": "FitBest",
+  "url": "https://api.fitbest.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fitbest",
+  "extra": false
+ },
+ {
+  "name": "fitmetrics",
+  "title": "FitMetrics",
+  "url": "https://app.fitmetrics.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fitmetrics",
+  "extra": true
+ },
+ {
+  "name": "fitnito",
+  "title": "Fitnito",
+  "url": "https://mcp.fitnito.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fitnito",
+  "extra": false
+ },
+ {
+  "name": "flinger",
+  "title": "Flinger",
+  "url": "https://mcp.flinger.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "flinger",
+  "extra": false
+ },
+ {
+  "name": "floor-os",
+  "title": "Floor OS",
+  "url": "https://floorosapp.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "floor-os",
+  "extra": false
+ },
+ {
+  "name": "fluxnote",
+  "title": "FluxNote",
+  "url": "https://api.fluxnote.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fluxnote",
+  "extra": false
+ },
+ {
+  "name": "foliyo",
+  "title": "Foliyo",
+  "url": "https://foliyo.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "foliyo",
+  "extra": false
+ },
+ {
+  "name": "folk",
+  "title": "folk",
+  "url": "https://mcp.folk.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "folk",
+  "extra": false
+ },
+ {
+  "name": "formaloo",
+  "title": "Formaloo",
+  "url": "https://mcp.formaloo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "formaloo",
+  "extra": false
+ },
+ {
+  "name": "forminit",
+  "title": "Forminit",
+  "url": "https://api.forminit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "forminit",
+  "extra": false
+ },
+ {
+  "name": "freee",
+  "title": "freee",
+  "url": "https://mcp.freee.co.jp/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "freee",
+  "extra": false
+ },
+ {
+  "name": "freshbooks",
+  "title": "FreshBooks",
+  "url": "https://mcp.freshbooks.com/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "freshbooks",
+  "extra": false
+ },
+ {
+  "name": "friday-studio",
+  "title": "Friday Studio",
+  "url": "https://mcp.fridaystudio.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "friday-studio",
+  "extra": false
+ },
+ {
+  "name": "frightmaps",
+  "title": "FrightMaps",
+  "url": "https://frightmaps.com/api/discover/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "frightmaps",
+  "extra": false
+ },
+ {
+  "name": "front",
+  "title": "Front",
+  "url": "https://mcp.frontapp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "front",
+  "extra": false
+ },
+ {
+  "name": "fun-factory",
+  "title": "Fun Factory",
+  "url": "https://funfactorykids.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fun-factory",
+  "extra": false
+ },
+ {
+  "name": "fyn",
+  "title": "FYN",
+  "url": "https://mcp.fyn.fyi",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "fyn",
+  "extra": false
+ },
+ {
+  "name": "gamma",
+  "title": "Gamma",
+  "url": "https://mcp.gamma.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gamma",
+  "extra": false
+ },
+ {
+  "name": "ganttmaster",
+  "title": "GanttMaster",
+  "url": "https://ganttmaster.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ganttmaster",
+  "extra": false
+ },
+ {
+  "name": "generaldash",
+  "title": "GeneralDash",
+  "url": "https://generaldash.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "generaldash",
+  "extra": false
+ },
+ {
+  "name": "genmagic",
+  "title": "GenMagic",
+  "url": "https://genmagic.co/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "genmagic",
+  "extra": false
+ },
+ {
+  "name": "gestaoclick",
+  "title": "GestãoClick",
+  "url": "https://app.api.click.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gestaoclick",
+  "extra": false
+ },
+ {
+  "name": "get-carvis",
+  "title": "Get Carvis",
+  "url": "https://mcp.getcarvis.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "get-carvis",
+  "extra": false
+ },
+ {
+  "name": "getimg",
+  "title": "getimg.ai",
+  "url": "https://getimg.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "getimg",
+  "extra": false
+ },
+ {
+  "name": "github",
+  "title": "GitHub",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "github",
+  "extra": true
+ },
+ {
+  "name": "glassnode",
+  "title": "Glassnode",
+  "url": "https://mcp.glassnode.com/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "glassnode",
+  "extra": false
+ },
+ {
+  "name": "gleap",
+  "title": "Gleap",
+  "url": "https://mcp.gleap.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gleap",
+  "extra": false
+ },
+ {
+  "name": "gloriads",
+  "title": "Gloriads",
+  "url": "https://gloriads.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gloriads",
+  "extra": false
+ },
+ {
+  "name": "gmail",
+  "title": "Gmail",
+  "url": "https://gmailmcp.googleapis.com/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gmail",
+  "extra": false
+ },
+ {
+  "name": "godaddy",
+  "title": "GoDaddy",
+  "url": "https://api.godaddy.com/v1/domains/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "godaddy",
+  "extra": false
+ },
+ {
+  "name": "gong",
+  "title": "Gong",
+  "url": "https://mcp.gong.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gong",
+  "extra": true
+ },
+ {
+  "name": "goodspace",
+  "title": "GoodSpace",
+  "url": "https://api.goodspace.ai/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "goodspace",
+  "extra": false
+ },
+ {
+  "name": "google-ads",
+  "title": "Google Ads",
+  "url": "https://api.cursor.com/rest-mcp/google-ads/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-ads",
+  "extra": false
+ },
+ {
+  "name": "google-analytics",
+  "title": "Google Analytics",
+  "url": "https://api.cursor.com/rest-mcp/google-analytics/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-analytics",
+  "extra": false
+ },
+ {
+  "name": "google-calendar",
+  "title": "Google Calendar",
+  "url": "https://calendarmcp.googleapis.com/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-calendar",
+  "extra": false
+ },
+ {
+  "name": "google-cloud-bigquery",
+  "title": "Google Cloud BigQuery",
+  "url": "https://bigquery.googleapis.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-cloud-bigquery",
+  "extra": true
+ },
+ {
+  "name": "google-docs",
+  "title": "Google Docs",
+  "url": "https://api.cursor.com/rest-mcp/google-docs/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-docs",
+  "extra": false
+ },
+ {
+  "name": "google-drive",
+  "title": "Google Drive",
+  "url": "https://api.cursor.com/rest-mcp/google-drive/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-drive",
+  "extra": false
+ },
+ {
+  "name": "google-search-console",
+  "title": "Google Search Console",
+  "url": "https://api.cursor.com/rest-mcp/google-search-console/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-search-console",
+  "extra": false
+ },
+ {
+  "name": "google-sheets",
+  "title": "Google Sheets",
+  "url": "https://api.cursor.com/rest-mcp/google-sheets/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-sheets",
+  "extra": false
+ },
+ {
+  "name": "google-slides",
+  "title": "Google Slides",
+  "url": "https://api.cursor.com/rest-mcp/google-slides/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "google-slides",
+  "extra": false
+ },
+ {
+  "name": "goony",
+  "title": "Goony",
+  "url": "https://goonyai.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "goony",
+  "extra": false
+ },
+ {
+  "name": "gopuff",
+  "title": "Gopuff",
+  "url": "https://mcp.gopuff.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gopuff",
+  "extra": true
+ },
+ {
+  "name": "grain",
+  "title": "Grain",
+  "url": "https://api.grain.com/_/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "grain",
+  "extra": false
+ },
+ {
+  "name": "grantdata",
+  "title": "GrantData",
+  "url": "https://mcp.grantdata.org/mcp-public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "grantdata",
+  "extra": false
+ },
+ {
+  "name": "green-room",
+  "title": "Green Room",
+  "url": "https://app.getgreenroom.net/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "green-room",
+  "extra": false
+ },
+ {
+  "name": "greenhouse",
+  "title": "Greenhouse",
+  "url": "https://mcp.us.greenhouse.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "greenhouse",
+  "extra": false
+ },
+ {
+  "name": "grocerypulse",
+  "title": "GroceryPulse",
+  "url": "https://grocerypulse.ca/api/shopper/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "grocerypulse",
+  "extra": false
+ },
+ {
+  "name": "growpulse",
+  "title": "GrowPulse",
+  "url": "https://api.growpulse.mx/grok_mcp.php",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "growpulse",
+  "extra": false
+ },
+ {
+  "name": "guestar",
+  "title": "Guestar",
+  "url": "https://tools.guestar.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "guestar",
+  "extra": false
+ },
+ {
+  "name": "guru",
+  "title": "Guru",
+  "url": "https://mcp.api.getguru.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "guru",
+  "extra": false
+ },
+ {
+  "name": "guruwalk",
+  "title": "GuruWalk",
+  "url": "https://back.guruwalk.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "guruwalk",
+  "extra": false
+ },
+ {
+  "name": "gusto",
+  "title": "Gusto",
+  "url": "https://mcp.api.gusto.com/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "gusto",
+  "extra": false
+ },
+ {
+  "name": "halfway",
+  "title": "Halfway",
+  "url": "https://halfwaydate.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "halfway",
+  "extra": false
+ },
+ {
+  "name": "hardly-vacant",
+  "title": "Hardly Vacant",
+  "url": "https://mcp.hardlyvacant.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hardly-vacant",
+  "extra": false
+ },
+ {
+  "name": "havetml",
+  "title": "Havetml",
+  "url": "https://havetml.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "havetml",
+  "extra": false
+ },
+ {
+  "name": "helpcenter-io",
+  "title": "HelpCenter.io",
+  "url": "https://mcp.helpcenter.io",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "helpcenter-io",
+  "extra": false
+ },
+ {
+  "name": "helpdesky",
+  "title": "Helpdesky",
+  "url": "https://helpdesky.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "helpdesky",
+  "extra": false
+ },
+ {
+  "name": "hermetiq",
+  "title": "Hermetiq",
+  "url": "https://mcp.cloud-usc1.hermetiq.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hermetiq",
+  "extra": false
+ },
+ {
+  "name": "hexby",
+  "title": "Hexby",
+  "url": "https://mcp.hexby.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hexby",
+  "extra": false
+ },
+ {
+  "name": "highlevel",
+  "title": "HighLevel",
+  "url": "https://services.leadconnectorhq.com/mcp/cursor/v2",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "highlevel",
+  "extra": false
+ },
+ {
+  "name": "hospitable",
+  "title": "Hospitable",
+  "url": "https://mcp.hospitable.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hospitable",
+  "extra": false
+ },
+ {
+  "name": "hotelprice",
+  "title": "HotelPrice",
+  "url": "https://www.hotelprice.com/openai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hotelprice",
+  "extra": false
+ },
+ {
+  "name": "howbridge",
+  "title": "HowBridge",
+  "url": "https://0523.tw/mcp/public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "howbridge",
+  "extra": false
+ },
+ {
+  "name": "hq",
+  "title": "HQ",
+  "url": "https://hq-mcp.getindigo.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hq",
+  "extra": false
+ },
+ {
+  "name": "hubspot",
+  "title": "HubSpot",
+  "url": "https://mcp.hubspot.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hubspot",
+  "extra": true
+ },
+ {
+  "name": "humetric",
+  "title": "HuMetric",
+  "url": "https://humetric.net/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "humetric",
+  "extra": false
+ },
+ {
+  "name": "hunter",
+  "title": "Hunter",
+  "url": "https://mcp.hunter.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hunter",
+  "extra": true
+ },
+ {
+  "name": "hypewave",
+  "title": "HypeWave",
+  "url": "https://hypewave.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "hypewave",
+  "extra": false
+ },
+ {
+  "name": "importyeti",
+  "title": "ImportYeti",
+  "url": "https://data.importyeti.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "importyeti",
+  "extra": false
+ },
+ {
+  "name": "impulso-pro",
+  "title": "Impulso Pro",
+  "url": "https://app.impulsopro.io/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "impulso-pro",
+  "extra": false
+ },
+ {
+  "name": "insertchat",
+  "title": "InsertChat",
+  "url": "https://api.insertchat.com/v2/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "insertchat",
+  "extra": false
+ },
+ {
+  "name": "instafill",
+  "title": "Instafill.ai",
+  "url": "https://api.instafill.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "instafill",
+  "extra": false
+ },
+ {
+  "name": "installments-com",
+  "title": "Installments.com",
+  "url": "https://installments.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "installments-com",
+  "extra": false
+ },
+ {
+  "name": "interactive-brokers",
+  "title": "Interactive Brokers",
+  "url": "https://api.ibkr.com/v1/api/mcp-public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "interactive-brokers",
+  "extra": false
+ },
+ {
+  "name": "intercom",
+  "title": "Intercom",
+  "url": "https://mcp.intercom.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "intercom",
+  "extra": false
+ },
+ {
+  "name": "ipinfo",
+  "title": "IPinfo",
+  "url": "https://mcp.ipinfo.io/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ipinfo",
+  "extra": false
+ },
+ {
+  "name": "is-halal",
+  "title": "Is Halal",
+  "url": "https://api.is-halal.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "is-halal",
+  "extra": false
+ },
+ {
+  "name": "italic",
+  "title": "Italic",
+  "url": "https://app.italic.com/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "italic",
+  "extra": false
+ },
+ {
+  "name": "item",
+  "title": "Item",
+  "url": "https://mcp.item.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "item",
+  "extra": false
+ },
+ {
+  "name": "jakssem",
+  "title": "Jakssem Inc.",
+  "url": "https://www.jakssem.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jakssem",
+  "extra": false
+ },
+ {
+  "name": "jepto",
+  "title": "Jepto",
+  "url": "https://mcp.jepto.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jepto",
+  "extra": false
+ },
+ {
+  "name": "jet",
+  "title": "JET",
+  "url": "https://jet-mcp.jetml.farm/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jet",
+  "extra": false
+ },
+ {
+  "name": "jinu",
+  "title": "Jinu",
+  "url": "https://www.jinu.app/api/mcp/member",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jinu",
+  "extra": false
+ },
+ {
+  "name": "jobflurry",
+  "title": "JobFlurry",
+  "url": "https://mcp.jobflurry.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jobflurry",
+  "extra": false
+ },
+ {
+  "name": "jotform",
+  "title": "Jotform",
+  "url": "https://mcp.jotform.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jotform",
+  "extra": false
+ },
+ {
+  "name": "juicebox",
+  "title": "Juicebox",
+  "url": "https://mcp.juicebox.ai/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "juicebox",
+  "extra": false
+ },
+ {
+  "name": "juicer",
+  "title": "Juicer",
+  "url": "https://api.juicer.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "juicer",
+  "extra": false
+ },
+ {
+  "name": "jupiter",
+  "title": "Jupiter Recipes",
+  "url": "https://connect.jupiter.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "jupiter",
+  "extra": false
+ },
+ {
+  "name": "kaizer",
+  "title": "Kaizer",
+  "url": "https://mcp.kaizer.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "kaizer",
+  "extra": false
+ },
+ {
+  "name": "katana-cloud-inventory",
+  "title": "Katana Cloud Inventory",
+  "url": "https://mcp.katanamrp.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "katana-cloud-inventory",
+  "extra": false
+ },
+ {
+  "name": "kcalamari",
+  "title": "kcalamari",
+  "url": "https://api.kcalamari.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "kcalamari",
+  "extra": false
+ },
+ {
+  "name": "keboola",
+  "title": "Keboola",
+  "url": "https://mcp-router.keboola.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "keboola",
+  "extra": false
+ },
+ {
+  "name": "klaviyo",
+  "title": "Klaviyo",
+  "url": "https://mcp.klaviyo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "klaviyo",
+  "extra": false
+ },
+ {
+  "name": "koalafix",
+  "title": "KoalaFix",
+  "url": "https://mcp.koalafix.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "koalafix",
+  "extra": false
+ },
+ {
+  "name": "labcanvas",
+  "title": "LabCanvas",
+  "url": "https://api.labcanvas.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "labcanvas",
+  "extra": false
+ },
+ {
+  "name": "lark",
+  "title": "Lark",
+  "url": "https://mcp.larksuite.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lark",
+  "extra": false
+ },
+ {
+  "name": "lark-base",
+  "title": "Lark Base",
+  "url": "https://api.cursor.com/rest-mcp/lark-base/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lark-base",
+  "extra": true
+ },
+ {
+  "name": "lawengine",
+  "title": "LawEngine",
+  "url": "https://mcp.lawengine.ai/illinois",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lawengine",
+  "extra": false
+ },
+ {
+  "name": "leadconnector",
+  "title": "LeadConnector",
+  "url": "https://services.leadconnectorhq.com/mcp/cursor/v2",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "leadconnector",
+  "extra": false
+ },
+ {
+  "name": "leadpages",
+  "title": "Leadpages",
+  "url": "https://mcp.leadpages.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "leadpages",
+  "extra": false
+ },
+ {
+  "name": "leadspicker",
+  "title": "Leadspicker",
+  "url": "https://app.leadspicker.com/cursor/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "leadspicker",
+  "extra": false
+ },
+ {
+  "name": "leanscaper",
+  "title": "LeanScaper",
+  "url": "https://api.leanscaper.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "leanscaper",
+  "extra": false
+ },
+ {
+  "name": "leapio",
+  "title": "Leapio",
+  "url": "https://api.leapio.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "leapio",
+  "extra": false
+ },
+ {
+  "name": "liftplan",
+  "title": "LiftPlan",
+  "url": "https://api.liftplan.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "liftplan",
+  "extra": false
+ },
+ {
+  "name": "lifttrack",
+  "title": "LiftTrack",
+  "url": "https://mcp.lifttrackapp.com/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lifttrack",
+  "extra": false
+ },
+ {
+  "name": "lightreel",
+  "title": "Lightreel",
+  "url": "https://api.lightreel.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lightreel",
+  "extra": false
+ },
+ {
+  "name": "linqsender",
+  "title": "LinqSender",
+  "url": "https://mcp.linqsender.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "linqsender",
+  "extra": false
+ },
+ {
+  "name": "listenbox",
+  "title": "Listenbox",
+  "url": "https://mcp.listenbox.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "listenbox",
+  "extra": false
+ },
+ {
+  "name": "lmty",
+  "title": "LMTY",
+  "url": "https://mcp.lmty.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lmty",
+  "extra": false
+ },
+ {
+  "name": "loot",
+  "title": "Loot",
+  "url": "https://mcp.getloot.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "loot",
+  "extra": false
+ },
+ {
+  "name": "lufthaven",
+  "title": "Lufthaven",
+  "url": "https://lufthaven.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "lufthaven",
+  "extra": false
+ },
+ {
+  "name": "luma",
+  "title": "Luma",
+  "url": "https://mcp.luma.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "luma",
+  "extra": false
+ },
+ {
+  "name": "luxury-escapes",
+  "title": "Luxury Escapes",
+  "url": "https://apiv2.luxuryescapes.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "luxury-escapes",
+  "extra": false
+ },
+ {
+  "name": "magic-hour",
+  "title": "Magic Hour",
+  "url": "https://mcp.magichour.ai/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "magic-hour",
+  "extra": false
+ },
+ {
+  "name": "mailchimp",
+  "title": "Mailchimp",
+  "url": "https://mcp.mailchimp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mailchimp",
+  "extra": false
+ },
+ {
+  "name": "mailerlite",
+  "title": "MailerLite",
+  "url": "https://mcp.mailerlite.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mailerlite",
+  "extra": false
+ },
+ {
+  "name": "mailslurp",
+  "title": "MailSlurp",
+  "url": "https://api.mailslurp.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mailslurp",
+  "extra": false
+ },
+ {
+  "name": "manio",
+  "title": "Manio",
+  "url": "https://manio.app/api/ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "manio",
+  "extra": false
+ },
+ {
+  "name": "manner",
+  "title": "Manner",
+  "url": "https://www.usemanner.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "manner",
+  "extra": false
+ },
+ {
+  "name": "mapdove",
+  "title": "MapDove",
+  "url": "https://api.mapdove.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mapdove",
+  "extra": false
+ },
+ {
+  "name": "mapsocket",
+  "title": "MapSocket",
+  "url": "https://assistants.mapsocket.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mapsocket",
+  "extra": false
+ },
+ {
+  "name": "masonry",
+  "title": "Masonry",
+  "url": "https://masonry.so/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "masonry",
+  "extra": false
+ },
+ {
+  "name": "mawsool",
+  "title": "Mawsool",
+  "url": "https://mcp.mawsool.tech/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mawsool",
+  "extra": false
+ },
+ {
+  "name": "maxrewards",
+  "title": "MaxRewards",
+  "url": "https://mcp.maxrewards.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "maxrewards",
+  "extra": false
+ },
+ {
+  "name": "meltwater",
+  "title": "Meltwater",
+  "url": "https://api.meltwater.com/v2/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "meltwater",
+  "extra": false
+ },
+ {
+  "name": "mem",
+  "title": "Mem",
+  "url": "https://mcp.mem.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mem",
+  "extra": false
+ },
+ {
+  "name": "memoket",
+  "title": "Memoket",
+  "url": "https://mcp.memoket.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "memoket",
+  "extra": false
+ },
+ {
+  "name": "memoring",
+  "title": "MemoRing",
+  "url": "https://mcp.memoring.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "memoring",
+  "extra": false
+ },
+ {
+  "name": "mesh",
+  "title": "Mesh",
+  "url": "https://mcp.me.sh/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mesh",
+  "extra": false
+ },
+ {
+  "name": "meta-ads",
+  "title": "Meta Ads",
+  "url": "https://mcp.facebook.com/ads",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "meta-ads",
+  "extra": true
+ },
+ {
+  "name": "metricool",
+  "title": "Metricool",
+  "url": "https://ai.metricool.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "metricool",
+  "extra": false
+ },
+ {
+  "name": "mindmention",
+  "title": "MindMention",
+  "url": "https://app.mindmention.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mindmention",
+  "extra": false
+ },
+ {
+  "name": "minds",
+  "title": "Minds",
+  "url": "https://getminds.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "minds",
+  "extra": false
+ },
+ {
+  "name": "mini-course-generator",
+  "title": "Mini Course Generator",
+  "url": "https://mcp.minicoursegenerator.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mini-course-generator",
+  "extra": false
+ },
+ {
+  "name": "mirame",
+  "title": "MiraMe",
+  "url": "https://app.mirame.style/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mirame",
+  "extra": false
+ },
+ {
+  "name": "mitti",
+  "title": "Mitti MCP",
+  "url": "https://mcp.mitti.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mitti",
+  "extra": false
+ },
+ {
+  "name": "mixpanel",
+  "title": "Mixpanel",
+  "url": "https://mcp.mixpanel.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mixpanel",
+  "extra": false
+ },
+ {
+  "name": "moldraw",
+  "title": "MolDraw",
+  "url": "https://mcp.moldraw.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "moldraw",
+  "extra": false
+ },
+ {
+  "name": "molecular-pour",
+  "title": "Molecular Pour",
+  "url": "https://molecularpour.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "molecular-pour",
+  "extra": false
+ },
+ {
+  "name": "moneycoach",
+  "title": "MoneyCoach",
+  "url": "https://mcp.moneycoach.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "moneycoach",
+  "extra": false
+ },
+ {
+  "name": "morel",
+  "title": "Morel",
+  "url": "https://morel.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "morel",
+  "extra": false
+ },
+ {
+  "name": "morpho",
+  "title": "Morpho",
+  "url": "https://mcp.morpho.org/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "morpho",
+  "extra": false
+ },
+ {
+  "name": "muzekit",
+  "title": "Muzekit",
+  "url": "https://mcp.muzekit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "muzekit",
+  "extra": false
+ },
+ {
+  "name": "my-nexttrain",
+  "title": "My NextTrain",
+  "url": "https://mcp.mynexttrain.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "my-nexttrain",
+  "extra": false
+ },
+ {
+  "name": "mydomainer",
+  "title": "Mydomainer",
+  "url": "https://api.mydomainer.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mydomainer",
+  "extra": false
+ },
+ {
+  "name": "mytripdude",
+  "title": "MyTripDude",
+  "url": "https://mcp.mytripdude.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "mytripdude",
+  "extra": false
+ },
+ {
+  "name": "nansen",
+  "title": "Nansen",
+  "url": "https://mcp.nansen.ai/ra/connector-curated/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nansen",
+  "extra": false
+ },
+ {
+  "name": "navan",
+  "title": "Navan",
+  "url": "https://mcp.navan.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "navan",
+  "extra": false
+ },
+ {
+  "name": "neatrip",
+  "title": "Neatrip",
+  "url": "https://neatrip.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neatrip",
+  "extra": false
+ },
+ {
+  "name": "neetocal",
+  "title": "NeetoCal",
+  "url": "https://connect.neetocal.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetocal",
+  "extra": false
+ },
+ {
+  "name": "neetochat",
+  "title": "NeetoChat",
+  "url": "https://connect.neetochat.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetochat",
+  "extra": false
+ },
+ {
+  "name": "neetodesk",
+  "title": "NeetoDesk",
+  "url": "https://connect.neetodesk.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetodesk",
+  "extra": false
+ },
+ {
+  "name": "neetoform",
+  "title": "NeetoForm",
+  "url": "https://connect.neetoform.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetoform",
+  "extra": false
+ },
+ {
+  "name": "neetoinvoice",
+  "title": "NeetoInvoice",
+  "url": "https://connect.neetoinvoice.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetoinvoice",
+  "extra": false
+ },
+ {
+  "name": "neetokb",
+  "title": "NeetoKB",
+  "url": "https://connect.neetokb.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetokb",
+  "extra": false
+ },
+ {
+  "name": "neetorecord",
+  "title": "NeetoRecord",
+  "url": "https://connect.neetorecord.com/mcp/messages",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "neetorecord",
+  "extra": false
+ },
+ {
+  "name": "nene-media",
+  "title": "Nene Media",
+  "url": "https://mcp.nene.video/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nene-media",
+  "extra": false
+ },
+ {
+  "name": "net-zero-insights",
+  "title": "Net Zero Insights",
+  "url": "https://api-new.netzeroinsights.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "net-zero-insights",
+  "extra": false
+ },
+ {
+  "name": "newegg",
+  "title": "Newegg",
+  "url": "https://commerce-api.newegg.com/openai/mcp/chatgpt-newegg-app",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "newegg",
+  "extra": false
+ },
+ {
+  "name": "nimbata",
+  "title": "Nimbata",
+  "url": "https://mcp.nimbata.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nimbata",
+  "extra": false
+ },
+ {
+  "name": "noise",
+  "title": "Noise",
+  "url": "https://api.bringnoise.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "noise",
+  "extra": false
+ },
+ {
+  "name": "nolang",
+  "title": "NoLang",
+  "url": "https://api.no-lang.com/agent/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nolang",
+  "extra": false
+ },
+ {
+  "name": "nonito",
+  "title": "Nonito",
+  "url": "https://mcp.nonito.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nonito",
+  "extra": false
+ },
+ {
+  "name": "noticed",
+  "title": "noticed",
+  "url": "https://mcp.noticed.so/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "noticed",
+  "extra": false
+ },
+ {
+  "name": "nubank",
+  "title": "Nubank (Nu Pagamentos S.A.)",
+  "url": "https://mcp.nubank.com.br/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "nubank",
+  "extra": false
+ },
+ {
+  "name": "officina",
+  "title": "officina.it",
+  "url": "https://mcp.officina.it/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "officina",
+  "extra": false
+ },
+ {
+  "name": "okrs-tool",
+  "title": "OKRs Tool",
+  "url": "https://go.okrstool.com/api/public/mcp-v2",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "okrs-tool",
+  "extra": false
+ },
+ {
+  "name": "oliveturn",
+  "title": "OliveTurn",
+  "url": "https://research-connect.oliveturn.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "oliveturn",
+  "extra": false
+ },
+ {
+  "name": "oltia",
+  "title": "Oltia: Launch, Capture, Convert",
+  "url": "https://app.getoltia.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "oltia",
+  "extra": false
+ },
+ {
+  "name": "onarrival",
+  "title": "OnArrival",
+  "url": "https://mcp.onarrival.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "onarrival",
+  "extra": false
+ },
+ {
+  "name": "onedrive",
+  "title": "OneDrive",
+  "url": "https://api.cursor.com/rest-mcp/onedrive/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "onedrive",
+  "extra": false
+ },
+ {
+  "name": "onenote",
+  "title": "OneNote",
+  "url": "https://api.cursor.com/rest-mcp/onenote/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "onenote",
+  "extra": false
+ },
+ {
+  "name": "onepay",
+  "title": "OnePay",
+  "url": "https://mcp.onepay.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "onepay",
+  "extra": false
+ },
+ {
+  "name": "oneup",
+  "title": "OneUp",
+  "url": "https://feed.oneupapp.io/mcp/oneup",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "oneup",
+  "extra": false
+ },
+ {
+  "name": "oobit",
+  "title": "Oobit",
+  "url": "https://mcp.oobit.co/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "oobit",
+  "extra": false
+ },
+ {
+  "name": "open-academy",
+  "title": "Open Academy",
+  "url": "https://app.openacademy.dev/api/mcp/study",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "open-academy",
+  "extra": false
+ },
+ {
+  "name": "opendoor",
+  "title": "Opendoor",
+  "url": "https://ai.opendoor.com/api/mcp/grok",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "opendoor",
+  "extra": false
+ },
+ {
+  "name": "opentracks",
+  "title": "OpenTracks",
+  "url": "https://opentracks.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "opentracks",
+  "extra": false
+ },
+ {
+  "name": "ordalie",
+  "title": "Ordalie",
+  "url": "https://folio.ordalie.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ordalie",
+  "extra": false
+ },
+ {
+  "name": "orion-sleep",
+  "title": "Orion Sleep",
+  "url": "https://mcp.orionsleep.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "orion-sleep",
+  "extra": false
+ },
+ {
+  "name": "oslo-explore",
+  "title": "Oslo Explore",
+  "url": "https://osloexplore.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "oslo-explore",
+  "extra": false
+ },
+ {
+  "name": "otter",
+  "title": "Otter.ai",
+  "url": "https://mcp.otter.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "otter",
+  "extra": false
+ },
+ {
+  "name": "outlook",
+  "title": "Outlook",
+  "url": "https://api.cursor.com/rest-mcp/outlook/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "outlook",
+  "extra": false
+ },
+ {
+  "name": "outlook-calendar",
+  "title": "Outlook Calendar",
+  "url": "https://api.cursor.com/rest-mcp/outlook-calendar/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "outlook-calendar",
+  "extra": false
+ },
+ {
+  "name": "outreach",
+  "title": "Outreach",
+  "url": "https://api.outreach.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "outreach",
+  "extra": false
+ },
+ {
+  "name": "owlixi",
+  "title": "Owlixi",
+  "url": "https://owlixi.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "owlixi",
+  "extra": false
+ },
+ {
+  "name": "paidsync",
+  "title": "PaidSync.ai",
+  "url": "https://mcp.paidsync.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "paidsync",
+  "extra": false
+ },
+ {
+  "name": "panta",
+  "title": "Panta",
+  "url": "https://withpanta.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "panta",
+  "extra": false
+ },
+ {
+  "name": "paperform",
+  "title": "Paperform",
+  "url": "https://api.paperform.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "paperform",
+  "extra": false
+ },
+ {
+  "name": "parcellab",
+  "title": "parcelLab",
+  "url": "https://agents.parcellab.com/admin/mcp/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "parcellab",
+  "extra": false
+ },
+ {
+  "name": "parloa",
+  "title": "Parloa",
+  "url": "https://mcp.parloa.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "parloa",
+  "extra": false
+ },
+ {
+  "name": "parrotnotes",
+  "title": "ParrotNotes",
+  "url": "https://mcp.parrotnotes.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "parrotnotes",
+  "extra": false
+ },
+ {
+  "name": "paypal",
+  "title": "PayPal",
+  "url": "https://mcp.paypal.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "paypal",
+  "extra": false
+ },
+ {
+  "name": "peakai",
+  "title": "PeakAI",
+  "url": "https://mcp.thepeakai.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "peakai",
+  "extra": false
+ },
+ {
+  "name": "peasy",
+  "title": "Peasy",
+  "url": "https://easy.peasyos.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "peasy",
+  "extra": false
+ },
+ {
+  "name": "perfectweek",
+  "title": "PerfectWeek",
+  "url": "https://app.perfectweek.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "perfectweek",
+  "extra": false
+ },
+ {
+  "name": "perigon",
+  "title": "Perigon",
+  "url": "https://mcp.perigon.io/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "perigon",
+  "extra": false
+ },
+ {
+  "name": "phare",
+  "title": "Phare",
+  "url": "https://mcp.phare.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "phare",
+  "extra": false
+ },
+ {
+  "name": "phrase",
+  "title": "Phrase",
+  "url": "https://mcp.eu.phrase.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "phrase",
+  "extra": false
+ },
+ {
+  "name": "pierce",
+  "title": "Pierce",
+  "url": "https://hirepierce.com/api/mcp/apps",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pierce",
+  "extra": false
+ },
+ {
+  "name": "pikzels",
+  "title": "Pikzels",
+  "url": "https://api.pikzels.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pikzels",
+  "extra": false
+ },
+ {
+  "name": "pinata",
+  "title": "Pinata",
+  "url": "https://mcp.pinata.cloud",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pinata",
+  "extra": false
+ },
+ {
+  "name": "pitchbook",
+  "title": "PitchBook",
+  "url": "https://premium.mcp.pitchbook.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pitchbook",
+  "extra": false
+ },
+ {
+  "name": "pixverse",
+  "title": "PixVerse",
+  "url": "https://mcp.pixverse.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pixverse",
+  "extra": false
+ },
+ {
+  "name": "planewx",
+  "title": "PlaneWX",
+  "url": "https://app.planewx.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "planewx",
+  "extra": false
+ },
+ {
+  "name": "planoly",
+  "title": "Planoly",
+  "url": "https://mcp.planoly.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "planoly",
+  "extra": false
+ },
+ {
+  "name": "planpadel",
+  "title": "PlanPadel",
+  "url": "https://planpadel.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "planpadel",
+  "extra": false
+ },
+ {
+  "name": "platform-executive",
+  "title": "Platform Executive",
+  "url": "https://mcp.platformexecutive.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "platform-executive",
+  "extra": false
+ },
+ {
+  "name": "plaud",
+  "title": "Plaud",
+  "url": "https://mcp.plaud.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "plaud",
+  "extra": false
+ },
+ {
+  "name": "plivo",
+  "title": "Plivo",
+  "url": "https://mcp.plivo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "plivo",
+  "extra": false
+ },
+ {
+  "name": "ploid",
+  "title": "Ploid",
+  "url": "https://api.ploid.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ploid",
+  "extra": false
+ },
+ {
+  "name": "plumbers-with-ai",
+  "title": "Plumbers with AI",
+  "url": "https://app.plumberswithai.com.au/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "plumbers-with-ai",
+  "extra": false
+ },
+ {
+  "name": "plunko",
+  "title": "Plunko",
+  "url": "https://plunko.no/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "plunko",
+  "extra": false
+ },
+ {
+  "name": "podtyper",
+  "title": "Podtyper",
+  "url": "https://worker.podtyper.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "podtyper",
+  "extra": false
+ },
+ {
+  "name": "policyseed",
+  "title": "Policyseed",
+  "url": "https://policyseed.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "policyseed",
+  "extra": false
+ },
+ {
+  "name": "pollo",
+  "title": "Pollo AI",
+  "url": "https://mcp.pollo.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pollo",
+  "extra": false
+ },
+ {
+  "name": "polymarket",
+  "title": "Polymarket",
+  "url": "https://mcp.polymarket.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "polymarket",
+  "extra": false
+ },
+ {
+  "name": "poppin",
+  "title": "Poppin",
+  "url": "https://mcp.poppin.sg/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "poppin",
+  "extra": false
+ },
+ {
+  "name": "postcue",
+  "title": "Postcue",
+  "url": "https://getpostcue.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "postcue",
+  "extra": false
+ },
+ {
+  "name": "posthog",
+  "title": "PostHog MCP",
+  "url": "https://mcp.posthog.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "posthog-mcp",
+  "extra": false
+ },
+ {
+  "name": "power-bi",
+  "title": "Power BI",
+  "url": "https://api.cursor.com/rest-mcp/power-bi/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "power-bi",
+  "extra": false
+ },
+ {
+  "name": "ppc-io",
+  "title": "PPC.io",
+  "url": "https://mcp.ppc.io",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ppc-io",
+  "extra": false
+ },
+ {
+  "name": "premierecopilot",
+  "title": "PremiereCopilot",
+  "url": "https://mcp.premierecopilot.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "premierecopilot",
+  "extra": false
+ },
+ {
+  "name": "primed-systems",
+  "title": "Primed Systems",
+  "url": "https://audit.primed.so/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "primed-systems",
+  "extra": false
+ },
+ {
+  "name": "process-street",
+  "title": "Process Street",
+  "url": "https://mcp.process.st/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "process-street",
+  "extra": false
+ },
+ {
+  "name": "productboard",
+  "title": "Productboard",
+  "url": "https://mcp.productboard.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "productboard",
+  "extra": false
+ },
+ {
+  "name": "profound",
+  "title": "Profound",
+  "url": "https://mcp.tryprofound.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "profound",
+  "extra": false
+ },
+ {
+  "name": "projekt",
+  "title": "Projekt",
+  "url": "https://api.projekt.works/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "projekt",
+  "extra": false
+ },
+ {
+  "name": "prologue",
+  "title": "Prologue",
+  "url": "https://prologue.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "prologue",
+  "extra": false
+ },
+ {
+  "name": "proofsource",
+  "title": "Proofsource",
+  "url": "https://app.proofsource.co/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "proofsource",
+  "extra": false
+ },
+ {
+  "name": "prosocial",
+  "title": "ProSocial",
+  "url": "https://app.tryprosocial.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "prosocial",
+  "extra": false
+ },
+ {
+  "name": "prpal",
+  "title": "PR Pal",
+  "url": "https://prpal.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "prpal",
+  "extra": false
+ },
+ {
+  "name": "publer",
+  "title": "Publer",
+  "url": "https://mcp.publer.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "publer",
+  "extra": false
+ },
+ {
+  "name": "publora",
+  "title": "Publora",
+  "url": "https://mcp.publora.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "publora",
+  "extra": false
+ },
+ {
+  "name": "pudgy-pms",
+  "title": "Pudgy PMS",
+  "url": "https://mcp.pudgyaipms.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pudgy-pms",
+  "extra": false
+ },
+ {
+  "name": "pulsy",
+  "title": "Pulsy",
+  "url": "https://protocols.pulsy.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pulsy",
+  "extra": false
+ },
+ {
+  "name": "pylon",
+  "title": "Pylon",
+  "url": "https://mcp.usepylon.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "pylon",
+  "extra": false
+ },
+ {
+  "name": "qa-army",
+  "title": "QA.army",
+  "url": "https://mcp.qa.army/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "qa-army",
+  "extra": false
+ },
+ {
+  "name": "qadvo",
+  "title": "Qadvo",
+  "url": "https://api.qadvo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "qadvo",
+  "extra": false
+ },
+ {
+  "name": "quantum-metric",
+  "title": "Quantum Metric",
+  "url": "https://api.quantummetric.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "quantum-metric",
+  "extra": false
+ },
+ {
+  "name": "querybear",
+  "title": "QueryBear",
+  "url": "https://mcp.querybear.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "querybear",
+  "extra": false
+ },
+ {
+  "name": "questrade",
+  "title": "Questrade",
+  "url": "https://mcp.questrade.com/v1/brokerage/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "questrade",
+  "extra": false
+ },
+ {
+  "name": "quickbooks-desktop-via-conductor",
+  "title": "QuickBooks Desktop via Conductor",
+  "url": "https://mcp.conductor.is/",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "quickbooks-desktop-via-conductor",
+  "extra": false
+ },
+ {
+  "name": "quickbooks-online",
+  "title": "Intuit QuickBooks",
+  "url": "https://mcp-e2e.quickbooks.intuit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "quickbooks-online",
+  "extra": false
+ },
+ {
+  "name": "quillshield",
+  "title": "QuillShield",
+  "url": "https://shield.quillaudits.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "quillshield",
+  "extra": false
+ },
+ {
+  "name": "raindrop",
+  "title": "Raindrop.io",
+  "url": "https://api.raindrop.io/rest/v2/ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "raindrop",
+  "extra": false
+ },
+ {
+  "name": "raspberry-ai",
+  "title": "Raspberry AI",
+  "url": "https://api.useraspberry.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "raspberry-ai",
+  "extra": false
+ },
+ {
+  "name": "raygun",
+  "title": "Raygun",
+  "url": "https://api.raygun.com/v3/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "raygun",
+  "extra": false
+ },
+ {
+  "name": "reachkit",
+  "title": "Reachkit",
+  "url": "https://reachkit.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "reachkit",
+  "extra": false
+ },
+ {
+  "name": "readwise",
+  "title": "Readwise",
+  "url": "https://mcp2.readwise.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "readwise",
+  "extra": false
+ },
+ {
+  "name": "readyroo",
+  "title": "ReadyRoo",
+  "url": "https://api.readyroo.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "readyroo",
+  "extra": false
+ },
+ {
+  "name": "realanalytica",
+  "title": "RealAnalytica",
+  "url": "https://www.realanalytica.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "realanalytica",
+  "extra": false
+ },
+ {
+  "name": "realorscam",
+  "title": "RealOrScam",
+  "url": "https://realorscam.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "realorscam",
+  "extra": false
+ },
+ {
+  "name": "reap",
+  "title": "reap",
+  "url": "https://mcp.reap.video/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "reap",
+  "extra": false
+ },
+ {
+  "name": "receiptor-ai",
+  "title": "Receiptor AI",
+  "url": "https://mcp.receiptor.ai",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "receiptor-ai",
+  "extra": false
+ },
+ {
+  "name": "reddit",
+  "title": "Reddit",
+  "url": "https://api.cursor.com/rest-mcp/reddit/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "reddit",
+  "extra": false
+ },
+ {
+  "name": "redirhub",
+  "title": "RedirHub",
+  "url": "https://mcp.redirhub.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "redirhub",
+  "extra": false
+ },
+ {
+  "name": "redo",
+  "title": "Redo",
+  "url": "https://mcp.getredo.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "redo",
+  "extra": false
+ },
+ {
+  "name": "redocly",
+  "title": "Redocly",
+  "url": "https://redocly.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "redocly",
+  "extra": false
+ },
+ {
+  "name": "reelsbuilder",
+  "title": "ReelsBuilder",
+  "url": "https://reelsbuilder.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "reelsbuilder",
+  "extra": false
+ },
+ {
+  "name": "reland",
+  "title": "Reland",
+  "url": "https://mcp.reland.com.br/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "reland",
+  "extra": false
+ },
+ {
+  "name": "relay",
+  "title": "Relay",
+  "url": "https://mcp.relayfi.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "relay",
+  "extra": false
+ },
+ {
+  "name": "releve-de-compte",
+  "title": "Relevé de Compte",
+  "url": "https://relevedecompte.fr/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "releve-de-compte",
+  "extra": false
+ },
+ {
+  "name": "repslog",
+  "title": "REPSLog",
+  "url": "https://api.reps-log.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "repslog",
+  "extra": false
+ },
+ {
+  "name": "revensi",
+  "title": "Revensi LLC",
+  "url": "https://app.revensi.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "revensi",
+  "extra": false
+ },
+ {
+  "name": "rho",
+  "title": "Rho",
+  "url": "https://rhoapi.rho.co/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "rho",
+  "extra": false
+ },
+ {
+  "name": "rillet",
+  "title": "Rillet",
+  "url": "https://api.rillet.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "rillet",
+  "extra": false
+ },
+ {
+  "name": "ringcentral-chat",
+  "title": "RingCentral Chat",
+  "url": "https://mcp.labs.ringcentral.com/ringex/v1.1.0/team-chat",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ringcentral-chat",
+  "extra": false
+ },
+ {
+  "name": "ringcentral-phone",
+  "title": "RingCentral Phone",
+  "url": "https://mcp.labs.ringcentral.com/ringex/phone",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "ringcentral-phone",
+  "extra": false
+ },
+ {
+  "name": "robinhood",
+  "title": "Robinhood",
+  "url": "https://agent.robinhood.com/mcp/trading",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "robinhood",
+  "extra": false
+ },
+ {
+  "name": "rocketreach",
+  "title": "RocketReach",
+  "url": "https://mcp.rocketreach.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "rocketreach",
+  "extra": false
+ },
+ {
+  "name": "rrsource",
+  "title": "RRSource",
+  "url": "https://rrsource.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "rrsource",
+  "extra": false
+ },
+ {
+  "name": "runneth",
+  "title": "Runneth",
+  "url": "https://mcp.runneth.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "runneth",
+  "extra": false
+ },
+ {
+  "name": "runta",
+  "title": "Runta",
+  "url": "https://mcp.runta.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "runta",
+  "extra": false
+ },
+ {
+  "name": "sabre-developer-hub",
+  "title": "Sabre Developer Hub",
+  "url": "https://developer.mcp.sabre.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sabre-developer-hub",
+  "extra": true
+ },
+ {
+  "name": "sakura-seats",
+  "title": "Sakura Seats",
+  "url": "https://mcp.sakuraseats.com/mcp/grok",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sakura-seats",
+  "extra": false
+ },
+ {
+  "name": "sally-by-norscout",
+  "title": "Sally by NorScout",
+  "url": "https://sally.norscout.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sally-by-norscout",
+  "extra": false
+ },
+ {
+  "name": "salsmart",
+  "title": "Salsmart",
+  "url": "https://salsmart.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "salsmart",
+  "extra": false
+ },
+ {
+  "name": "sandbox-co",
+  "title": "sandbox.co",
+  "url": "https://mcp.sandbox.co/directory",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sandbox-co",
+  "extra": false
+ },
+ {
+  "name": "scalable-capital",
+  "title": "Scalable Capital",
+  "url": "https://mcp.scalable.capital/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "scalable-capital",
+  "extra": false
+ },
+ {
+  "name": "scalepilot",
+  "title": "ScalePilot",
+  "url": "https://scalepilothq.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "scalepilot",
+  "extra": false
+ },
+ {
+  "name": "scite",
+  "title": "Scite",
+  "url": "https://api.scite.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "scite",
+  "extra": false
+ },
+ {
+  "name": "seatgeek",
+  "title": "SeatGeek",
+  "url": "https://mcp-app.seatgeek.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "seatgeek",
+  "extra": false
+ },
+ {
+  "name": "secondinbox",
+  "title": "SecondInbox",
+  "url": "https://secondinbox.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "secondinbox",
+  "extra": false
+ },
+ {
+  "name": "section-store",
+  "title": "Section Store",
+  "url": "https://mcp.section.store/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "section-store",
+  "extra": false
+ },
+ {
+  "name": "seepm",
+  "title": "Seepm",
+  "url": "https://www.seepm.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "seepm",
+  "extra": false
+ },
+ {
+  "name": "seline",
+  "title": "Seline",
+  "url": "https://api.seline.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "seline",
+  "extra": false
+ },
+ {
+  "name": "semrush",
+  "title": "Semrush",
+  "url": "https://mcp.semrush.com/v2/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "semrush",
+  "extra": false
+ },
+ {
+  "name": "sensya",
+  "title": "Sensya",
+  "url": "https://sensya.app/api/mcp/public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sensya",
+  "extra": false
+ },
+ {
+  "name": "sharepoint",
+  "title": "SharePoint",
+  "url": "https://api.cursor.com/rest-mcp/sharepoint/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sharepoint",
+  "extra": false
+ },
+ {
+  "name": "shiftbrook",
+  "title": "Shiftbrook",
+  "url": "https://shiftbrook.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shiftbrook",
+  "extra": false
+ },
+ {
+  "name": "shipbook",
+  "title": "Shipbook",
+  "url": "https://api.shipbook.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shipbook",
+  "extra": false
+ },
+ {
+  "name": "shopback",
+  "title": "ShopBack",
+  "url": "https://connect.shopback.com/shopping-agent/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shopback",
+  "extra": true
+ },
+ {
+  "name": "shopfront",
+  "title": "Shopfront",
+  "url": "https://shopfront.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shopfront",
+  "extra": false
+ },
+ {
+  "name": "shopify",
+  "title": "Shopify",
+  "url": "https://setup.shopify.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shopify-store",
+  "extra": false
+ },
+ {
+  "name": "shortsintel",
+  "title": "ShortsIntel",
+  "url": "https://www.shortsintel.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "shortsintel",
+  "extra": false
+ },
+ {
+  "name": "signal-house",
+  "title": "Signal House",
+  "url": "https://mcp.signalhouse.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "signal-house",
+  "extra": false
+ },
+ {
+  "name": "similarweb",
+  "title": "Similarweb",
+  "url": "https://mcp.similarweb.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "similarweb",
+  "extra": true
+ },
+ {
+  "name": "simpledock",
+  "title": "SimpleDock",
+  "url": "https://simpledock.ai/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "simpledock",
+  "extra": false
+ },
+ {
+  "name": "sinea",
+  "title": "Sinea",
+  "url": "https://sinea.se/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sinea",
+  "extra": false
+ },
+ {
+  "name": "sit-connect",
+  "title": "SIT Connect",
+  "url": "https://app.sitconnect.net/api/mcp/student",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sit-connect",
+  "extra": false
+ },
+ {
+  "name": "sitewarming",
+  "title": "SiteWarming",
+  "url": "https://mcp.sitewarming.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sitewarming",
+  "extra": false
+ },
+ {
+  "name": "sitework-by-sourcy",
+  "title": "Sitework by Sourcy",
+  "url": "https://mcp.siteworkbysourcy.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sitework-by-sourcy",
+  "extra": false
+ },
+ {
+  "name": "skilllr",
+  "title": "Skilllr",
+  "url": "https://skilllr.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "skilllr",
+  "extra": false
+ },
+ {
+  "name": "sleek",
+  "title": "Sleek",
+  "url": "https://sleek.design/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sleek",
+  "extra": false
+ },
+ {
+  "name": "smartlead",
+  "title": "Smartlead",
+  "url": "https://mcp.smartlead.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "smartlead",
+  "extra": false
+ },
+ {
+  "name": "smartsheet",
+  "title": "Smartsheet",
+  "url": "https://mcp.smartsheet.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "smartsheet",
+  "extra": true
+ },
+ {
+  "name": "smb-listings",
+  "title": "SMB Listings",
+  "url": "https://smblistings.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "smb-listings",
+  "extra": false
+ },
+ {
+  "name": "snaplii",
+  "title": "Snaplii",
+  "url": "https://aipayment.snaplii.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "snaplii",
+  "extra": false
+ },
+ {
+  "name": "snippet",
+  "title": "Snippet",
+  "url": "https://usesnippet.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "snippet",
+  "extra": false
+ },
+ {
+  "name": "sota2",
+  "title": "SOTA2",
+  "url": "https://www.sota2.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sota2",
+  "extra": false
+ },
+ {
+  "name": "sp-global",
+  "title": "S&P Global",
+  "url": "https://kfinance.kensho.com/integrations/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sp-global",
+  "extra": false
+ },
+ {
+  "name": "sparkle",
+  "title": "SPARKLE",
+  "url": "https://biz.s-parkle.co.jp/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "sparkle",
+  "extra": false
+ },
+ {
+  "name": "spellingjoy",
+  "title": "SpellingJoy",
+  "url": "https://mcp.spellingjoy.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "spellingjoy",
+  "extra": false
+ },
+ {
+  "name": "spiderlook",
+  "title": "Spiderlook",
+  "url": "https://api.spiderlook.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "spiderlook",
+  "extra": false
+ },
+ {
+  "name": "spiking",
+  "title": "Spiking",
+  "url": "https://mcp.spiking.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "spiking",
+  "extra": false
+ },
+ {
+  "name": "square",
+  "title": "Square",
+  "url": "https://mcp.squareup.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "square",
+  "extra": false
+ },
+ {
+  "name": "squarespace",
+  "title": "Squarespace",
+  "url": "https://mcp.squarespace.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "squarespace",
+  "extra": false
+ },
+ {
+  "name": "stable",
+  "title": "Stable",
+  "url": "https://mcp.usestable.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "stable",
+  "extra": true
+ },
+ {
+  "name": "stack-overflow",
+  "title": "Stack Overflow",
+  "url": "https://mcp.stackinternal.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "stack-overflow",
+  "extra": false
+ },
+ {
+  "name": "statsig",
+  "title": "Statsig",
+  "url": "https://api.statsig.com/v3/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "statsig",
+  "extra": false
+ },
+ {
+  "name": "stealthcrx",
+  "title": "StealthCRX",
+  "url": "https://mcp.stealthcrx.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "stealthcrx",
+  "extra": false
+ },
+ {
+  "name": "stocktwits",
+  "title": "Stocktwits",
+  "url": "https://mcp.stocktwits.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "stocktwits",
+  "extra": false
+ },
+ {
+  "name": "stratosphere-diagrams",
+  "title": "Stratosphere Diagrams",
+  "url": "https://mcp.stratospherediagrams.app/mcp/v2",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "stratosphere-diagrams",
+  "extra": false
+ },
+ {
+  "name": "strava",
+  "title": "Strava",
+  "url": "https://mcp.strava.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "strava",
+  "extra": false
+ },
+ {
+  "name": "streams",
+  "title": "Streams",
+  "url": "https://api.streams.chat/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "streams",
+  "extra": false
+ },
+ {
+  "name": "strokes",
+  "title": "Strokes",
+  "url": "https://api.strokes.ink/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "strokes",
+  "extra": false
+ },
+ {
+  "name": "subbly",
+  "title": "Subbly",
+  "url": "https://mcp.subbly.dev/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "subbly",
+  "extra": false
+ },
+ {
+  "name": "submagic",
+  "title": "Submagic",
+  "url": "https://api.submagic.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "submagic",
+  "extra": false
+ },
+ {
+  "name": "suncani-hvar",
+  "title": "Sunčani Hvar",
+  "url": "https://mcp.suncanihvar.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "suncani-hvar",
+  "extra": false
+ },
+ {
+  "name": "supered",
+  "title": "Supered",
+  "url": "https://app.supered.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "supered",
+  "extra": false
+ },
+ {
+  "name": "superset",
+  "title": "Superset",
+  "url": "https://www.supersetapp.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "superset",
+  "extra": false
+ },
+ {
+  "name": "surfnerd",
+  "title": "Surfnerd",
+  "url": "https://www.surfnerd.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "surfnerd",
+  "extra": false
+ },
+ {
+  "name": "surrounders",
+  "title": "Surrounders",
+  "url": "https://surrounders.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "surrounders",
+  "extra": false
+ },
+ {
+  "name": "synch",
+  "title": "Synch",
+  "url": "https://visibility.synchgtm.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "synch",
+  "extra": false
+ },
+ {
+  "name": "tactiq",
+  "title": "Tactiq",
+  "url": "https://mcp.tactiq.io",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tactiq",
+  "extra": false
+ },
+ {
+  "name": "take",
+  "title": "Take",
+  "url": "https://aivideoeditor.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "take",
+  "extra": false
+ },
+ {
+  "name": "takeprofit",
+  "title": "TakeProfit",
+  "url": "https://mcp.takeprofit.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "takeprofit",
+  "extra": false
+ },
+ {
+  "name": "talkmemo",
+  "title": "TalkMemo",
+  "url": "https://mcp.talkmemo.me/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "talkmemo",
+  "extra": false
+ },
+ {
+  "name": "tally",
+  "title": "Tally",
+  "url": "https://api.tally.so/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tally",
+  "extra": false
+ },
+ {
+  "name": "taskade",
+  "title": "Taskade",
+  "url": "https://www.taskade.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "taskade",
+  "extra": false
+ },
+ {
+  "name": "teams",
+  "title": "Teams",
+  "url": "https://api.cursor.com/rest-mcp/teams/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "teams",
+  "extra": false
+ },
+ {
+  "name": "teledirectmd",
+  "title": "TeleDirectMD",
+  "url": "https://mcp.teledirectmd.com/guides/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "teledirectmd",
+  "extra": false
+ },
+ {
+  "name": "teleion-labs",
+  "title": "Teleion Labs",
+  "url": "https://app.teleionlabs.com/mcp/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "teleion-labs",
+  "extra": false
+ },
+ {
+  "name": "templated",
+  "title": "Templated",
+  "url": "https://mcp.templated.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "templated",
+  "extra": false
+ },
+ {
+  "name": "tenured",
+  "title": "Tenured",
+  "url": "https://asktenured.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tenured",
+  "extra": false
+ },
+ {
+  "name": "terrads",
+  "title": "Terrads",
+  "url": "https://mcp.terrads.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "terrads",
+  "extra": false
+ },
+ {
+  "name": "tesla",
+  "title": "Tesla",
+  "url": "https://api.cursor.com/rest-mcp/tesla/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tesla",
+  "extra": false
+ },
+ {
+  "name": "the-drive-ai",
+  "title": "The Drive AI",
+  "url": "https://mcp.thedrive.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "the-drive-ai",
+  "extra": false
+ },
+ {
+  "name": "the-engine",
+  "title": "The Engine",
+  "url": "https://mcp.theengine.dev/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "the-engine",
+  "extra": false
+ },
+ {
+  "name": "the-logging-app",
+  "title": "The Logging App",
+  "url": "https://thelogging.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "the-logging-app",
+  "extra": false
+ },
+ {
+  "name": "tiktok-for-business",
+  "title": "TikTok for Business",
+  "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tiktok-for-business",
+  "extra": false
+ },
+ {
+  "name": "tinyfish",
+  "title": "TinyFish",
+  "url": "https://agent.tinyfish.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tinyfish",
+  "extra": false
+ },
+ {
+  "name": "tiro",
+  "title": "Tiro",
+  "url": "https://mcp.tiro.ooo/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tiro",
+  "extra": false
+ },
+ {
+  "name": "todev",
+  "title": "ToDev",
+  "url": "https://api.todev.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "todev",
+  "extra": false
+ },
+ {
+  "name": "todoist",
+  "title": "Todoist",
+  "url": "https://ai.todoist.net/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "todoist",
+  "extra": false
+ },
+ {
+  "name": "toku",
+  "title": "Toku",
+  "url": "https://api.toku.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "toku",
+  "extra": false
+ },
+ {
+  "name": "tolstoy",
+  "title": "Tolstoy",
+  "url": "https://apilb.gotolstoy.com/mcp/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tolstoy",
+  "extra": false
+ },
+ {
+  "name": "tomba",
+  "title": "Tomba",
+  "url": "https://mcp.tomba.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tomba",
+  "extra": false
+ },
+ {
+  "name": "toneclone",
+  "title": "ToneClone",
+  "url": "https://mcp.toneclone.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "toneclone",
+  "extra": false
+ },
+ {
+  "name": "torim",
+  "title": "Torim",
+  "url": "https://torim.ai/api/customer/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "torim",
+  "extra": false
+ },
+ {
+  "name": "totem-vc",
+  "title": "Totem VC",
+  "url": "https://mcp.totemvc.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "totem-vc",
+  "extra": false
+ },
+ {
+  "name": "tovel-ai",
+  "title": "Tovel AI",
+  "url": "https://web.tovel.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tovel-ai",
+  "extra": false
+ },
+ {
+  "name": "trabajos-online",
+  "title": "Trabajos Online",
+  "url": "https://trabajosonline.org/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "trabajos-online",
+  "extra": false
+ },
+ {
+  "name": "tradechain",
+  "title": "TradeChain",
+  "url": "https://www.trade-chain.xyz/api/mcp/public",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tradechain",
+  "extra": false
+ },
+ {
+  "name": "tradepick4u",
+  "title": "TradePick4U",
+  "url": "https://www.tradepick4u.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tradepick4u",
+  "extra": false
+ },
+ {
+  "name": "tradic",
+  "title": "TRADIC",
+  "url": "https://app.tradicapp.com/mcp-grok",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tradic",
+  "extra": false
+ },
+ {
+  "name": "trafficor",
+  "title": "Trafficor",
+  "url": "https://trafficor.net/state-approvals/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "trafficor",
+  "extra": false
+ },
+ {
+  "name": "trello",
+  "title": "Trello",
+  "url": "https://mcp.trello.com/v1",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "trello",
+  "extra": false
+ },
+ {
+  "name": "trellodial",
+  "title": "TrelloDial",
+  "url": "https://app.trellodial.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "trellodial",
+  "extra": false
+ },
+ {
+  "name": "trendwidget",
+  "title": "TrendWidget",
+  "url": "https://api.trendwidget.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "trendwidget",
+  "extra": false
+ },
+ {
+  "name": "tripsy",
+  "title": "Tripsy LLC",
+  "url": "https://mcp.tripsy.app",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "tripsy",
+  "extra": false
+ },
+ {
+  "name": "twelfth",
+  "title": "Twelfth",
+  "url": "https://api.twelfth.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "twelfth",
+  "extra": false
+ },
+ {
+  "name": "twelve-data",
+  "title": "Twelve Data",
+  "url": "https://mcp.twelvedata.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "twelve-data",
+  "extra": false
+ },
+ {
+  "name": "twenty",
+  "title": "Twenty",
+  "url": "https://api.twenty.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "twenty",
+  "extra": false
+ },
+ {
+  "name": "typeform",
+  "title": "Typeform",
+  "url": "https://api.typeform.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "typeform",
+  "extra": false
+ },
+ {
+  "name": "uber-courier",
+  "title": "Uber Courier",
+  "url": "https://api.cursor.com/rest-mcp/uber/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "uber-courier",
+  "extra": false
+ },
+ {
+  "name": "upsmith",
+  "title": "UpSmith",
+  "url": "https://mcp.upsmith.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "upsmith",
+  "extra": false
+ },
+ {
+  "name": "upwork",
+  "title": "Upwork",
+  "url": "https://mcp.upwork.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "upwork",
+  "extra": false
+ },
+ {
+  "name": "usercall",
+  "title": "usercall",
+  "url": "https://mcp.usercall.co",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "usercall",
+  "extra": false
+ },
+ {
+  "name": "veriacta",
+  "title": "VeriActa",
+  "url": "https://veriacta.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "veriacta",
+  "extra": false
+ },
+ {
+  "name": "versatly",
+  "title": "Versatly",
+  "url": "https://trustline.app/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "versatly",
+  "extra": false
+ },
+ {
+  "name": "vinc",
+  "title": "Vinc",
+  "url": "https://mcp.vincs.io/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "vinc",
+  "extra": false
+ },
+ {
+  "name": "vinify",
+  "title": "Vinify AS",
+  "url": "https://ai-ws.vinify.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "vinify",
+  "extra": false
+ },
+ {
+  "name": "vitalsentinel",
+  "title": "VitalSentinel",
+  "url": "https://mcp.vitalsentinel.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "vitalsentinel",
+  "extra": false
+ },
+ {
+  "name": "vizi",
+  "title": "Vizi",
+  "url": "https://app.vizii.io/api/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "vizi",
+  "extra": false
+ },
+ {
+  "name": "vonage",
+  "title": "Vonage",
+  "url": "https://documentation-mcp.vonage.dev/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "vonage",
+  "extra": false
+ },
+ {
+  "name": "voyage-labs",
+  "title": "Voyage Labs",
+  "url": "https://mcp.voyagelabs.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "voyage-labs",
+  "extra": false
+ },
+ {
+  "name": "wabee",
+  "title": "Wabee",
+  "url": "https://api.wabee.chat/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wabee",
+  "extra": false
+ },
+ {
+  "name": "walmart",
+  "title": "Walmart",
+  "url": "https://sparky-mcp.walmart.com",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "walmart",
+  "extra": false
+ },
+ {
+  "name": "wander",
+  "title": "Wander.com",
+  "url": "https://mcp.wander.com/mcp/grok",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wander",
+  "extra": false
+ },
+ {
+  "name": "webex",
+  "title": "Webex",
+  "url": "https://mcp.webexapis.com/mcp/webex-suite",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "webex",
+  "extra": false
+ },
+ {
+  "name": "webull",
+  "title": "Webull",
+  "url": "https://api.webull.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "webull",
+  "extra": false
+ },
+ {
+  "name": "weddingkart",
+  "title": "Weddingkart",
+  "url": "https://mcp.weddingkart.co/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "weddingkart",
+  "extra": false
+ },
+ {
+  "name": "wego",
+  "title": "Wego",
+  "url": "https://mcp.wego.com/public-app/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wego",
+  "extra": false
+ },
+ {
+  "name": "whatsable",
+  "title": "Whatsable",
+  "url": "https://api.whatsable.app/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "whatsable",
+  "extra": false
+ },
+ {
+  "name": "while-you-talk",
+  "title": "While You Talk",
+  "url": "https://app.whileyoutalk.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "while-you-talk",
+  "extra": false
+ },
+ {
+  "name": "windsor-ai",
+  "title": "Windsor.ai",
+  "url": "https://mcp.windsor.ai",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "windsor-ai",
+  "extra": false
+ },
+ {
+  "name": "wolfram",
+  "title": "Wolfram",
+  "url": "https://agenttools.wolfram.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wolfram",
+  "extra": false
+ },
+ {
+  "name": "wonder-film",
+  "title": "Wonder",
+  "url": "https://mcp.joinwonder.film/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wonder-film",
+  "extra": false
+ },
+ {
+  "name": "workable",
+  "title": "Workable",
+  "url": "https://mcp.workable.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "workable",
+  "extra": false
+ },
+ {
+  "name": "wren",
+  "title": "Wren",
+  "url": "https://mcp.wrenapp.ai/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wren",
+  "extra": false
+ },
+ {
+  "name": "wrike",
+  "title": "Wrike",
+  "url": "https://mcp.wrike.com/v2",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "wrike",
+  "extra": true
+ },
+ {
+  "name": "x",
+  "title": "X",
+  "url": "https://api.x.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "x",
+  "extra": true
+ },
+ {
+  "name": "x-ads",
+  "title": "X Ads",
+  "url": "https://ads-api.x.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "x-ads",
+  "extra": true
+ },
+ {
+  "name": "x-money",
+  "title": "X Money",
+  "url": "https://mcp.money.x.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "x-money",
+  "extra": false
+ },
+ {
+  "name": "xero",
+  "title": "Xero",
+  "url": "https://mcp.xero.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "xero",
+  "extra": false
+ },
+ {
+  "name": "y-combinator",
+  "title": "Y Combinator",
+  "url": "https://api.ycombinator.com/v1/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "y-combinator",
+  "extra": false
+ },
+ {
+  "name": "yito-ai",
+  "title": "Yito AI",
+  "url": "https://yito.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "yito-ai",
+  "extra": false
+ },
+ {
+  "name": "zarla",
+  "title": "Zarla",
+  "url": "https://www.zarla.com/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "zarla",
+  "extra": false
+ },
+ {
+  "name": "zendesk",
+  "title": "Zendesk",
+  "url": "https://mcp.zendesk.com/integrations/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "zendesk",
+  "extra": false
+ },
+ {
+  "name": "zolt-ai",
+  "title": "Zolt AI",
+  "url": "https://app.getzolt.ai/api/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "zolt-ai",
+  "extra": false
+ },
+ {
+  "name": "zoom",
+  "title": "Zoom",
+  "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "zoom",
+  "extra": true
+ },
+ {
+  "name": "zuvrel",
+  "title": "Zuvrel",
+  "url": "https://app.zuvrel.com/mcp",
+  "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+  "source": "zuvrel",
+  "extra": false
+ }
+]

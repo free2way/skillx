@@ -1,0 +1,2469 @@
+{
+ "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+ "items": [
+  {
+   "id": "teaching/create-learning-path",
+   "plugin": "teaching",
+   "source": "teaching",
+   "name": "create-learning-path",
+   "title": "学习路线",
+   "desc": "根据当前基础制定个人学习计划，设置里程碑与练习。",
+   "category": "学习成长",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "6f1da96fe2bd7af8e7ea39feaceb4255c0d85d23b00e37dd08cda3081efe5094"
+  },
+  {
+   "id": "teaching/run-learning-retrospective",
+   "plugin": "teaching",
+   "source": "teaching",
+   "name": "run-learning-retrospective",
+   "title": "学习复盘",
+   "desc": "回顾学习进度，识别阻碍并调整下一阶段练习。",
+   "category": "学习成长",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "6f1da96fe2bd7af8e7ea39feaceb4255c0d85d23b00e37dd08cda3081efe5094"
+  },
+  {
+   "id": "continual-learning/continual-learning",
+   "plugin": "continual-learning",
+   "source": "continual-learning",
+   "name": "continual-learning",
+   "title": "持续学习",
+   "desc": "从历史会话中整理长期有效的约定，维护项目指引。",
+   "category": "学习成长",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "Hooks",
+    "子代理"
+   ],
+   "needs": [
+    "插件包含 Hooks 自动钩子。本工具不载入钩子，自动循环等行为可能不可用。",
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "依赖 Cursor 专用环境，其他平台只能使用部分指引。"
+   ],
+   "related": [],
+   "hash": "c8b0d2188653779df951ea9513240b4c57eca014450f34d03278991b4de42e33"
+  },
+  {
+   "id": "cursor-team-kit/check-compiler-errors",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "check-compiler-errors",
+   "title": "编译检查",
+   "desc": "运行编译和类型检查，定位构建失败的文件与原因。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/control-cli",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "control-cli",
+   "title": "终端交互",
+   "desc": "搭建可重复的命令行交互环境，追踪运行状态和性能。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/control-ui",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "control-ui",
+   "title": "界面自动化",
+   "desc": "驱动浏览器和桌面界面，复现交互并验证页面行为。",
+   "category": "设计创意",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "浏览器验收可能需要 Playwright。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/deslop",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "deslop",
+   "title": "代码精简",
+   "desc": "清理 AI 生成的冗余逻辑和注释，让代码符合项目风格。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/fix-ci",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "fix-ci",
+   "title": "修复 CI",
+   "desc": "定位拉取请求中失败的检查，分析运行日志并修复构建问题。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/fix-merge-conflicts",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "fix-merge-conflicts",
+   "title": "解决合并冲突",
+   "desc": "处理分支冲突并运行构建与测试，验证合并结果。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/get-pr-comments",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "get-pr-comments",
+   "title": "评审意见",
+   "desc": "读取当前拉取请求的评审意见，归纳待处理的问题。",
+   "category": "办公协作",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/loop-on-ci",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "loop-on-ci",
+   "title": "跟进 CI",
+   "desc": "持续检查 CI 状态，定位并跟进未通过的任务。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/make-pr-easy-to-review",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "make-pr-easy-to-review",
+   "title": "优化变更说明",
+   "desc": "整理提交历史和变更描述，帮助评审者快速理解修改。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/new-branch-and-pr",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "new-branch-and-pr",
+   "title": "创建分支",
+   "desc": "从新分支开始工作，整理提交并创建拉取请求。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/pr-review-canvas",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "pr-review-canvas",
+   "title": "评审画布",
+   "desc": "将 PR 差异和关键代码组织成交互式审查页面。",
+   "category": "设计创意",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/review-and-ship",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "review-and-ship",
+   "title": "审查与交付",
+   "desc": "核查分支意图、潜在缺陷与测试覆盖，准备交付变更。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/run-smoke-tests",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "run-smoke-tests",
+   "title": "冒烟测试",
+   "desc": "使用 Playwright 跑通核心用户路径，复现并验证界面问题。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "浏览器验收可能需要 Playwright。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/thermo-nuclear-code-quality-review",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "thermo-nuclear-code-quality-review",
+   "title": "深度代码审查",
+   "desc": "检查过度抽象、超长函数和难以维护的代码结构。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/verify-this",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "verify-this",
+   "title": "验证结论",
+   "desc": "把判断转化为可测试的假设，收集本地证据验证结果。",
+   "category": "代码质量",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/weekly-review",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "weekly-review",
+   "title": "每周回顾",
+   "desc": "汇总一周提交，按修复、功能和工程改进梳理进展。",
+   "category": "办公协作",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/what-did-i-get-done",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "what-did-i-get-done",
+   "title": "工作总结",
+   "desc": "按指定时间段整理个人提交，生成简明进度报告。",
+   "category": "办公协作",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "cursor-team-kit/workflow-from-chats",
+   "plugin": "cursor-team-kit",
+   "source": "cursor-team-kit",
+   "name": "workflow-from-chats",
+   "title": "提炼工作流",
+   "desc": "从 Cursor 对话中发现稳定的工程习惯，整理成可复用流程。",
+   "category": "开发工具",
+   "version": "1.2.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "2836c9c70089c4bfa6b17c44741d4ab5ff92454a08731bf39f71f7b421ed648a"
+  },
+  {
+   "id": "thermos/thermo-nuclear-code-quality-review",
+   "plugin": "thermos",
+   "source": "thermos",
+   "name": "thermo-nuclear-code-quality-review",
+   "title": "深度代码审查",
+   "desc": "检查过度抽象、超长函数和难以维护的代码结构。",
+   "category": "代码质量",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "d5519e3a5d069676af94c51a1cd9e909b4adc2b409b4070ab089d86cfaf2d75b"
+  },
+  {
+   "id": "thermos/thermo-nuclear-review",
+   "plugin": "thermos",
+   "source": "thermos",
+   "name": "thermo-nuclear-review",
+   "title": "综合审计",
+   "desc": "审查分支变更的正确性与安全性，查找有证据的缺陷。",
+   "category": "代码质量",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "d5519e3a5d069676af94c51a1cd9e909b4adc2b409b4070ab089d86cfaf2d75b"
+  },
+  {
+   "id": "thermos/thermos",
+   "plugin": "thermos",
+   "source": "thermos",
+   "name": "thermos",
+   "title": "联合评审",
+   "desc": "并行开展两项深度代码审查，合并问题清单和建议。",
+   "category": "代码质量",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "d5519e3a5d069676af94c51a1cd9e909b4adc2b409b4070ab089d86cfaf2d75b"
+  },
+  {
+   "id": "create-plugin/create-plugin-scaffold",
+   "plugin": "create-plugin",
+   "source": "create-plugin",
+   "name": "create-plugin-scaffold",
+   "title": "插件脚手架",
+   "desc": "生成 Cursor 插件目录、清单和必要的配置文件。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "daa1cf8745065b764f0212c8d9dc26bbd085d910570596ea563044251ef060e6"
+  },
+  {
+   "id": "create-plugin/review-plugin-submission",
+   "plugin": "create-plugin",
+   "source": "create-plugin",
+   "name": "review-plugin-submission",
+   "title": "插件审查",
+   "desc": "核对插件提交内容是否满足市场的结构和发布要求。",
+   "category": "代码质量",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理",
+    "规则"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "daa1cf8745065b764f0212c8d9dc26bbd085d910570596ea563044251ef060e6"
+  },
+  {
+   "id": "ralph-loop/cancel-ralph",
+   "plugin": "ralph-loop",
+   "source": "ralph-loop",
+   "name": "cancel-ralph",
+   "title": "停止循环",
+   "desc": "停止当前工作区里正在运行的 Ralph 循环任务。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "Hooks"
+   ],
+   "needs": [
+    "插件包含 Hooks 自动钩子。本工具不载入钩子，自动循环等行为可能不可用。"
+   ],
+   "related": [],
+   "hash": "fbe189d99d66795eaee8bca48bbd256d277ff20c614758b5c8988bb34dc18f7e"
+  },
+  {
+   "id": "ralph-loop/ralph-loop",
+   "plugin": "ralph-loop",
+   "source": "ralph-loop",
+   "name": "ralph-loop",
+   "title": "迭代执行",
+   "desc": "通过 Cursor 钩子重复执行任务，直到满足指定完成条件。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "Hooks"
+   ],
+   "needs": [
+    "插件包含 Hooks 自动钩子。本工具不载入钩子，自动循环等行为可能不可用。"
+   ],
+   "related": [],
+   "hash": "fbe189d99d66795eaee8bca48bbd256d277ff20c614758b5c8988bb34dc18f7e"
+  },
+  {
+   "id": "ralph-loop/ralph-loop-help",
+   "plugin": "ralph-loop",
+   "source": "ralph-loop",
+   "name": "ralph-loop-help",
+   "title": "循环指南",
+   "desc": "了解 Ralph 循环的工作原理、参数与停止方式。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "Hooks"
+   ],
+   "needs": [
+    "插件包含 Hooks 自动钩子。本工具不载入钩子，自动循环等行为可能不可用。"
+   ],
+   "related": [],
+   "hash": "fbe189d99d66795eaee8bca48bbd256d277ff20c614758b5c8988bb34dc18f7e"
+  },
+  {
+   "id": "agent-compatibility/check-agent-compatibility",
+   "plugin": "agent-compatibility",
+   "source": "agent-compatibility",
+   "name": "check-agent-compatibility",
+   "title": "代理兼容性",
+   "desc": "检查仓库的启动步骤、验证流程和文档能否供代理直接使用。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "f89ddddb0b39420f6ffe8fa3a7d528a3181e8bfa3c98520b8edd7acba7931e17"
+  },
+  {
+   "id": "cli-for-agent/cli-for-agents",
+   "plugin": "cli-for-agent",
+   "source": "cli-for-agent",
+   "name": "cli-for-agents",
+   "title": "命令行设计",
+   "desc": "为 AI 代理设计结构清晰、输出可解析的命令行工具。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "c30282732a2af698676a7bd04060710cd81596f9886d22ade661818db6bd0465"
+  },
+  {
+   "id": "pr-review-canvas/pr-review-canvas",
+   "plugin": "pr-review-canvas",
+   "source": "pr-review-canvas",
+   "name": "pr-review-canvas",
+   "title": "评审画布",
+   "desc": "将 PR 差异和关键代码组织成交互式审查页面。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "依赖 Cursor 专用环境，其他平台只能使用部分指引。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "619527e29c85bc5e90d63bcd9c69d6a6856de225579792519a291723bc2a0087"
+  },
+  {
+   "id": "docs-canvas/docs-canvas",
+   "plugin": "docs-canvas",
+   "source": "docs-canvas",
+   "name": "docs-canvas",
+   "title": "文档画布",
+   "desc": "用可导航的 Cursor 画布呈现架构文档、API 和操作指南。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "依赖 Cursor 专用环境，其他平台只能使用部分指引。"
+   ],
+   "related": [],
+   "hash": "d4f327e2549d2176bc6f285073bfb9f633c24db3063527ada524c9e467e0e72c"
+  },
+  {
+   "id": "cursor-sdk/cursor-sdk",
+   "plugin": "cursor-sdk",
+   "source": "cursor-sdk",
+   "name": "cursor-sdk",
+   "title": "Cursor SDK",
+   "desc": "使用 Cursor SDK 构建应用、自动化脚本和 CI 流程。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "21ccc29021774d184c9da522971b8caed40823210a6aa04533073f5510ec7468"
+  },
+  {
+   "id": "origin-apps/origin-api",
+   "plugin": "origin-apps",
+   "source": "origin-apps",
+   "name": "origin-api",
+   "title": "Origin 接口",
+   "desc": "调用 Origin API，开发与代码托管流程集成的应用。",
+   "category": "开发工具",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "62c17e62867a35112cc1cff4c2b4a5d172d9cf4fd157dde8522ce4cad93a8476"
+  },
+  {
+   "id": "origin-apps/port-github-app-to-origin",
+   "plugin": "origin-apps",
+   "source": "origin-apps",
+   "name": "port-github-app-to-origin",
+   "title": "迁移 GitHub 应用",
+   "desc": "评估已有 GitHub 应用的接口依赖，迁移至 Origin。",
+   "category": "开发工具",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "62c17e62867a35112cc1cff4c2b4a5d172d9cf4fd157dde8522ce4cad93a8476"
+  },
+  {
+   "id": "orchestrate/orchestrate",
+   "plugin": "orchestrate",
+   "source": "orchestrate",
+   "name": "orchestrate",
+   "title": "任务编排",
+   "desc": "将大型目标拆成可验证的子任务，协调多个代理执行。",
+   "category": "开发工具",
+   "version": "1.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "包含辅助脚本。安装时不会运行脚本，请在使用前检查。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "1bbc9a440dfbe2ca36d80f375be242a822ecfb45f66f86bdd96ce77717c93a62"
+  },
+  {
+   "id": "pstack/architect",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "architect",
+   "title": "架构设计",
+   "desc": "动手前勾勒核心类型、函数签名和模块边界，找出最小可行结构。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/arena",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "arena",
+   "title": "方案竞赛",
+   "desc": "让多个候选独立解决同一问题，按统一标准实测、选择并整合方案。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/automate-me",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "automate-me",
+   "title": "提炼个人工作流",
+   "desc": "从用户指定的示例提炼可复用的个人工作模式，生成或更新技能。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/benchmark-checklist",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "benchmark-checklist",
+   "title": "性能测量检查",
+   "desc": "检查瓶颈、误差、样本、可重复性及性能数据能否支持结论。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/blast-radius",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "blast-radius",
+   "title": "影响范围分析",
+   "desc": "从变更追踪调用方和相关功能，找出差异之外可能出现的回归。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/bro",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "bro",
+   "title": "说人话",
+   "desc": "用日常语言重述上一条消息，保留关键结论和行动项。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/correct",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "correct",
+   "title": "防止错误复发",
+   "desc": "找出项目中反复出现的错误，用测试、类型或检查规则防止复发。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/create-formal-verification-skill",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "create-formal-verification-skill",
+   "title": "创建形式化验证技能",
+   "desc": "为高代价故障设计模型和属性检查，生成项目级形式化验证技能。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/create-verification-skill",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "create-verification-skill",
+   "title": "创建验收技能",
+   "desc": "把真实用户操作、可观察结果和复现命令写成项目级验收技能。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "浏览器验收可能需要 Playwright。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/figure-it-out",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "figure-it-out",
+   "title": "制定复杂任务方案",
+   "desc": "为常规流程无法覆盖的迁移或跨模块任务设计可审查、可验证的执行步骤。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/how",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "how",
+   "title": "解释实现",
+   "desc": "沿真实代码路径解释功能如何工作，标出关键文件和状态变化。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/in-your-own-words",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "in-your-own-words",
+   "title": "复述目标",
+   "desc": "用自己的话复述用户要解决的问题、目标和约束，澄清理解。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/interrogate",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "interrogate",
+   "title": "对抗式审查",
+   "desc": "从反例和失败路径审查代码或设计，只报告可复现的问题，不修改实现。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/ketchup",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "ketchup",
+   "title": "进度回顾",
+   "desc": "总结本次对话自上次交流以来的变更、验证结果和待办事项。",
+   "category": "办公协作",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/ketchup-video",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "ketchup-video",
+   "title": "视频回顾",
+   "desc": "根据本次对话制作带字幕的简短进度视频，需具备本地渲染工具。",
+   "category": "设计创意",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/maintain-formal-verification-skill",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "maintain-formal-verification-skill",
+   "title": "维护形式化验证",
+   "desc": "代码变化后更新模型、验证程序和属性，区分真实缺陷与模型过期。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/maintain-verification-skill",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "maintain-verification-skill",
+   "title": "维护验收技能",
+   "desc": "检查验收步骤和功能清单是否与应用现状一致，修复过时的验证路径。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/make-bot-ui",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "make-bot-ui",
+   "title": "机器人操作面板",
+   "desc": "为 Webhook 机器人设计触发页面，发送密钥只保留在服务端。",
+   "category": "设计创意",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/no-comments",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "no-comments",
+   "title": "审查代码注释",
+   "desc": "审查冗余注释与变通方案，保留许可、接口契约及有依据的外部限制。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/no-prose",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "no-prose",
+   "title": "精简代理规则",
+   "desc": "审查代理指令，将可强制执行的规范转成代码、类型或自动化检查。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/poteto-help",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "poteto-help",
+   "title": "中文使用指南",
+   "desc": "介绍 pstack 中文版、推荐工作流或生成示例提示词，不启动任务。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/poteto-mode",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "poteto-mode",
+   "title": "工程工作流",
+   "desc": "使用 pstack 处理排错、开发、重构、性能分析和验收，按任务选择流程并给出证据。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "包含辅助脚本。安装时不会运行脚本，请在使用前检查。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-attack-the-premise",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-attack-the-premise",
+   "title": "验证前提",
+   "desc": "多个方案在同一检查失败时，提取并直接检验它们共有的假设。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-boundary-discipline",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-boundary-discipline",
+   "title": "边界校验",
+   "desc": "集中处理外部输入、错误和框架适配，保持内部业务逻辑清晰。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-build-the-lever",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-build-the-lever",
+   "title": "构建可复用工具",
+   "desc": "为批量改动或重复验证建立可重跑的脚本、生成器或自动检查。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-encode-lessons-in-structure",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-encode-lessons-in-structure",
+   "title": "固化经验",
+   "desc": "把重复提醒转化为可维护的结构约束、元数据或自动检查。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-exhaust-the-design-space",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-exhaust-the-design-space",
+   "title": "比较设计方案",
+   "desc": "为缺少先例的交互或架构问题制作多个原型并按相同标准评估。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-experience-first",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-experience-first",
+   "title": "用户体验优先",
+   "desc": "在产品和功能取舍中依据真实使用路径判断价值与成本。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-explain-the-number",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-explain-the-number",
+   "title": "解释测量结果",
+   "desc": "确认测量的对象、限制因素及替代解释，避免把噪声当成改进。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-fix-root-causes",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-fix-root-causes",
+   "title": "修复根因",
+   "desc": "从现象追踪到第一个错误状态，用证据验证根因以及修复效果。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-foundational-thinking",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-foundational-thinking",
+   "title": "先设计数据结构",
+   "desc": "编码前明确核心数据结构、构建顺序和并发参与方共享的状态。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-guard-the-context-window",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-guard-the-context-window",
+   "title": "管理上下文",
+   "desc": "控制大文件、长输出和并行任务占用的上下文，保留必要证据。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-laziness-protocol",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-laziness-protocol",
+   "title": "最小有效改动",
+   "desc": "评估重构与抽象的必要性，优先删减并控制变更范围。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-make-operations-idempotent",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-make-operations-idempotent",
+   "title": "操作幂等",
+   "desc": "设计能在中断和重试后安全收敛到同一结果的命令或流程。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-migrate-callers-then-delete-legacy-apis",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-migrate-callers-then-delete-legacy-apis",
+   "title": "迁移旧接口",
+   "desc": "更新内部接口的调用方并验证后，移除不再需要的旧接口。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-minimize-reader-load",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-minimize-reader-load",
+   "title": "降低阅读负担",
+   "desc": "识别隐式状态和多余层级，缩短读者追踪代码所需的路径。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-model-the-domain",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-model-the-domain",
+   "title": "领域建模",
+   "desc": "把散落的状态判断和重复假设整理成可验证的数据结构。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-never-block-on-the-human",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-never-block-on-the-human",
+   "title": "自主推进",
+   "desc": "在已授权范围内自行处理可逆选择，明确真正需要用户决定的事项。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-outcome-oriented-execution",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-outcome-oriented-execution",
+   "title": "面向结果执行",
+   "desc": "为分阶段重写或迁移定义最终状态，避免遗留临时过渡结构。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-prove-it-works",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-prove-it-works",
+   "title": "实证验收",
+   "desc": "用实际产物和真实操作路径验证目标，说明已验证与未验证部分。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-redesign-from-first-principles",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-redesign-from-first-principles",
+   "title": "从需求重构",
+   "desc": "把新增需求纳入基础设计，比较整体重构和局部修补的代价。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-separate-before-serializing-shared-state",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-separate-before-serializing-shared-state",
+   "title": "隔离并发写入",
+   "desc": "并发修改同一资源时，先分离写入目标，再评估同步需求。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-sequence-verifiable-units",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-sequence-verifiable-units",
+   "title": "分步验证",
+   "desc": "把迁移和批量变更拆为有先后关系、可独立验收的小步骤。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-subtract-before-you-add",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-subtract-before-you-add",
+   "title": "先减后加",
+   "desc": "梳理无效路径并移除冗余，再在更简单的基础上实现需求。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-test-behavior-not-implementation",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-test-behavior-not-implementation",
+   "title": "测试可观察行为",
+   "desc": "根据使用者能观察到的结果编写测试，减少对内部实现的耦合。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/principle-type-system-discipline",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "principle-type-system-discipline",
+   "title": "类型约束",
+   "desc": "设计类型和函数签名，让非法状态难以构造，并在边界解析外部数据。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/recall",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "recall",
+   "title": "恢复工作上下文",
+   "desc": "结合用户指定的历史记录与当前项目状态，还原近期工作的进度。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/reflect",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "reflect",
+   "title": "提炼会话经验",
+   "desc": "从本次会话提炼可复用经验，建议具体的规则或代码变更。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/reframe",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "reframe",
+   "title": "重新表述问题",
+   "desc": "用专业术语和相邻领域的概念重新描述问题，帮助发现新方案。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/setup-pstack",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "setup-pstack",
+   "title": "配置与诊断",
+   "desc": "查看 pstack 中文版安装状态、模型继承和子代理设置，按需调整。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/sharpen",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "sharpen",
+   "title": "改进提示词",
+   "desc": "保持原有范围，补充验收标准、关键约束和证据要求。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/show-me-your-work",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "show-me-your-work",
+   "title": "记录决策",
+   "desc": "为长任务记录关键决策、证据与进度，便于追溯和交接。",
+   "category": "办公协作",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "包含辅助脚本。安装时不会运行脚本，请在使用前检查。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/statechart",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "statechart",
+   "title": "验证状态机",
+   "desc": "用 TLC 检查 TLA+ 模型或验证 Lean 证明，生成 Mermaid 状态图。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "包含辅助脚本。安装时不会运行脚本，请在使用前检查。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/swarm",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "swarm",
+   "title": "并行分工",
+   "desc": "划分独立工作范围，调度可用子代理，核对结果并汇总报告。",
+   "category": "开发工具",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/tdd",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "tdd",
+   "title": "测试驱动开发",
+   "desc": "仅在明确要求 TDD 或回归测试时使用，先验证失败，再修复和重构。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/teach",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "teach",
+   "title": "讲解工程实践",
+   "desc": "结合源码和案例讲清一项工作的原理、取舍与实践方法。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/technical-writing",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "technical-writing",
+   "title": "技术写作",
+   "desc": "按目标读者组织说明文档、变更说明和操作指南，确保步骤可验证。",
+   "category": "办公协作",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/typescript-best-practices",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "typescript-best-practices",
+   "title": "TypeScript 实践",
+   "desc": "阅读或修改 TypeScript 与 TSX 代码时检查类型、接口与常见陷阱。",
+   "category": "代码质量",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/unslop",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "unslop",
+   "title": "精简文字",
+   "desc": "改写空泛或机械的文字，保留事实、语气和重要细节。",
+   "category": "办公协作",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "pstack/why",
+   "plugin": "pstack",
+   "source": "pstack",
+   "name": "why",
+   "title": "追溯设计原因",
+   "desc": "从提交、上下文和代码证据追溯设计决策或回归的起因。",
+   "category": "学习成长",
+   "version": "0.15.51",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "包含中文平台适配和关联资料。可按需启用单项，也可选择完整 pstack 套件。"
+   ],
+   "related": [],
+   "hash": "679f4a484748546ac5a4f4d2f88ede41258e9d86786c9d33ce501089f50dbf18"
+  },
+  {
+   "id": "dyl-stack/build-figma",
+   "plugin": "dyl-stack",
+   "source": "dyl-stack",
+   "name": "build-figma",
+   "title": "还原设计稿",
+   "desc": "从 Figma 设计链接提取布局和视觉细节，将设计转换为代码。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "需连接 Figma MCP，另需 figma-design-to-code 和 cursor-team-kit 的界面验收工具。"
+   ],
+   "related": [
+    "cursor-team-kit/verify-this",
+    "cursor-team-kit/control-ui"
+   ],
+   "hash": "9804823151dafbf9346cc9b2ae27f73e62f17dfe07ce9d0ef06037597f8ac167"
+  },
+  {
+   "id": "dyl-stack/dyl-mode",
+   "plugin": "dyl-stack",
+   "source": "dyl-stack",
+   "name": "dyl-mode",
+   "title": "Dyl 开发模式",
+   "desc": "按 Dyl 的工作方式安排产品开发、代码审查与验证。",
+   "category": "开发工具",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [
+    "pstack/setup-pstack",
+    "cursor-team-kit/control-ui",
+    "cursor-team-kit/deslop",
+    "cursor-team-kit/verify-this"
+   ],
+   "hash": "9804823151dafbf9346cc9b2ae27f73e62f17dfe07ce9d0ef06037597f8ac167"
+  },
+  {
+   "id": "dyl-stack/dyl-ready-pr",
+   "plugin": "dyl-stack",
+   "source": "dyl-stack",
+   "name": "dyl-ready-pr",
+   "title": "准备评审",
+   "desc": "整理分支变更和验证依据，为提交评审做好准备。",
+   "category": "开发工具",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。",
+    "深度评审还需 thermos 的原生子代理。"
+   ],
+   "related": [
+    "pstack/setup-pstack",
+    "cursor-team-kit/control-ui",
+    "cursor-team-kit/verify-this",
+    "cursor-team-kit/deslop"
+   ],
+   "hash": "9804823151dafbf9346cc9b2ae27f73e62f17dfe07ce9d0ef06037597f8ac167"
+  },
+  {
+   "id": "dyl-stack/dyl-review",
+   "plugin": "dyl-stack",
+   "source": "dyl-stack",
+   "name": "dyl-review",
+   "title": "Dyl 评审",
+   "desc": "按照 Dyl 的标准检查代码差异与实际体验。",
+   "category": "代码质量",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。",
+    "深度评审还需 thermos 的原生子代理。"
+   ],
+   "related": [
+    "pstack/setup-pstack"
+   ],
+   "hash": "9804823151dafbf9346cc9b2ae27f73e62f17dfe07ce9d0ef06037597f8ac167"
+  },
+  {
+   "id": "dyl-stack/principle-the-algorithm",
+   "plugin": "dyl-stack",
+   "source": "dyl-stack",
+   "name": "principle-the-algorithm",
+   "title": "设计原则",
+   "desc": "从目标和约束出发，重新检查开发步骤与工作量。",
+   "category": "学习成长",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [
+    "子代理"
+   ],
+   "needs": [
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "9804823151dafbf9346cc9b2ae27f73e62f17dfe07ce9d0ef06037597f8ac167"
+  },
+  {
+   "id": "grok-voice/add-dictation",
+   "plugin": "grok-voice",
+   "source": "grok-voice",
+   "name": "add-dictation",
+   "title": "语音听写",
+   "desc": "使用 Grok 语音服务为应用加入听写和文本输入。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "e850e5ca49876ef687fccac6bf1c6b7c3f40d84eeaac5b2e9d690a03bda1dcb8"
+  },
+  {
+   "id": "grok-voice/add-read-aloud",
+   "plugin": "grok-voice",
+   "source": "grok-voice",
+   "name": "add-read-aloud",
+   "title": "语音朗读",
+   "desc": "为应用增加文字转语音的朗读体验。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "e850e5ca49876ef687fccac6bf1c6b7c3f40d84eeaac5b2e9d690a03bda1dcb8"
+  },
+  {
+   "id": "grok-voice/add-voice",
+   "plugin": "grok-voice",
+   "source": "grok-voice",
+   "name": "add-voice",
+   "title": "语音交互",
+   "desc": "把实时语音对话能力接入应用，处理音频输入和输出。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [],
+   "related": [],
+   "hash": "e850e5ca49876ef687fccac6bf1c6b7c3f40d84eeaac5b2e9d690a03bda1dcb8"
+  },
+  {
+   "id": "grok-voice/debug-voice",
+   "plugin": "grok-voice",
+   "source": "grok-voice",
+   "name": "debug-voice",
+   "title": "语音调试",
+   "desc": "排查语音集成中的连接、播放和音频处理问题。",
+   "category": "设计创意",
+   "version": "0.1.0",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "e850e5ca49876ef687fccac6bf1c6b7c3f40d84eeaac5b2e9d690a03bda1dcb8"
+  },
+  {
+   "id": "advisor/advisor",
+   "plugin": "advisor",
+   "source": "advisor",
+   "name": "advisor",
+   "title": "模型顾问",
+   "desc": "在关键决策前征询另一个模型的意见，对照不同方案。",
+   "category": "开发工具",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "Hooks",
+    "子代理"
+   ],
+   "needs": [
+    "插件包含 Hooks 自动钩子。本工具不载入钩子，自动循环等行为可能不可用。",
+    "插件带有子代理。仅注册技能，使用宿主现有角色或按说明手动分步执行。"
+   ],
+   "related": [],
+   "hash": "1c983b2edae0d8232a79e0e8fb28c013c086d1b8da8ad9a097065b33ceddb5bb"
+  },
+  {
+   "id": "google-drive/google-drive",
+   "plugin": "google-drive",
+   "source": "third_party/google-drive",
+   "name": "google-drive",
+   "title": "Google 云端硬盘",
+   "desc": "搜索和读取云端文件，创建目录并整理共享资料。",
+   "category": "办公协作",
+   "version": "1.0.1",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "96b957a8bc5855da0ea129e49b211842efc2abe2b3888839baff9245dda6eff9"
+  },
+  {
+   "id": "google-docs/google-docs",
+   "plugin": "google-docs",
+   "source": "third_party/google-docs",
+   "name": "google-docs",
+   "title": "Google 文档",
+   "desc": "创建和编辑在线文档，处理段落样式、表格、图片与页眉。",
+   "category": "办公协作",
+   "version": "1.1.1",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "61ee7cc654f1575b9d63d1b0147b049fd58b294097e7cb9e69c1d0d14a9dfdf7"
+  },
+  {
+   "id": "google-sheets/google-sheets",
+   "plugin": "google-sheets",
+   "source": "third_party/google-sheets",
+   "name": "google-sheets",
+   "title": "Google 表格",
+   "desc": "读取和编辑在线表格，处理单元格数据、格式与图表。",
+   "category": "办公协作",
+   "version": "1.1.1",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "2eed5d8143200ea321a770123ee7d71c8f95c6e3fc77d69f207e01b1d0fa10b2"
+  },
+  {
+   "id": "google-slides/google-slides",
+   "plugin": "google-slides",
+   "source": "third_party/google-slides",
+   "name": "google-slides",
+   "title": "Google 幻灯片",
+   "desc": "创建和编排在线演示文稿，调整布局、样式和图片。",
+   "category": "办公协作",
+   "version": "1.1.1",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "71a574487edd248ff04aaecea6c2462170d1aa3e0429d1e7035854f65a925c48"
+  },
+  {
+   "id": "x/x-api-mcp-guide",
+   "plugin": "x",
+   "source": "third_party/x",
+   "name": "x-api-mcp-guide",
+   "title": "X API 指南",
+   "desc": "通过 MCP 连接 X API，查询平台内容与工具用法。",
+   "category": "其他",
+   "version": "2.11.4",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "921f9ff0debdab32347c5e6fde433d70ffb87ef0e3473961e4ba1823f0874c14"
+  },
+  {
+   "id": "x-money/x-money-guide",
+   "plugin": "x-money",
+   "source": "third_party/x-money",
+   "name": "x-money-guide",
+   "title": "X Money 指南",
+   "desc": "说明 X Money 工具的操作流程和配置要求。",
+   "category": "其他",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "27e892553f3c76ec9aef2eed22ee01a55eaeec36b8a8744bf178e2a82edda528"
+  },
+  {
+   "id": "tailscale/tailscale-setup",
+   "plugin": "tailscale",
+   "source": "third_party/tailscale",
+   "name": "tailscale-setup",
+   "title": "Tailscale 配置",
+   "desc": "配置 Grok Bot 接入团队的 Tailscale 网络。",
+   "category": "其他",
+   "version": "1.0.7",
+   "license": "MIT",
+   "components": [],
+   "needs": [
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "f849bbd71e96c1c39316ad1710b9e16220c1563f5fdcc9ac18a4e186b51ddec9"
+  },
+  {
+   "id": "gopuff/gopuff",
+   "plugin": "gopuff",
+   "source": "third_party/gopuff",
+   "name": "gopuff",
+   "title": "购物助手",
+   "desc": "通过 Gopuff 服务查找商品并准备购物清单。",
+   "category": "其他",
+   "version": "1.1.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "cfbd31d0109ab7d7b51af71076de10ed9b29983a31a1f5d0882964e3b8ffaf39"
+  },
+  {
+   "id": "morpho/safe-transactions",
+   "plugin": "morpho",
+   "source": "third_party/morpho",
+   "name": "safe-transactions",
+   "title": "Safe 交易",
+   "desc": "使用 Morpho 工具准备交易步骤，供用户单独核对。",
+   "category": "其他",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "c08a554dd0e5cbb827c03958c0a0c8f5aebeeb03c78899cf21bf30e3bcd7ff65"
+  },
+  {
+   "id": "redocly/recheck-config",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "recheck-config",
+   "title": "Recheck 配置",
+   "desc": "配置 Redocly 的文档检查预设和项目规则。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/recheck-lint",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "recheck-lint",
+   "title": "文档检查",
+   "desc": "按项目配置检查 Markdown 内容，定位写作问题。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/redocly",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "redocly",
+   "title": "Redocly 助手",
+   "desc": "为 API 文档的编写、配置和检查选择工具。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/redocly-api-docs",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "redocly-api-docs",
+   "title": "接口文档",
+   "desc": "使用 Redocly 构建和维护 API 参考文档。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/redocly-authoring",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "redocly-authoring",
+   "title": "文档写作",
+   "desc": "编写 Redocly 文档页面，组织导航和内容组件。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/redocly-cli",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "redocly-cli",
+   "title": "Redocly 命令行",
+   "desc": "在命令行校验、打包和维护 API 描述文件。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "redocly/redocly-lint-rules",
+   "plugin": "redocly",
+   "source": "third_party/redocly",
+   "name": "redocly-lint-rules",
+   "title": "接口检查规则",
+   "desc": "编写 Redocly 的自定义检查规则和插件配置。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。",
+    "涉及 GitHub CLI，需安装 gh 并登录。"
+   ],
+   "related": [],
+   "hash": "0cc9808979ecdf804a3c947e11e4217ed4174dcf82f2b94964b4b5c4f6c2429a"
+  },
+  {
+   "id": "prosocial/personalize-with-prosocial",
+   "plugin": "prosocial",
+   "source": "third_party/prosocial",
+   "name": "personalize-with-prosocial",
+   "title": "协作偏好",
+   "desc": "使用 ProSocial 了解协作偏好并定制交流方式。",
+   "category": "办公协作",
+   "version": "1.0.0",
+   "license": "MIT",
+   "components": [
+    "MCP"
+   ],
+   "needs": [
+    "插件提供 MCP 服务，使用相关工具需另行连接并授权。"
+   ],
+   "related": [],
+   "hash": "4f6e8ca70dca8b4b3b0186543583b19c9e86476de3a5724cfbc4229f0818689d"
+  }
+ ],
+ "sha256": "319d74141886445f480f28324459a1dc1d32208260025c2239e7669347d9011f",
+ "mcpSha256": "d0df1efec81b0527dae9fdba5c526f5fceee00cce6ee243bbc598424e3b5e1aa"
+}

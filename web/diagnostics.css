@@ -1,0 +1,230 @@
+.dx {
+  max-width: 1150px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.dxHero,
+.dxGrid article,
+.dxDeps,
+.dxStart {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 19px 22px;
+  box-shadow: var(--shadow);
+}
+.dxHero {
+  background: linear-gradient(115deg, var(--panel) 38%, var(--light));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 22px;
+  align-items: end;
+}
+.dxHero button {
+  height: 41px;
+  min-width: 122px;
+}
+.dxPick label,
+.dxDesc,
+.dxInfo,
+.dxGrid article p,
+.dxGrid summary,
+.dxPlan,
+.dxSection span,
+.dxSection small,
+.dxDeps p,
+.dxTool span,
+.dxStart p {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 400;
+}
+.dxPick div {
+  position: relative;
+  margin-top: 5px;
+}
+.dxPick select {
+  width: 100%;
+  font-weight: 600;
+  background: var(--panel);
+  appearance: none;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 8px 36px 8px 12px;
+  cursor: pointer;
+  height: 41px;
+  text-overflow: ellipsis;
+}
+.dxPick svg {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  pointer-events: none;
+}
+.dxDesc {
+  grid-column: 1/-1;
+}
+.dxDesc span {
+  color: var(--muted);
+  margin-left: 6px;
+}
+.dxInfo,
+.dxSection,
+.dxTitle,
+.dxLine,
+.dxTool,
+.dxDeps p,
+.dxStart > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dxInfo {
+  margin-top: 13px;
+  font-size: 12px;
+}
+.dxInfo svg,
+.dxGood,
+.dxGrid summary,
+.dxLine button,
+.dxTool button {
+  color: var(--accent);
+}
+.dxSection,
+.dxLine {
+  justify-content: space-between;
+}
+.dxSection {
+  margin: 24px 0 12px;
+}
+.dxSection h3,
+.dxStart h3 {
+  font-size: 17px;
+  margin: 0;
+}
+.dxSection small {
+  margin-left: 6px;
+}
+.dxGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.dxGrid article {
+  padding: 16px 19px;
+}
+.dxTitle strong {
+  font-size: 16px;
+}
+.dxTitle .vbrand {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.dxTitle img {
+  width: 21px;
+  height: 21px;
+}
+.dxBadge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--sub);
+  font-weight: 550;
+}
+.dxBadge.found {
+  background: var(--light);
+  color: var(--accent);
+}
+.dxBadge.absent,
+.dxBadge.auth {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+}
+.dxEvidence {
+  color: var(--sub);
+  font-size: 13px;
+  margin: 9px 0 12px;
+}
+.dxLine {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+  font-size: 13px;
+}
+.dx code {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+}
+.dxLine button,
+.dxTool button {
+  padding: 7px 11px;
+}
+.dxPlan,
+.dxGrid article p,
+.dxGrid summary {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+.dxGrid summary {
+  cursor: pointer;
+}
+.dxDeps {
+  padding: 10px 19px;
+}
+.dxTool {
+  padding: 9px 0;
+  flex-wrap: wrap;
+}
+.dxTool + .dxTool {
+  border-top: 1px solid var(--edge);
+}
+.dxTool code {
+  margin-left: auto;
+}
+.dxDeps p {
+  margin: 8px 0;
+}
+.dxStart {
+  text-align: center;
+  padding: 72px 16px;
+  margin-top: 22px;
+}
+.dxStart > div {
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.dxStart p {
+  margin-top: 7px;
+}
+@media (max-width: 1000px) {
+  .dxGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 580px) {
+  .dxHero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .dxHero button {
+    grid-row: 3;
+  }
+  .dxTool code {
+    margin-left: 0;
+  }
+  .dxTitle {
+    gap: 5px;
+  }
+  .dxGrid article {
+    padding: 14px;
+  }
+  .dxInfo {
+    align-items: flex-start;
+  }
+  .dxSection small {
+    display: none;
+  }
+}

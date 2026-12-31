@@ -1,0 +1,60 @@
+architect	架构设计	动手前勾勒核心类型、函数签名和模块边界，找出最小可行结构。
+arena	方案竞赛	让多个候选独立解决同一问题，按统一标准实测、选择并整合方案。
+automate-me	提炼个人工作流	从用户指定的示例提炼可复用的个人工作模式，生成或更新技能。
+benchmark-checklist	性能测量检查	检查瓶颈、误差、样本、可重复性及性能数据能否支持结论。
+blast-radius	影响范围分析	从变更追踪调用方和相关功能，找出差异之外可能出现的回归。
+bro	说人话	用日常语言重述上一条消息，保留关键结论和行动项。
+correct	防止错误复发	找出项目中反复出现的错误，用测试、类型或检查规则防止复发。
+create-formal-verification-skill	创建形式化验证技能	为高代价故障设计模型和属性检查，生成项目级形式化验证技能。
+create-verification-skill	创建验收技能	把真实用户操作、可观察结果和复现命令写成项目级验收技能。
+figure-it-out	制定复杂任务方案	为常规流程无法覆盖的迁移或跨模块任务设计可审查、可验证的执行步骤。
+how	解释实现	沿真实代码路径解释功能如何工作，标出关键文件和状态变化。
+in-your-own-words	复述目标	用自己的话复述用户要解决的问题、目标和约束，澄清理解。
+interrogate	对抗式审查	从反例和失败路径审查代码或设计，只报告可复现的问题，不修改实现。
+ketchup	进度回顾	总结本次对话自上次交流以来的变更、验证结果和待办事项。
+ketchup-video	视频回顾	根据本次对话制作带字幕的简短进度视频，需具备本地渲染工具。
+maintain-formal-verification-skill	维护形式化验证	代码变化后更新模型、验证程序和属性，区分真实缺陷与模型过期。
+maintain-verification-skill	维护验收技能	检查验收步骤和功能清单是否与应用现状一致，修复过时的验证路径。
+make-bot-ui	机器人操作面板	为 Webhook 机器人设计触发页面，发送密钥只保留在服务端。
+no-comments	审查代码注释	审查冗余注释与变通方案，保留许可、接口契约及有依据的外部限制。
+no-prose	精简代理规则	审查代理指令，将可强制执行的规范转成代码、类型或自动化检查。
+poteto-help	中文使用指南	介绍 pstack 中文版、推荐工作流或生成示例提示词，不启动任务。
+poteto-mode	工程工作流	使用 pstack 处理排错、开发、重构、性能分析和验收，按任务选择流程并给出证据。
+principle-attack-the-premise	验证前提	多个方案在同一检查失败时，提取并直接检验它们共有的假设。
+principle-boundary-discipline	边界校验	集中处理外部输入、错误和框架适配，保持内部业务逻辑清晰。
+principle-build-the-lever	构建可复用工具	为批量改动或重复验证建立可重跑的脚本、生成器或自动检查。
+principle-encode-lessons-in-structure	固化经验	把重复提醒转化为可维护的结构约束、元数据或自动检查。
+principle-exhaust-the-design-space	比较设计方案	为缺少先例的交互或架构问题制作多个原型并按相同标准评估。
+principle-experience-first	用户体验优先	在产品和功能取舍中依据真实使用路径判断价值与成本。
+principle-explain-the-number	解释测量结果	确认测量的对象、限制因素及替代解释，避免把噪声当成改进。
+principle-fix-root-causes	修复根因	从现象追踪到第一个错误状态，用证据验证根因以及修复效果。
+principle-foundational-thinking	先设计数据结构	编码前明确核心数据结构、构建顺序和并发参与方共享的状态。
+principle-guard-the-context-window	管理上下文	控制大文件、长输出和并行任务占用的上下文，保留必要证据。
+principle-laziness-protocol	最小有效改动	评估重构与抽象的必要性，优先删减并控制变更范围。
+principle-make-operations-idempotent	操作幂等	设计能在中断和重试后安全收敛到同一结果的命令或流程。
+principle-migrate-callers-then-delete-legacy-apis	迁移旧接口	更新内部接口的调用方并验证后，移除不再需要的旧接口。
+principle-minimize-reader-load	降低阅读负担	识别隐式状态和多余层级，缩短读者追踪代码所需的路径。
+principle-model-the-domain	领域建模	把散落的状态判断和重复假设整理成可验证的数据结构。
+principle-never-block-on-the-human	自主推进	在已授权范围内自行处理可逆选择，明确真正需要用户决定的事项。
+principle-outcome-oriented-execution	面向结果执行	为分阶段重写或迁移定义最终状态，避免遗留临时过渡结构。
+principle-prove-it-works	实证验收	用实际产物和真实操作路径验证目标，说明已验证与未验证部分。
+principle-redesign-from-first-principles	从需求重构	把新增需求纳入基础设计，比较整体重构和局部修补的代价。
+principle-separate-before-serializing-shared-state	隔离并发写入	并发修改同一资源时，先分离写入目标，再评估同步需求。
+principle-sequence-verifiable-units	分步验证	把迁移和批量变更拆为有先后关系、可独立验收的小步骤。
+principle-subtract-before-you-add	先减后加	梳理无效路径并移除冗余，再在更简单的基础上实现需求。
+principle-test-behavior-not-implementation	测试可观察行为	根据使用者能观察到的结果编写测试，减少对内部实现的耦合。
+principle-type-system-discipline	类型约束	设计类型和函数签名，让非法状态难以构造，并在边界解析外部数据。
+recall	恢复工作上下文	结合用户指定的历史记录与当前项目状态，还原近期工作的进度。
+reflect	提炼会话经验	从本次会话提炼可复用经验，建议具体的规则或代码变更。
+reframe	重新表述问题	用专业术语和相邻领域的概念重新描述问题，帮助发现新方案。
+setup-pstack	配置与诊断	查看 pstack 中文版安装状态、模型继承和子代理设置，按需调整。
+sharpen	改进提示词	保持原有范围，补充验收标准、关键约束和证据要求。
+show-me-your-work	记录决策	为长任务记录关键决策、证据与进度，便于追溯和交接。
+statechart	验证状态机	用 TLC 检查 TLA+ 模型或验证 Lean 证明，生成 Mermaid 状态图。
+swarm	并行分工	划分独立工作范围，调度可用子代理，核对结果并汇总报告。
+tdd	测试驱动开发	仅在明确要求 TDD 或回归测试时使用，先验证失败，再修复和重构。
+teach	讲解工程实践	结合源码和案例讲清一项工作的原理、取舍与实践方法。
+technical-writing	技术写作	按目标读者组织说明文档、变更说明和操作指南，确保步骤可验证。
+typescript-best-practices	TypeScript 实践	阅读或修改 TypeScript 与 TSX 代码时检查类型、接口与常见陷阱。
+unslop	精简文字	改写空泛或机械的文字，保留事实、语气和重要细节。
+why	追溯设计原因	从提交、上下文和代码证据追溯设计决策或回归的起因。

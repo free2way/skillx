@@ -1,0 +1,62 @@
+advisor	模型顾问	在关键决策前征询另一个模型的意见，对照不同方案。
+check-agent-compatibility	代理兼容性	检查仓库的启动步骤、验证流程和文档能否供代理直接使用。
+cli-for-agents	命令行设计	为 AI 代理设计结构清晰、输出可解析的命令行工具。
+continual-learning	持续学习	从历史会话中整理长期有效的约定，维护项目指引。
+create-plugin-scaffold	插件脚手架	生成 Cursor 插件目录、清单和必要的配置文件。
+review-plugin-submission	插件审查	核对插件提交内容是否满足市场的结构和发布要求。
+cursor-sdk	Cursor SDK	使用 Cursor SDK 构建应用、自动化脚本和 CI 流程。
+check-compiler-errors	编译检查	运行编译和类型检查，定位构建失败的文件与原因。
+control-cli	终端交互	搭建可重复的命令行交互环境，追踪运行状态和性能。
+control-ui	界面自动化	驱动浏览器和桌面界面，复现交互并验证页面行为。
+deslop	代码精简	清理 AI 生成的冗余逻辑和注释，让代码符合项目风格。
+fix-ci	修复 CI	定位拉取请求中失败的检查，分析运行日志并修复构建问题。
+fix-merge-conflicts	解决合并冲突	处理分支冲突并运行构建与测试，验证合并结果。
+get-pr-comments	评审意见	读取当前拉取请求的评审意见，归纳待处理的问题。
+loop-on-ci	跟进 CI	持续检查 CI 状态，定位并跟进未通过的任务。
+make-pr-easy-to-review	优化变更说明	整理提交历史和变更描述，帮助评审者快速理解修改。
+new-branch-and-pr	创建分支	从新分支开始工作，整理提交并创建拉取请求。
+pr-review-canvas	评审画布	将 PR 差异和关键代码组织成交互式审查页面。
+review-and-ship	审查与交付	核查分支意图、潜在缺陷与测试覆盖，准备交付变更。
+run-smoke-tests	冒烟测试	使用 Playwright 跑通核心用户路径，复现并验证界面问题。
+thermo-nuclear-code-quality-review	深度代码审查	检查过度抽象、超长函数和难以维护的代码结构。
+verify-this	验证结论	把判断转化为可测试的假设，收集本地证据验证结果。
+weekly-review	每周回顾	汇总一周提交，按修复、功能和工程改进梳理进展。
+what-did-i-get-done	工作总结	按指定时间段整理个人提交，生成简明进度报告。
+workflow-from-chats	提炼工作流	从 Cursor 对话中发现稳定的工程习惯，整理成可复用流程。
+docs-canvas	文档画布	用可导航的 Cursor 画布呈现架构文档、API 和操作指南。
+build-figma	还原设计稿	从 Figma 设计链接提取布局和视觉细节，将设计转换为代码。
+dyl-mode	Dyl 开发模式	按 Dyl 的工作方式安排产品开发、代码审查与验证。
+dyl-ready-pr	准备评审	整理分支变更和验证依据，为提交评审做好准备。
+dyl-review	Dyl 评审	按照 Dyl 的标准检查代码差异与实际体验。
+principle-the-algorithm	设计原则	从目标和约束出发，重新检查开发步骤与工作量。
+add-dictation	语音听写	使用 Grok 语音服务为应用加入听写和文本输入。
+add-read-aloud	语音朗读	为应用增加文字转语音的朗读体验。
+add-voice	语音交互	把实时语音对话能力接入应用，处理音频输入和输出。
+debug-voice	语音调试	排查语音集成中的连接、播放和音频处理问题。
+orchestrate	任务编排	将大型目标拆成可验证的子任务，协调多个代理执行。
+origin-api	Origin 接口	调用 Origin API，开发与代码托管流程集成的应用。
+port-github-app-to-origin	迁移 GitHub 应用	评估已有 GitHub 应用的接口依赖，迁移至 Origin。
+cancel-ralph	停止循环	停止当前工作区里正在运行的 Ralph 循环任务。
+ralph-loop	迭代执行	通过 Cursor 钩子重复执行任务，直到满足指定完成条件。
+ralph-loop-help	循环指南	了解 Ralph 循环的工作原理、参数与停止方式。
+create-learning-path	学习路线	根据当前基础制定个人学习计划，设置里程碑与练习。
+run-learning-retrospective	学习复盘	回顾学习进度，识别阻碍并调整下一阶段练习。
+thermo-nuclear-review	综合审计	审查分支变更的正确性与安全性，查找有证据的缺陷。
+thermos	联合评审	并行开展两项深度代码审查，合并问题清单和建议。
+google-docs	Google 文档	创建和编辑在线文档，处理段落样式、表格、图片与页眉。
+google-drive	Google 云端硬盘	搜索和读取云端文件，创建目录并整理共享资料。
+google-sheets	Google 表格	读取和编辑在线表格，处理单元格数据、格式与图表。
+google-slides	Google 幻灯片	创建和编排在线演示文稿，调整布局、样式和图片。
+gopuff	购物助手	通过 Gopuff 服务查找商品并准备购物清单。
+safe-transactions	Safe 交易	使用 Morpho 工具准备交易步骤，供用户单独核对。
+personalize-with-prosocial	协作偏好	使用 ProSocial 了解协作偏好并定制交流方式。
+recheck-config	Recheck 配置	配置 Redocly 的文档检查预设和项目规则。
+recheck-lint	文档检查	按项目配置检查 Markdown 内容，定位写作问题。
+redocly	Redocly 助手	为 API 文档的编写、配置和检查选择工具。
+redocly-api-docs	接口文档	使用 Redocly 构建和维护 API 参考文档。
+redocly-authoring	文档写作	编写 Redocly 文档页面，组织导航和内容组件。
+redocly-cli	Redocly 命令行	在命令行校验、打包和维护 API 描述文件。
+redocly-lint-rules	接口检查规则	编写 Redocly 的自定义检查规则和插件配置。
+tailscale-setup	Tailscale 配置	配置 Grok Bot 接入团队的 Tailscale 网络。
+x-api-mcp-guide	X API 指南	通过 MCP 连接 X API，查询平台内容与工具用法。
+x-money-guide	X Money 指南	说明 X Money 工具的操作流程和配置要求。

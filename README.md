@@ -1,1 +1,167 @@
-# skillx
+# skillX 0.5.0
+
+skillX 为 Codex、Antigravity、Cursor 和 Claude Code 提供中文技能市场、客户端检测、依赖检查、一键修复、GitHub 仓库导入和 MCP 管理。支持 9 个厂商来源。当前快照有 683 个技能条目，按名称折叠为 677 项，另有 580 个 MCP 端点。
+
+![技能市场](preview.png)
+
+## 安装桌面版
+
+适用于 Apple Silicon 芯片的 Mac，要求 macOS 15 或更新版本。在 macOS 15.5 上验证。打开 `skillX-0.5.0-macOS-arm64.dmg`，将 `skillX.app` 拖入 Applications（应用程序），再从应用程序中打开。请在安装后配置需要凭据的服务，客户端会保存应用程序的实际路径。程序自带 Python、本地界面与离线目录。在「官方来源」更新 Cursor 需要 Git。其余 8 个来源直接使用 GitHub API，无需 Git。
+
+本版本使用本地临时签名，未经 Apple Developer ID 签名及公证。其他电脑可能提示无法验证开发者，请参考 [Apple 关于安全打开应用的说明](https://support.apple.com/zh-cn/102445)。发布包不包含用户配置、仓库缓存或密钥。
+
+升级前请停止旧版服务。同一用户下会沿用收藏、安装及历史记录，换电脑需重新配置凭据及安装技能。建议同一时间只开一个版本。退出图形界面不会卸载技能。带认证的 MCP 由客户端按需启动独立的辅助进程。移动应用后请编辑并重新保存相关 MCP 服务，卸载前请先解绑或移除。
+
+## 兼容性检测与修复
+
+从技能详情点击「检测本机兼容性」，或打开侧栏「兼容性检测」。可用顶部搜索过滤技能，再用下拉菜单选择具体来源。右上角安装设置决定检查全局还是当前项目。「开始检测」会同时检查四个平台。切换技能或项目后请重新检测。
+
+![兼容性检测](preview-check.png)
+
+- **客户端识别**　在临时用户目录中还原当前目录版本的 `SKILL.md` 和链接布局。Codex 核对 [skills/list](https://developers.openai.com/codex/app-server/) 返回的名称、路径和启用状态，Claude Code 核对初始化返回的命令名，Antigravity 和 Cursor 尝试通过 `agy acp`、`cursor-agent acp` 获取可用命令。需要本机安装支持相应接口的 CLI。查找位置包括 `~/.local/bin`、Homebrew、系统命令目录及常见 Codex 应用路径。
+- **检查边界**　检测会启动本机 CLI，不向模型发送任务，不提供现有登录凭据、项目配置或脚本。声明钩子或 MCP 服务的元数据会跳过客户端加载。部分命令行客户端可能自行联网、要求登录或不公开技能列表。此时显示认证要求或未验证。列表缺少名称也可能是技能禁止手动调用。已识别仅表示在临时环境中可发现，原有客户端配置、权限、模型行为及业务流程仍需用户核实。
+- **安装与修复**　独立检查真实目录的链接和缓存指纹。点击平台卡片的「一键修复」会在所示路径安装缺少的技能、补齐列出的关联技能或恢复丢失的托管链接，并自动复检。项目共享入口会影响读取该目录的多个客户端。修复计划十分钟内有效，仅可使用一次。冲突、改动和版本差异需要手动核查。修复不会接管现有目录、安装客户端或代替用户登录。
+- **依赖检查**　根据说明、辅助脚本扩展名及目录信息匹配常见工具，核对可执行文件和 MCP 配置名称。示例可能导致误报，非标准路径、语言包、版本和未声明的工具可能漏检。可在「MCP 服务」中另行测试连接。只在已安装 Homebrew 时为部分命令提供「安装工具」，确认后才会运行内置清单里的固定安装命令。Homebrew 会联网并更改本机软件，卸载技能不会撤销这些更改。
+
+## 官方来源
+
+![官方来源管理](preview-official.png)
+
+首次启动默认只启用 Cursor。打开「官方来源」可离线预览全部来源并搜索中文简介。选中「启用来源」会从指定的 GitHub 仓库下载固定提交并核对条目与文件指纹。成功后点「浏览技能」选择需要安装的技能。启用来源本身不向任何客户端注册技能，也不会读取私有 GitHub 凭据。
+
+| 厂商 | 仓库与固定版本 | 条目数 | 版本 |
+| --- | --- | ---: | --- |
+| Cursor | [cursor/plugins](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa) | 124 | af458a9b |
+| OpenAI | [openai/skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431) | 39 | 49f948fa |
+| Anthropic | [anthropics/skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | 19 | 719bc4d7 |
+| Google Gemini | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills/tree/f4f25e3c8b55af599231b0a00f97dfd56d031cb2) | 6 | f4f25e3c |
+| Vercel | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97) | 9 | 18e8440f |
+| Cloudflare | [cloudflare/skills](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad) | 25 | 632f781b |
+| Supabase | [supabase/agent-skills](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7) | 2 | c9be0e93 |
+| Google | [google/skills](https://github.com/google/skills/tree/6b178b3d204f26def0ba36df99090e288b3ed469) | 245 | 6b178b3d |
+| Microsoft | [microsoft/skills](https://github.com/microsoft/skills/tree/a50fc3f32c922763fef923d8ce4623fd5badbf73) | 214 | a50fc3f3 |
+
+- 公开仓库的归属标识只表示 skillX 已核对仓库地址。厂商可能接收社区贡献，请检查具体技能的脚本、上游许可、数据访问与运行条件。
+- 每个来源单独检查版本。点击刷新图标可查看新增、移除和内容变化，确认后替换目录。确认有效期 10 分钟。目录更新不会自动替换已安装的技能。锁形图标可锁定或解锁当前版本。停用会隐藏来源的技能并保留本地缓存，原安装仍可从「已安装」中卸载。已缓存的来源可离线重新启用。
+- OpenAI 收录精选目录，Anthropic 排除示例模板。Google 的 7 个重复路径优先保留产品技能目录。微软的 2 个重复路径优先保留插件目录。只对微软官方扫描单独允许其 .github 下的指定技能路径，常规自定义导入保持原有限制。
+- 同名条目在技能市场折叠，优先显示当前已安装的来源。详情页可以选择其他厂商，比较说明和工具要求。同名不代表内容相同，已有安装不会被覆盖。切换已安装来源需要先卸载原入口。同一批次不允许安装两个同名技能。仅启用 Cursor 时，124 个条目对应 122 个不同名称。
+- 本版为新增的 559 个技能提供本地中文简介，未改写上游技能文件。后续新名称在中文简介补齐前显示原文摘要。详情页的兼容性标识根据脚本、命令行、MCP、凭据和客户端工具引用进行静态判断。「标准格式」表示未检测到特定限制，「需配置」提示检查依赖，「平台相关」或「部分能力」提示依赖客户端能力。该判断可能漏报或误报，不代表每个技能都在四个平台上完整运行过。
+- 无法联网时，内置预览和已下载的技能仍可用。初次下载和检查更新受 GitHub 网络和 API 限额影响。下载失败时保留原有版本。
+
+![比较同名技能](preview-variants.png)
+
+## 认证管理
+
+在「认证管理」添加、更新或删除凭据，也可在导入仓库和添加 MCP 服务时创建。桌面版通过 [macOS 钥匙串](https://developer.apple.com/documentation/security/keychain-services) 存放密钥，SQLite 只记录凭据名称、类型、地址、请求头名称和编号。保存后界面不显示密钥。删除本地凭据不会撤销服务商处的授权。
+
+- **GitHub Token**　建议使用 [精细权限令牌](https://github.com/settings/personal-access-tokens/new)，只勾选需要导入的仓库，并授予 [Contents 读取权限](https://docs.github.com/en/rest/repos/contents#download-a-repository-archive-zip)。组织仓库可能还需管理员批准。
+- **Bearer Token**　仅填写令牌本身。skillX 会自动添加 Bearer 前缀。
+- **API Key**　选择请求头名称，如 `X-API-Key`，并单独输入密钥。
+- MCP 密钥严格绑定一个 HTTPS 地址，不能跨路径或跨域复用。已绑定服务的密钥需先解绑才能删除。更新后请在客户端重新连接。没有内置 OAuth 登录及自动续期，需要 OAuth 时请使用对应客户端。
+
+## 连接测试
+
+编辑或添加时可以先测试，再确认写入。对 skillX 已登记的服务也可单独点「测试连接」。测试按 [MCP 生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) 发起初始化握手，显示耗时、协议版本和能力类别，不调用业务工具。成功仅代表本次握手通过，不能保证具体工具已获授权。
+
+- 支持 [Streamable HTTP 和 stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)，兼容 HTTP 返回 JSON 或事件流。本机允许无认证 HTTP。HTTP 不跟随重定向。stdio 测试需二次确认，程序以当前用户权限在临时目录启动，仍可访问用户文件。请仅运行可信的程序，建议使用绝对路径，每行一个参数。
+- 选择密钥后，客户端配置写入本机 stdio 程序路径与凭据编号。程序从钥匙串读取密钥，转发到绑定的 HTTPS 地址。适合常规请求和响应，不支持旧式 SSE 独立端点、服务端反向请求或长期独立事件订阅。没有凭据时直接写入客户端原生配置。
+- 不要把密钥写进地址、命令、参数、凭据名称或项目文件。外部已有服务与被手动修改的服务受保护，不提供直接测试和覆盖。已包含查询参数的地址不支持导入。
+
+![握手测试](preview-probe.png)
+
+## 源码版启动
+
+需要 Python 3.11 或更新版本。在 macOS 双击「启动 skillX.command」，或执行以下命令。
+
+```sh
+python3 -B server.py --port 0 --open
+```
+
+请使用启动后的页面或终端打印的完整链接，直接打开端口首页没有会话权限。链接包含临时访问令牌，请勿分享。服务只监听 127.0.0.1，按 Ctrl+C 退出。未安装 PyObjC Security 时，凭据只保留到本次服务退出，可用于临时测试与私有仓库导入，不能持久绑定到 MCP 客户端。Linux 源码版请用 `--project` 指定项目目录，暂不提供 Windows 原生构建。
+
+## 选择与安装
+
+1. 在右上方选择安装位置。选择「共享目录 · 全局」供本机的 Codex 和 Antigravity 共用，也可选择单个平台。项目模式在 macOS 弹出目录选择器，可通过启动参数指定项目。
+2. 在市场按名称、用途或插件查找，点开卡片查看来源、许可、工具要求和调用方式。点星号加入收藏。套件按实际来源分组。
+3. 点「安装」或「多选」。核对实际文件位置与依赖后再确认。名称冲突时在确认页移除多余来源。对于部分已知的跨插件关联，确认页可一并加入。工具只检查已知依赖和文件路径，不保证每种环境都满足运行要求。
+4. 新开对话。在 Codex 输入 `$fix-ci` 或在 Antigravity、Cursor、Claude Code 中输入 `/fix-ci` 等已安装技能。若客户端还没刷新，请重新打开客户端。
+5. 「已安装」只管理当前所选位置。打开技能详情可卸载或回滚。原先独立安装的 pstack 中文版会显示为已安装并受到保护。其他已占用的同名路径也不会被覆盖。由其他位置注册的技能可切回相应位置管理。
+6. 详情页和多选工具栏可以下载 ZIP。ZIP 内含选择的技能、来源清单及可获取的许可证，适合审阅或归档。若要在其他电脑上使用相同界面，请复制完整 skillX 发布包。单项导出的 ZIP 不一定包含所有跨目录依赖。
+
+### 安装位置
+
+| 目标 | 全局 | 项目根目录下 |
+| --- | --- | --- |
+| 共享目录 | `~/.agents/skills` | `.agents/skills` |
+| Codex | `~/.codex/skills` | 选择项目共享目录 |
+| Antigravity | `~/.gemini/config/skills` | 选择项目共享目录 |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.cursor/skills` | `.cursor/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | `.claude/skills` |
+
+“共享目录”沿用 0.1 的双平台路径。部分客户端也会读取其他平台的目录。请留意同名提示。侧栏的绿点代表发现命令、应用或配置目录，不能证明客户端已经启动或登录。应用按默认路径管理，未读取自定义的客户端配置根目录。
+
+```sh
+python3 -B server.py --project /path/to/project --open
+```
+
+安装将插件资料缓存在 `~/.local/share/skillX/objects`，只为所选技能创建符号链接。请保留缓存，不要将指向本机的项目链接提交到公共仓库。收藏、管理记录和安装历史保存在本机 SQLite 数据库中。卸载只解除对应入口，保留缓存。用户替换过的入口不会被强制移除。
+
+## 管理 MCP 服务
+
+![MCP 服务目录](preview-mcp.png)
+
+在「MCP 服务」中单独选择客户端及全局或项目范围，核对显示的配置路径。选择目录中的端点或点「添加服务」，预览单项配置后确认。可编辑、停用、恢复和移除 skillX 登记的服务。停用会从客户端配置中移除该项，并在本机保留参数，重新启用时写回。
+
+| 客户端 | 全局 | 项目根目录下 |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/mcp/) | `~/.codex/config.toml` | `.codex/config.toml` |
+| [Antigravity](https://antigravity.google/docs/mcp/) | `~/.gemini/config/mcp_config.json` | `.agents/mcp_config.json` |
+| [Cursor](https://cursor.com/docs/context/mcp) | `~/.cursor/mcp.json` | `.cursor/mcp.json` |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | `~/.claude.json` | `.mcp.json` |
+
+- 变更前的已有配置会完整备份至 `~/.local/share/skillX/backups`，文件权限为 0600。备份可能包含其他服务的敏感字段，请勿分享。需要恢复时请关闭对应客户端，核对备份时间和目标文件，再恢复所需内容。JSON 会重新缩进，不接受注释或重复键。TOML 仅更改带 skillX 标记的配置块。项目配置可能被纳入版本控制。
+
+## 导入 GitHub 技能
+
+![勾选 GitHub 技能](preview-github.png)
+
+1. 打开「GitHub 仓库」，公开仓库可直接访问，私有仓库请在「访问方式」选择授权凭据。填写 `vercel-labs/agent-skills`、HTTPS 仓库地址或 GitHub 的 tree 目录链接。可填写分支或标签和子目录。分支名带斜杠时，请使用仓库地址并单独指定完整分支名。
+2. 点「读取仓库」，核对提交、文件路径、脚本和许可，选中需要的技能。预览有效期为 15 分钟。确认后加入本地市场，再选择安装位置或下载 ZIP。
+3. 在「我的来源」重新扫描可更新同一仓库、分支和子目录的清单。重新导入会用本次选择替换旧清单，已安装版本需在「可用更新」中确认升级。移除来源保留已安装入口，可在「已安装」中卸载。
+4. 支持 github.com 公开和私有仓库，尚不支持自建 Enterprise 域名。桌面版通过 GitHub API 读取压缩包，认证令牌只发往 api.github.com，下载跳转只接受 codeload.github.com。压缩包不得超过 64 MiB 或 7 万个文件条目。源码版公开仓库使用 Git。导入识别 UTF-8 的 `SKILL.md` 和常规 `name`、`description` 元数据。每次最多扫描 600 个候选技能，最多处理 1 万个技能文件、48 MiB，Git 浅克隆本身可能更大。忽略符号链接和子模块。只保留选择的技能目录与可用的仓库许可，外部共享目录、特殊 YAML、Git LFS 和复杂插件可能需要手动适配。第三方指令、钩子和脚本按原文保留，安装前请审阅。
+
+私有技能与历史版本缓存在本机，移除来源或卸载入口不会清空缓存。导出的 ZIP 含所选源文件和来源信息，分享前请核对权限。
+
+## 同步与权限
+
+在「官方来源」中检查 Cursor 更新会下载其官方仓库的最新标准技能、资料和 MCP 端点，重新生成本地快照。它不会升级已安装的技能或改写客户端 MCP 配置。自定义仓库需单独重新扫描。新增 8 个来源按单个技能与仓库许可检测更新。Cursor 与自定义来源按插件内容指纹检测更新，同一套件的文件变动可能使多个技能提示可更新。打开「可用更新」选择更新，更新后可在已安装详情回切上个版本。若上游的 pstack 结构发生不兼容变化，构建会中止并保留原快照。
+
+技能来自第三方。安装只注册技能，不执行脚本，不启用 Hooks，不连接 MCP，不写入凭据，也不自动安装自定义子代理、规则和自动化。启用前请审阅关联文件。某些工作流需要用户另行配置服务或使用 Cursor 专属能力。pstack 的技能已做中文适配，独立版已注册的角色可沿用。部分说明和脚本仍是英文。内置技能目录不含纯 MCP 插件、重复的 Claude Code 镜像及自动化内部技能。
+
+## 开发与测试
+
+- `clients.py` 与 `diagnostics.py` 实现客户端探测、依赖检查和修复。用 `python3 -B tests/check_clients.py` 在临时目录检查本机真实 CLI。
+- official.py 维护厂商清单、固定版本与独立更新逻辑。data/official-index.json 存储预览路径和指纹，data/official-zh.json 存储中文简介。运行 python3 -B tests/verify_sources.py 可在临时目录联网核验所有新增来源并模拟注册、卸载，不执行技能。
+- UI 的部分品牌图标来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)，随包附带 licenses/lobehub.txt。
+
+- `catalog.py` 根据上游插件清单构建 `data/catalog.json` 、`data/skills.zip` 和 `data/mcp.json`。运行 `python3 -B catalog.py` 可从网络重新生成随包数据。普通用户可在官方来源中检查更新。
+- `manager.py` 负责本地版本、校验、安装和卸载。`mcp.py` 处理服务配置和备份，`repositories.py` 处理仓库预览及选装。`server.py` 提供仅限本机访问的接口。
+- `web/` 为 React 和 TypeScript 源码，运行 `npm ci` 和 `npm run build` 后刷新页面。
+- `python3 -B -m unittest discover -s tests -v` 在临时目录测试安装、更新回滚、冲突和故障恢复。
+- 在开发依赖安装完成后使用 `npx playwright-core install chromium` 和 `node tests/e2e.mjs` 进行浏览器回归。加上 `ONLINE=1 node tests/e2e.mjs` 可验证真实 GitHub 选装。测试使用临时 HOME，不改变当前用户安装。
+
+skillX 自有代码沿用仓库的 [MIT 许可证](LICENSE)。第三方内容按各自许可提供。上游各插件许可保存在 data/skills.zip 对应的 LICENSE 文件中。pstack 的许可见 adapter/LICENSE，前端依赖许可见 licenses/。
+
+## 桌面构建
+
+使用 Xcode、Apple Silicon 和 Python 3.14。在本机磁盘创建独立虚拟环境。构建脚本生成 DMG 并检查签名与校验和。构建依赖版本见 `macos/requirements.txt`。
+
+```sh
+python3 -m venv /tmp/skillx-venv
+/tmp/skillx-venv/bin/python -m pip install -r macos/requirements.txt
+PYTHON=/tmp/skillx-venv/bin/python bash macos/build.sh
+```
+
+`desktop.py` 启动 AppKit 和 WebKit 窗口，`vault.py` 管理凭据，`transport.py` 实现 MCP 测试与转发。
+
+使用 python3 -B macos/source_zip.py 生成不包含本机配置的源码包。

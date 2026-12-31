@@ -10,3 +10,5 @@ skillX-*-SHA256.txt
 .env*
 build/
 dist/
+site-dist/
+.vercel/

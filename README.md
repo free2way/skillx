@@ -1,16 +1,40 @@
-# skillX 0.5.0
+# skillX
 
-skillX 为 Codex、Antigravity、Cursor 和 Claude Code 提供中文技能市场、客户端检测、依赖检查、一键修复、GitHub 仓库导入和 MCP 管理。支持 9 个厂商来源。当前快照有 683 个技能条目，按名称折叠为 677 项，另有 580 个 MCP 端点。
+在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-![技能市场](preview.png)
+**[下载 skillX v0.5.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-macOS-arm64.dmg)**　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-SHA256.txt)
 
-## 安装桌面版
+> 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
-适用于 Apple Silicon 芯片的 Mac，要求 macOS 15 或更新版本。在 macOS 15.5 上验证。打开 `skillX-0.5.0-macOS-arm64.dmg`，将 `skillX.app` 拖入 Applications（应用程序），再从应用程序中打开。请在安装后配置需要凭据的服务，客户端会保存应用程序的实际路径。程序自带 Python、本地界面与离线目录。在「官方来源」更新 Cursor 需要 Git。其余 8 个来源直接使用 GitHub API，无需 Git。
+## 三步开始使用
 
-本版本使用本地临时签名，未经 Apple Developer ID 签名及公证。其他电脑可能提示无法验证开发者，请参考 [Apple 关于安全打开应用的说明](https://support.apple.com/zh-cn/102445)。发布包不包含用户配置、仓库缓存或密钥。
+1. 下载并打开 `skillX-0.5.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
+3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
-升级前请停止旧版服务。同一用户下会沿用收藏、安装及历史记录，换电脑需重新配置凭据及安装技能。建议同一时间只开一个版本。退出图形界面不会卸载技能。带认证的 MCP 由客户端按需启动独立的辅助进程。移动应用后请编辑并重新保存相关 MCP 服务，卸载前请先解绑或移除。
+**首次打开遇到开发者验证提示？** 本版使用本地临时签名，未获 Apple Developer ID 签名及公证。只有在确认下载来源可信、文件校验一致后，才考虑按照 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」中选择「仍要打开」。如果提示文件已损坏、含有恶意软件或校验不符，请停止安装。
+
+<details>
+<summary>核对下载文件的 SHA-256</summary>
+
+将上方校验文件和安装包保存在同一文件夹。在终端进入该文件夹，执行以下命令。若网页直接显示校验文件内容，请右键链接并选择保存链接文件。
+
+```sh
+cd ~/Downloads
+grep 'macOS-arm64.dmg$' skillX-0.5.0-SHA256.txt | shasum -a 256 -c -
+```
+
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.5.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.5.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+
+</details>
+
+![skillX 技能市场](preview.png)
+
+内置目录涵盖 9 个厂商来源、683 个技能条目（677 个不同名称）和 580 个 MCP 端点。默认启用 Cursor，其余来源可在[官方来源](#官方来源)预览并按需下载。更新 Cursor 来源需要 Git，其余 8 个来源使用 GitHub API。
+
+[选择与安装](#选择与安装) · [认证管理](#认证管理) · [管理 MCP 服务](#管理-mcp-服务) · [导入 GitHub 技能](#导入-github-技能) · [Vercel 下载页](#vercel-下载页)
+
+**升级与迁移**　同一用户升级时沿用已有收藏、安装和历史记录。换电脑后需重新配置凭据和安装技能。退出 skillX 不会卸载技能。移动应用后请编辑并重新保存带认证的 MCP 服务，卸载前请先解绑或移除相关服务。
 
 ## 兼容性检测与修复
 
@@ -71,7 +95,7 @@ skillX 为 Codex、Antigravity、Cursor 和 Claude Code 提供中文技能市场
 
 ## 源码版启动
 
-需要 Python 3.11 或更新版本。在 macOS 双击「启动 skillX.command」，或执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open
@@ -137,6 +161,14 @@ python3 -B server.py --project /path/to/project --open
 在「官方来源」中检查 Cursor 更新会下载其官方仓库的最新标准技能、资料和 MCP 端点，重新生成本地快照。它不会升级已安装的技能或改写客户端 MCP 配置。自定义仓库需单独重新扫描。新增 8 个来源按单个技能与仓库许可检测更新。Cursor 与自定义来源按插件内容指纹检测更新，同一套件的文件变动可能使多个技能提示可更新。打开「可用更新」选择更新，更新后可在已安装详情回切上个版本。若上游的 pstack 结构发生不兼容变化，构建会中止并保留原快照。
 
 技能来自第三方。安装只注册技能，不执行脚本，不启用 Hooks，不连接 MCP，不写入凭据，也不自动安装自定义子代理、规则和自动化。启用前请审阅关联文件。某些工作流需要用户另行配置服务或使用 Cursor 专属能力。pstack 的技能已做中文适配，独立版已注册的角色可沿用。部分说明和脚本仍是英文。内置技能目录不含纯 MCP 插件、重复的 Claude Code 镜像及自动化内部技能。
+
+## Vercel 下载页
+
+仓库根目录的 `vercel.json` 将 Vercel 配置为静态下载页。页面从 GitHub Releases 分发安装包和源码。安装技能需要访问用户本机文件系统，云端下载页不会启动 `server.py`、读写本机技能或接收凭据。
+
+如果部署日志显示 `PYTHON_ENTRYPOINT_NOT_FOUND`，请确认部署的是包含 `vercel.json` 的提交，Root Directory 为仓库根目录。按 [Vercel 项目配置说明](https://vercel.com/docs/project-configuration/vercel-json#framework)，框架选 Other，构建命令为 `node site/build.mjs`，输出目录为 `site-dist`。这些设置已写入仓库，更新后请部署最新提交。无需添加 Python 云函数入口。
+
+本地检查下载页可运行 `node site/build.mjs`，再运行 `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`，在浏览器中打开 http://127.0.0.1:8080。
 
 ## 开发与测试
 

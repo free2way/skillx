@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[1]
 version = json.loads((root/'package.json').read_text())['version']
 out = root/f'skillX-{version}-source.zip'
 files = [
-    'web', 'public', 'adapter', 'data', 'tests', 'licenses', 'labels.tsv',
+    'web', 'site', 'vercel.json', 'public', 'adapter', 'data', 'tests', 'licenses', 'labels.tsv',
     'manager.py', 'clients.py', 'diagnostics.py', 'LICENSE', 'preview-check.png', 'macos', 'desktop.py', 'vault.py', 'github_archive.py',
     'transport.py', 'mcp.py', 'repositories.py', 'official.py', 'server.py',
     'catalog.py', 'package.json', 'package-lock.json', 'tsconfig.json',

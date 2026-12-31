@@ -2,7 +2,7 @@
 
 在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.5.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-ten.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-SHA256.txt)
+**[下载 skillX v0.5.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
@@ -164,9 +164,11 @@ python3 -B server.py --project /path/to/project --open
 
 ## Vercel 下载页
 
-[skillX 下载页](https://skillx-ten.vercel.app/) 由 Vercel 托管。仓库根目录的 `vercel.json` 指定静态构建。页面从 GitHub Releases 分发安装包和源码。安装技能需要访问用户本机文件系统，云端下载页不会启动 `server.py`、读写本机技能或接收凭据。
+[skillX 下载页](https://skillx-gilt.vercel.app/) 由 Vercel 托管。仓库根目录的 `vercel.json` 指定静态构建。页面从 GitHub Releases 分发安装包和源码。安装技能需要访问用户本机文件系统，云端下载页不会启动 `server.py`、读写本机技能或接收凭据。
 
-如果部署日志显示 `PYTHON_ENTRYPOINT_NOT_FOUND`，请确认部署的是包含 `vercel.json` 的提交，Root Directory 为仓库根目录。按 [Vercel 项目配置说明](https://vercel.com/docs/project-configuration/vercel-json#framework)，框架选 Other，构建命令为 `node site/build.mjs`，输出目录为 `site-dist`。这些设置已写入仓库，更新后请部署最新提交。无需添加 Python 云函数入口。
+**首次导入或重新创建 Vercel 项目时**，在 Settings → Build and Deployment 中将 Root Directory 留空（显示 `./`），将 [Framework Preset](https://vercel.com/docs/project-configuration/vercel-json#framework) 设为 Other。构建命令、安装命令和输出目录沿用仓库的 `vercel.json`，不用手动覆盖。保存后重新部署最新的 main 提交。
+
+若日志显示 `PYTHON_ENTRYPOINT_NOT_FOUND` 或 `Cannot find module '/vercel/build/macos/site/build.mjs'`，请检查是否误选了用于构建桌面安装包的 `macos/` 目录。在允许构建时读取上层目录的项目中，默认构建命令也能从 `macos/` 找到下载页。建议仍使用仓库根目录，以便下载页文件变化时自动触发部署。
 
 本地检查下载页可运行 `node site/build.mjs`，再运行 `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`，在浏览器中打开 http://127.0.0.1:8080。
 

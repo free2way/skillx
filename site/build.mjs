@@ -1,8 +1,9 @@
 // Publish only the public download page. The desktop UI requires a local session.
 import { mkdir, copyFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename, resolve } from "node:path";
 
-const out = new URL("../site-dist/", import.meta.url);
+// Vercel resolves outputDirectory from the configured project directory.
+const out = resolve("site-dist");
 await mkdir(out, { recursive: true });
 for (const file of [
   "index.html",
@@ -12,5 +13,5 @@ for (const file of [
   "../preview-check.png",
   "../preview-official.png",
 ]) {
-  await copyFile(new URL(file, import.meta.url), new URL(basename(file), out));
+  await copyFile(new URL(file, import.meta.url), resolve(out, basename(file)));
 }

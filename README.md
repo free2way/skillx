@@ -2,13 +2,13 @@
 
 在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.5.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-SHA256.txt)
+**[下载 skillX v0.5.1 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.1)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
 ## 三步开始使用
 
-1. 下载并打开 `skillX-0.5.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+1. 下载并打开 `skillX-0.5.1-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
 2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
 3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
@@ -21,10 +21,10 @@
 
 ```sh
 cd ~/Downloads
-grep 'macOS-arm64.dmg$' skillX-0.5.0-SHA256.txt | shasum -a 256 -c -
+grep 'macOS-arm64.dmg$' skillX-0.5.1-SHA256.txt | shasum -a 256 -c -
 ```
 
-安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.5.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.5.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.5.1-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.5.1-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
 
 </details>
 
@@ -95,7 +95,7 @@ grep 'macOS-arm64.dmg$' skillX-0.5.0-SHA256.txt | shasum -a 256 -c -
 
 ## 源码版启动
 
-下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.5.0/skillX-0.5.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open

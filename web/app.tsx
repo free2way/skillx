@@ -682,7 +682,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.5.0</small>
+          安装设置<small>v0.5.1</small>
         </button>
       </aside>
       <main>

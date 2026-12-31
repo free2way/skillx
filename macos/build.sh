@@ -20,15 +20,15 @@ iconutil -c icns "$WORK/app.iconset" -o "$WORK/skillX.icns"
 APP="$WORK/disk/skillX.app"
 ditto "$WORK/src/dist/skillX.app" "$APP"
 INFO="$APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.5.0" "$INFO"
-/usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 5" "$INFO"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.5.1" "$INFO"
+/usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 6" "$INFO"
 /usr/libexec/PlistBuddy -c "Set :NSHighResolutionCapable true" "$INFO" || true
 /usr/libexec/PlistBuddy -c "Add :LSMinimumSystemVersion string 15.0" "$INFO" || true
 codesign --force --deep --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 ln -s /Applications "$WORK/disk/Applications"
 if [ "${BUILD_ONLY:-}" != "1" ]; then
- hdiutil create -ov -volname 'skillX 0.5.0' -srcfolder "$WORK/disk" -format UDZO "$WORK/skillX.dmg"
+ hdiutil create -ov -volname 'skillX 0.5.1' -srcfolder "$WORK/disk" -format UDZO "$WORK/skillX.dmg"
  hdiutil verify "$WORK/skillX.dmg"
- cp "$WORK/skillX.dmg" skillX-0.5.0-macOS-arm64.dmg
+ cp "$WORK/skillX.dmg" skillX-0.5.1-macOS-arm64.dmg
 fi

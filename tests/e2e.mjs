@@ -64,6 +64,72 @@ try {
   };
   await text("122");
   await snap("market");
+  const updatePage = await b.newPage({
+    viewport: { width: 1100, height: 780 },
+  });
+  updatePage.setDefaultTimeout(6500);
+  updatePage.on("pageerror", (e) => errors.push(String(e)));
+  await updatePage.route("**/", async (route) => {
+    const original = await route.fetch();
+    const body = (await original.text()).replace(
+      'content="web"',
+      'content="desktop"',
+    );
+    await route.fulfill({ response: original, body });
+  });
+  let phase = "current",
+    auto = true,
+    upgrade = false;
+  await updatePage.route("**/api/update/*", async (route) => {
+    const op = route.request().url().split("/").pop();
+    const req = route.request().postDataJSON();
+    if (op === "settings") auto = req.auto;
+    if (op === "check") phase = "available";
+    if (op === "install") {
+      upgrade = req.version === "0.6.1";
+      phase = "downloading";
+    }
+    await route.fulfill({
+      json: {
+        phase,
+        auto,
+        current: "0.6.0",
+        latest: "0.6.1",
+        checked: Math.floor(Date.now() / 1000),
+        size: 18709232,
+        received: 7000000,
+        notes:
+          "## 本次更新\n- 示例版本说明，用于演示更新界面。\n- 自动验证安装包签名，升级后保留已有技能和设置。",
+        link: "https://github.com/free2way/skillx/releases/tag/v0.6.1",
+      },
+    });
+  });
+  await updatePage.goto(url);
+  await updatePage.getByRole("button", { name: "软件更新" }).click();
+  await updatePage.getByText("已是最新版本").waitFor();
+  await updatePage.getByRole("checkbox", { name: "每天自动检查更新" }).click();
+  await updatePage.locator(".updateSwitch input:not(:checked)").waitFor();
+  assert.equal(auto, false);
+  await updatePage.getByRole("checkbox", { name: "每天自动检查更新" }).click();
+  await updatePage.locator(".updateSwitch input:checked").waitFor();
+  await updatePage
+    .getByRole("button", { name: "检查更新", exact: true })
+    .click();
+  const installUpdate = updatePage.getByRole("button", {
+    name: "一键升级并重启",
+  });
+  await installUpdate.waitFor();
+  if (process.env.SHOTS)
+    await updatePage.screenshot({
+      path: join(process.env.SHOTS, "updates.png"),
+    });
+  await installUpdate.click();
+  await updatePage.locator(".updateProgress progress").waitFor();
+  assert(upgrade);
+  await updatePage.close();
+  console.log(
+    "PASS: desktop update controls, preferences and progress with simulated offer.",
+  );
   await click("官方来源");
   await page.locator(".vendorTile").first().waitFor();
   assert.equal(await page.locator(".vendorTile").count(), 9);

@@ -1,5 +1,6 @@
 """Native macOS window with a private local API. Also hosts the stdio bridge."""
 import os
+import re
 import sys
 import threading
 from pathlib import Path
@@ -26,6 +27,12 @@ def run():
         assert len(manager.official.listing())==9
         assert len(manager.official.browse('microsoft'))>=200
         print('Keychain framework, certificates and catalog OK',flush=True)
+        if '--check-updates' in sys.argv:
+            from updates import Updates, ROOT, VERSION
+            assert (ROOT/'macos/update-public.pem').read_bytes().startswith(b'-----BEGIN PUBLIC KEY-----')
+            checker=Updates(manager)
+            checker.check()
+            print('GitHub Releases check:',VERSION,checker.status()['latest'],flush=True)
         if '--check-clients' in sys.argv:
             from clients import CLIENTS, executable
             bin_dir=manager.home/'.local/bin'
@@ -44,7 +51,16 @@ def run():
                 print('Desktop repair OK',flush=True)
     else:
         manager=Manager()
-    http=service(manager,0)
+    bundle=Path(sys.executable).resolve().parents[2] if getattr(sys,'frozen',False) else None
+    def restart():
+        AppHelper.callAfter(lambda: AppHelper.callLater(0.6,app.terminate_,None))
+    http=service(manager,0,bundle=bundle if not smoke else None,restart=restart)
+    marker=None
+    if bundle and len(sys.argv)>2 and sys.argv[1]=='--updated':
+        if re.fullmatch(r'\.skillX-update-[a-zA-Z0-9_-]{8,64}',sys.argv[2]):
+            stage=bundle.parent/sys.argv[2]
+            if stage.is_dir() and not stage.is_symlink() and stage.stat().st_uid==os.getuid():
+                marker=stage/'ready'
     origin='http://'+http.local
 
     def panel(mode,content):
@@ -99,20 +115,43 @@ def run():
             win.makeKeyAndOrderFront_(None)
             app.activateIgnoringOtherApps_(True)
             self.view.loadRequest_(NSURLRequest.requestWithURL_(NSURL.URLWithString_(origin+'/#'+http.token)))
-            if smoke:
-                AppHelper.callLater(3,self.check)
+            if smoke or marker:
+                self.attempts=0
+                AppHelper.callLater(2,self.check)
+            if '--upgrade-restored' in sys.argv and not smoke:
+                alert=A.NSAlert.new()
+                alert.setMessageText_('新版未能启动，已保留原版本')
+                alert.setInformativeText_('请重新检查更新，或从 GitHub 下载并手动安装。')
+                alert.runModal()
+
+        def applicationShouldTerminate_(self,application):
+            if http.updates.phase in ('verifying','preparing','downloading'):
+                return A.NSTerminateCancel
+            return A.NSTerminateNow
+
+        def checkUpdates_(self,sender):
+            self.view.evaluateJavaScript_completionHandler_("window.dispatchEvent(new Event('check-updates'))",None)
 
         @objc.python_method
         def check(self):
             def finish(result,error):
                 ok=bool(result) and not error
-                print('skillX WebKit smoke:',ok,flush=True)
-                app.terminate_(None)
+                self.attempts+=1
+                if not ok and self.attempts < 14:
+                    AppHelper.callLater(1,self.check)
+                    return
+                if ok and marker:
+                    marker.touch(exist_ok=False)
+                if smoke:
+                    print('skillX WebKit smoke:',ok,flush=True)
+                    app.terminate_(None)
+                elif not ok:
+                    app.terminate_(None)
             self.view.evaluateJavaScript_completionHandler_(
-                "document.querySelectorAll('.skill').length>0 && document.body.innerText.includes('认证管理') && document.body.innerText.includes('官方来源') && document.body.innerText.includes('兼容性检测')",finish)
+                "document.querySelector('.updateButton')!==null && document.querySelector('.brand')!==null && document.querySelector('.content .heading')!==null && document.body.textContent.includes('认证管理') && document.body.textContent.includes('官方来源') && document.body.textContent.includes('兼容性检测')",finish)
 
     bar=A.NSMenu.new()
-    for name,actions in [('skillX',[('关于 skillX','orderFrontStandardAboutPanel:',''),('隐藏 skillX','hide:','h'),('退出 skillX','terminate:','q')]),
+    for name,actions in [('skillX',[('关于 skillX','orderFrontStandardAboutPanel:',''),('检查更新…','checkUpdates:',''),('隐藏 skillX','hide:','h'),('退出 skillX','terminate:','q')]),
                          ('编辑',[('撤销','undo:','z'),('剪切','cut:','x'),('拷贝','copy:','c'),('粘贴','paste:','v'),('全选','selectAll:','a')]),
                          ('窗口',[('最小化','performMiniaturize:','m'),('关闭','performClose:','w')])]:
         menu=A.NSMenu.alloc().initWithTitle_(name)

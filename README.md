@@ -2,13 +2,15 @@
 
 在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.5.1 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.5.1)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-SHA256.txt)
+**[下载 skillX v0.6.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.6.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
+> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.6.0 后，后续正式版可使用[软件更新](#软件更新)。
+
 ## 三步开始使用
 
-1. 下载并打开 `skillX-0.5.1-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+1. 下载并打开 `skillX-0.6.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
 2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
 3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
@@ -21,10 +23,10 @@
 
 ```sh
 cd ~/Downloads
-grep 'macOS-arm64.dmg$' skillX-0.5.1-SHA256.txt | shasum -a 256 -c -
+grep 'macOS-arm64.dmg$' skillX-0.6.0-SHA256.txt | shasum -a 256 -c -
 ```
 
-安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.5.1-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.5.1-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.6.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.6.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
 
 </details>
 
@@ -35,6 +37,18 @@ grep 'macOS-arm64.dmg$' skillX-0.5.1-SHA256.txt | shasum -a 256 -c -
 [选择与安装](#选择与安装) · [认证管理](#认证管理) · [管理 MCP 服务](#管理-mcp-服务) · [导入 GitHub 技能](#导入-github-技能) · [Vercel 下载页](#vercel-下载页)
 
 **升级与迁移**　同一用户升级时沿用已有收藏、安装和历史记录。换电脑后需重新配置凭据和安装技能。退出 skillX 不会卸载技能。移动应用后请编辑并重新保存带认证的 MCP 服务，卸载前请先解绑或移除相关服务。
+
+## 软件更新
+
+桌面版在运行时默认每天检查一次 [free2way/skillx 最新正式版](https://github.com/free2way/skillx/releases/latest)。只向公开接口请求版本信息，不使用导入私有仓库的令牌，也不上传本机技能或配置。应用退出后没有常驻更新进程。
+
+1. 点击右上角的向上箭头或菜单「skillX → 检查更新…」。可查看当前版本、上次检查时间和版本说明，也可关闭「每天自动检查更新」并保留手动检查。
+2. 发现新版本后，保存工作，点击「一键升级并重启」。应用会下载对应的 Apple Silicon 安装包，检查 SHA-256、独立发布签名、应用标识、版本、架构、系统要求和 macOS 签名完整性。检查失败时保留现有安装。预发布版、降级和缺少签名的安装包不会自动安装。
+3. 新副本准备好后，升级助手等待旧版退出，再在同一目录交换应用并启动新版。新版确认界面已加载后，旧副本会移到废纸篓。启动失败并退出时，助手会尝试恢复原版本。遇到启动超时且进程仍在运行时会保留两个副本，避免强制结束应用。备份目录位于应用所在文件夹下的 `.skillX-update-*`。
+
+自动检查不会自行安装。安装目录只读、从磁盘镜像运行、macOS 权限受限或使用源码版时，请通过发布页手动更新。更新不会删除技能、凭据或项目配置。更新包使用 skillX 独立发布签名，尚无 Apple Developer ID 签名和公证。
+
+![软件更新界面示例，使用模拟版本数据](preview-updates.png)
 
 ## 兼容性检测与修复
 
@@ -95,7 +109,7 @@ grep 'macOS-arm64.dmg$' skillX-0.5.1-SHA256.txt | shasum -a 256 -c -
 
 ## 源码版启动
 
-下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.5.1/skillX-0.5.1-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open
@@ -198,4 +212,15 @@ PYTHON=/tmp/skillx-venv/bin/python bash macos/build.sh
 
 `desktop.py` 启动 AppKit 和 WebKit 窗口，`vault.py` 管理凭据，`transport.py` 实现 MCP 测试与转发。
 
-使用 python3 -B macos/source_zip.py 生成不包含本机配置的源码包。
+使用 `python3 -B macos/source_zip.py` 生成不包含本机配置的源码包。
+
+### 发布维护
+
+`updates.py` 读取 [GitHub 最新正式版 API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，只接受 `v主版本.次版本.修订号` 格式。维护者需在原签名 Mac 上用构建虚拟环境运行以下命令，确认签名和升级演练成功后再发布。
+
+```sh
+/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.6.0-macOS-arm64.dmg
+python3 -B tests/verify_upgrade.py
+```
+
+构建和签名完成后，将同名的 `.dmg` 和 `.dmg.sig` 一起上传到对应版本的 GitHub Release，核对 GitHub 提供的 SHA-256 摘要再发布。源码包和校验清单单独上传。程序使用 `macos/update-public.pem` 校验 ECDSA P-256 签名，发布私钥只存在维护者登录钥匙串的 `skillX Release Signing v1` 项中。请妥善保管原签名身份。更换公钥将使旧客户端无法自动升级，需安排手动安装过渡。

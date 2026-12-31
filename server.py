@@ -6,6 +6,8 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
+import threading
+from updates import Updates
 import webbrowser
 from urllib.parse import urlsplit
 
@@ -53,12 +55,34 @@ class Handler(BaseHTTPRequestHandler):
         if (not self.authorized() or self.headers.get('X-SkillX')!=self.server.token
                 or self.headers.get('Origin')!=('http://'+self.server.local)):
             return self.reply({'error':'页面已过期，请刷新'},403)
+        if self.path.startswith('/api/update/'):
+            return self.dispatch()
+        with self.server.activities:
+            if self.server.updates.phase in ('downloading','verifying','preparing','restarting'):
+                return self.reply({'error':'正在升级，请等应用重启后再操作。'},409)
+            self.server.inflight+=1
+        try:
+            self.dispatch()
+        finally:
+            with self.server.activities:
+                self.server.inflight-=1
+
+    def dispatch(self):
         mgr=self.server.mgr
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<100000:
                 raise ValueError('请求大小超限')
             obj=json.loads(self.rfile.read(size))
+            if not isinstance(obj,dict):
+                raise ValueError('无效的请求')
+            if self.path.startswith('/api/update/'):
+                action=self.path.removeprefix('/api/update/')
+                with self.server.activities:
+                    if action=='install' and self.server.inflight:
+                        raise ValueError('其他操作尚未完成，请稍后再升级')
+                    result=self.server.updates.handle(action,obj)
+                return self.reply(result)
             scope=obj.get('scope','both')
             if self.path in ('/api/check','/api/repair'):
                 return self.reply(mgr.diagnostics.handle(self.path, obj))
@@ -128,9 +152,12 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({'error':'本地操作失败，请查看启动终端的记录。'},500)
 
 
-def service(mgr,port):
+def service(mgr,port,*,bundle=None,restart=None):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.native=None
+    server.activities=threading.Lock()
+    server.inflight=0
+    server.updates=Updates(mgr,bundle,restart)
     server.token=secrets.token_hex(32)
     server.local='127.0.0.1:'+str(server.server_port)
     server.mgr=mgr

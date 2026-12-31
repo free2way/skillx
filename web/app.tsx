@@ -45,6 +45,7 @@ import { HeroArt, Tile } from "./Artwork";
 import "./style.css";
 import { Credentials } from "./Auth";
 import { Official, Vendor, Matrix, Brand, compat } from "./Official";
+import { Updates } from "./Updates";
 import { Diagnostics } from "./Diagnostics";
 import { KeyRound, BadgeCheck, Stethoscope } from "lucide-react";
 import { api, Dialog, desktop } from "./shared";
@@ -682,7 +683,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.5.1</small>
+          安装设置<small>v0.6.0</small>
         </button>
       </aside>
       <main>
@@ -753,6 +754,7 @@ function App() {
             </>
           )}
           <i className="line" />
+          <Updates />
           <button
             className="bare"
             aria-label="切换主题"

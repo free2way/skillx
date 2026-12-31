@@ -69,7 +69,7 @@ def exchange(process, host, project, skill, name):
         process.stdin.write(json.dumps(obj).encode() + b'\n')
 
     if host == 'codex':
-        send(method='initialize', id=1, params=dict(clientInfo=dict(name='skillx', title='skillX', version='0.5.1')))
+        send(method='initialize', id=1, params=dict(clientInfo=dict(name='skillx', title='skillX', version='0.6.0')))
     elif host == 'claude':
         send(type='control_request', request_id='s', request=dict(subtype='initialize', hooks={}))
     else:

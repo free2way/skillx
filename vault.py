@@ -63,6 +63,46 @@ class Vault:
             except ImportError:
                 pass
 
+    def account_session(self,action,obj):
+        # Separate identity from repository/MCP credentials. Never included in backups.
+        uid='skillx-account-v1'
+        with self.m.lock, self.m.db:
+            if not self.persistent:
+                raise ValueError('本机钥匙串不可用')
+            exists=self.m.pref(uid,False)
+            if action in ('read','pending'):
+                if not re.fullmatch('[a-f0-9-]{36}',obj['id']):
+                    raise ValueError('无效账号')
+                slot='account-pending:'+obj['id']
+                if action=='read':
+                    return dict(pending=self.m.pref(slot,{}))
+                from list_sync import PUBLIC
+                changes=obj['pending']
+                if not isinstance(changes,dict) or any(
+                    k[:2] not in ('f:','q:','d:') or k[2:] not in PUBLIC or
+                    (v is not None and not (v is True or type(v) is int and 0<v<10**14))
+                    for k,v in changes.items()):
+                    raise ValueError('无效更改')
+                self.m.set_pref(slot,changes)
+                return {}
+            if action=='get':
+                return dict(value=keychain('get',uid)['secret'] if exists else None)
+            if action=='clear':
+                if exists:
+                    keychain('delete',uid)
+                self.m.set_pref(uid,False)
+            elif action=='set':
+                value=obj['value']
+                if not isinstance(value,str) or len(value)>32768:
+                    raise ValueError('会话无效')
+                if not exists:
+                    keychain('delete',uid)
+                keychain('update' if exists else 'add',uid,dict(label='skillX 账号',secret=value))
+                self.m.set_pref(uid,True)
+            else:
+                raise ValueError('未知会话操作')
+            return {}
+
     def items(self):
         return self.m.pref('credentials',{}) if self.persistent else {k:public(v) for k,v in self.session.items()}
 

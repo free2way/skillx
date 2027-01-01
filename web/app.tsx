@@ -43,6 +43,9 @@ import {
 } from "lucide-react";
 import { HeroArt, Tile } from "./Artwork";
 import "./style.css";
+import { useAccount } from "./Account";
+import { CloudLists } from "./Cloud";
+import { ShoppingBag } from "lucide-react";
 import { Credentials } from "./Auth";
 import { Official, Vendor, Matrix, Brand, compat } from "./Official";
 import { Updates } from "./Updates";
@@ -92,6 +95,8 @@ type Catalog = {
   dest: string;
   project: string;
   favorites: string[];
+  queue: string[];
+  syncIds: string[];
   platforms: Record<string, boolean>;
   events: {
     id: number;
@@ -132,6 +137,7 @@ const menus = [
   ["官方来源", BadgeCheck],
   ["兼容性检测", Stethoscope],
   ["备份与迁移", ArchiveRestore],
+  ["下载清单", ShoppingBag],
 ] as const;
 const categories = [
   "全部",
@@ -239,8 +245,29 @@ function App() {
     [err, setErr] = useState("");
   const input = useRef<HTMLInputElement>(null),
     serial = useRef(0);
+  const publicIds = useMemo(
+    () => new Set(data?.syncIds || []),
+    [data?.syncIds],
+  );
+  const guest = { likes: data?.favorites || [], list: data?.queue || [] };
+  const account = useAccount(
+    publicIds,
+    guest,
+    desktop ? (op, obj) => api("session/" + op, obj) : undefined,
+  );
   const items = data?.items || [],
-    stars = data?.favorites || [],
+    stars = account.me
+      ? [
+          ...account.values.likes,
+          ...guest.likes.filter((id) => !publicIds.has(id)),
+        ]
+      : guest.likes,
+    queue = account.me
+      ? [
+          ...account.values.list,
+          ...guest.list.filter((id) => !publicIds.has(id)),
+        ]
+      : guest.list,
     chosen = items.filter((s) => selected.includes(s.id));
   const plugins = useMemo(
     () =>
@@ -345,16 +372,43 @@ function App() {
       setBusy("");
     }
   }
-  async function star(s: Skill) {
+  async function mark(id: string, basket = false) {
     try {
-      const values = await api("stars", {
-        id: s.id,
-        star: !stars.includes(s.id),
+      if (account.me && publicIds.has(id)) {
+        account.replace(basket ? "list" : "likes", (a) =>
+          a.includes(id) ? a.filter((x) => x !== id) : [...a, id],
+        );
+        return;
+      }
+      const values = await api(basket ? "queue" : "stars", {
+        id,
+        star: !(basket ? queue : stars).includes(id),
       });
-      setData((d) => (d ? { ...d, favorites: values } : d));
+      setData((d) =>
+        d ? { ...d, [basket ? "queue" : "favorites"]: values } : d,
+      );
     } catch (e) {
       failure(e);
     }
+  }
+  function basketButton(s: Skill, full = false) {
+    const active = queue.includes(s.id);
+    const label = active ? "移出下载清单" : "加入下载清单";
+    return (
+      <button
+        className={full ? "secondary" : "bare " + (active ? "queued" : "")}
+        title={label}
+        aria-label={label + " " + s.name}
+        aria-pressed={active}
+        onClick={(e) => {
+          e.stopPropagation();
+          mark(s.id, true);
+        }}
+      >
+        <ShoppingBag size={16} fill={active ? "currentColor" : "none"} />
+        {full && label}
+      </button>
+    );
   }
   function activate() {
     if (!plan || !data) return;
@@ -383,6 +437,7 @@ function App() {
     task("打包中", async () => {
       if (desktop) {
         await api("save", { ids: rows.map((s) => s.id) });
+        account.downloaded(rows.map((s) => s.id));
         setNotice("技能包已保存");
         return;
       }
@@ -397,6 +452,7 @@ function App() {
         (rows[0]?.commit || data!.commit).slice(0, 7) +
         ".zip";
       a.click();
+      account.downloaded(rows.map((s) => s.id));
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       setNotice("已生成包含 " + rows.length + " 项的技能包");
     });
@@ -413,11 +469,13 @@ function App() {
     });
   }
   const base = items.filter((s) =>
-    view === 2
-      ? stars.includes(s.id)
-      : view === 3
-        ? installed(s) || s.state === "changed"
-        : !s.retired,
+    view === 12
+      ? queue.includes(s.id) && !s.retired
+      : view === 2
+        ? stars.includes(s.id)
+        : view === 3
+          ? installed(s) || s.state === "changed"
+          : !s.retired,
   );
   const matches = base
     .filter(
@@ -448,6 +506,9 @@ function App() {
           ? Number(installed(a)) - Number(installed(b)) || order(a) - order(b)
           : order(a) - order(b),
     );
+  const unavailable = (view === 12 ? queue : stars).filter(
+    (id) => !base.some((s) => s.id === id),
+  );
   const sourceFor = (key: string) =>
     data?.official.find(
       (v) =>
@@ -500,6 +561,7 @@ function App() {
     skillUpdates.report?.rows.filter((x) => x.target).length || 0,
     0,
   ];
+  navCounts[12] = queue.length;
   const human = (key: string) =>
     sourceFor(key)?.name ||
     data?.repos.find((r) => r.plugin === key)?.repo ||
@@ -529,6 +591,7 @@ function App() {
             </button>
             <small>{publisher(s)}</small>
           </div>
+          {!multi && (!s.retired || queue.includes(s.id)) && basketButton(s)}
           {multi ? (
             <input
               type="checkbox"
@@ -544,7 +607,7 @@ function App() {
               className={"bare fav " + (fav ? "gold" : "")}
               onClick={(e) => {
                 e.stopPropagation();
-                star(s);
+                mark(s.id);
               }}
             >
               <Star size={17} fill={fav ? "currentColor" : "none"} />
@@ -631,7 +694,7 @@ function App() {
           </b>
         </button>
         <nav>
-          {[0, 9, 1, 2, 3, 10, 4, 11, 5, 6, 7, 8].map((i) => {
+          {[0, 9, 1, 2, 12, 3, 10, 4, 11, 5, 6, 7, 8].map((i) => {
             const [label, Icon] = menus[i];
             return (
               <React.Fragment key={label}>
@@ -685,7 +748,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.8.0</small>
+          安装设置<small>v0.9.0</small>
         </button>
       </aside>
       <main>
@@ -758,6 +821,33 @@ function App() {
             </>
           )}
           <i className="line" />
+          {account.button}
+          {data && !account.me && (
+            <CloudLists
+              values={{ likes: stars, list: queue }}
+              ids={new Set(data.syncIds)}
+              local
+              native={
+                desktop
+                  ? (action, obj) => api("lists/" + action, obj)
+                  : undefined
+              }
+              change={(next) => {
+                const apply = () =>
+                  setData((d) =>
+                    d ? { ...d, favorites: next.likes, queue: next.list } : d,
+                  );
+                if (desktop) apply();
+                else
+                  api("lists/local", {
+                    before: { likes: stars, list: queue },
+                    next,
+                  })
+                    .then(apply)
+                    .catch(failure);
+              }}
+            />
+          )}
           <Updates />
           <button
             className="bare"
@@ -867,6 +957,45 @@ function App() {
                       <ChevronDown />
                     </button>
                   </div>
+                  {(view === 12 || (view === 2 && unavailable.length > 0)) && (
+                    <div className="queueNote">
+                      <p>
+                        {view === 12
+                          ? "点击技能卡片上的购物袋加入或移出清单。下载后仍会保留。"
+                          : "部分来源尚未启用或已移除。"}
+                      </p>
+                      {view === 12 && (
+                        <button
+                          className="primary"
+                          disabled={!base.length || !!busy}
+                          onClick={() => download(base)}
+                        >
+                          <Download />
+                          下载可用项 ({base.length})
+                        </button>
+                      )}
+                      {unavailable.length > 0 && (
+                        <>
+                          <button className="secondary" onClick={() => go(9)}>
+                            管理官方来源
+                          </button>
+                          <details>
+                            <summary>
+                              {unavailable.length} 项暂不可用，展开可移除
+                            </summary>
+                            {unavailable.map((id) => (
+                              <button
+                                key={id}
+                                onClick={() => mark(id, view === 12)}
+                              >
+                                {id} <X size={13} />
+                              </button>
+                            ))}
+                          </details>
+                        </>
+                      )}
+                    </div>
+                  )}
                   {main && (
                     <section className={"hero banner" + hero}>
                       <HeroArt type={hero} />
@@ -1465,6 +1594,7 @@ function App() {
                 </div>
               )}
               <div className="buttons">
+                {!detail.retired && basketButton(detail, true)}
                 {!detail.retired && (
                   <button
                     className="secondary"

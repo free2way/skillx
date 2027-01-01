@@ -1,0 +1,180 @@
+.cloudButton,
+.cloudExit {
+  width: 32px;
+  height: 32px;
+  color: var(--sub);
+  border-radius: 9px;
+  flex: none;
+}
+.cloudButton.linked,
+.cloudButton:hover,
+.cloudExit:hover {
+  background: var(--light);
+  color: var(--accent);
+}
+.cloudButton.bad,
+.cloudDialog .bad {
+  color: var(--danger);
+}
+dialog.cloudDialog {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: 0;
+  width: min(470px, 94vw);
+  max-height: 92dvh;
+  box-shadow: 0 22px 75px #031c1730;
+}
+.cloudInner {
+  position: relative;
+  padding: 26px;
+  display: grid;
+  gap: 17px;
+}
+.cloudHeading,
+.cloudActions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.cloudHeading > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--light);
+  border-radius: 15px;
+}
+.cloudInner h2 {
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.5;
+}
+.cloudInner p {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.7;
+  margin: 0;
+}
+.cloudInner .cloudExit {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.cloudBox {
+  padding: 18px;
+  border-radius: 15px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cloudBox strong {
+  font-size: 15px;
+}
+.cloudBox p {
+  margin: 6px 0 0;
+}
+.cloudBox .cloudActions {
+  margin-top: 15px;
+}
+.cloudActions {
+  gap: 9px;
+}
+.cloudActions button {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cloudActions button:hover {
+  border-color: var(--accent);
+}
+.cloudActions svg {
+  width: 16px;
+  height: 16px;
+}
+.cloudActions .cloudMain {
+  background: var(--accent);
+  color: var(--panel);
+  border-color: var(--accent);
+}
+.cloudInner .cloudHelp {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--edge);
+}
+.cloudInner [role="status"] {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.queueNote {
+  margin: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.queueNote p {
+  margin: 0;
+  flex: 1;
+  color: var(--sub);
+  font-size: 13px;
+  min-width: 150px;
+}
+.queueNote details {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.queueNote summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.queueNote details button {
+  margin: 6px 12px 0 0;
+  font-size: 12px;
+  word-break: break-all;
+}
+.cardhead .queued {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .cloudInner {
+    padding: 19px;
+    gap: 13px;
+  }
+  .cloudHeading {
+    gap: 8px;
+  }
+  .cloudHeading > span {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .cloudHeading p {
+    font-size: 11px;
+  }
+  .cloudActions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .right .cloudButton {
+    width: 26px;
+  }
+  .bar .right {
+    gap: 3px;
+  }
+  .bar .right .primary {
+    padding: 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+}

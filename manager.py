@@ -12,6 +12,7 @@ import threading
 import time
 import zipfile
 
+from list_sync import PUBLIC
 from catalog import ROOT, NAME, fetch
 
 GLOBAL = {'both':'.agents/skills','codex':'.codex/skills','agy':'.gemini/config/skills','cursor':'.cursor/skills','claude':'.claude/skills'}
@@ -183,7 +184,8 @@ class Manager:
                 if any("GitHub CLI" in msg for msg in row['needs']) and not shutil.which("gh"):
                     row['needs']=[*row['needs'],'本机当前路径下未检测到 gh 命令。']
             return dict(items=entries,official=self.official.listing(),commit=self.data['commit'],revision=self.revision,repos=list(self.repos.values()),dest=str(dest),project=str(self.project or ''),
-                        favorites=self.pref('stars',[]),platforms={'Codex':bool(shutil.which('codex') or (self.home/'.codex').exists()),
+                        favorites=self.pref('stars',[]),queue=self.pref('queue',[]),syncIds=sorted(PUBLIC),
+                        platforms={'Codex':bool(shutil.which('codex') or (self.home/'.codex').exists()),
                         'Cursor':bool(shutil.which('cursor') or Path('/Applications/Cursor.app').exists() or (self.home/'.cursor').exists()),
                         'Claude Code':bool(shutil.which('claude') or (self.home/'.claude').exists()),
                         'Antigravity':bool(shutil.which('agy') or (self.home/'.gemini/config').exists())},

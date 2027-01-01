@@ -1,0 +1,146 @@
+.acctButton {
+  flex: none;
+  font-size: 13px;
+  gap: 5px;
+  color: var(--sub);
+  min-height: 31px;
+  border-radius: 9px;
+}
+.acctButton span {
+  display: grid;
+  place-items: center;
+  background: var(--light);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-weight: 700;
+}
+.acctButton.bad span {
+  background: var(--danger);
+  color: var(--panel);
+}
+.acctButton:hover,
+.acctSwitch:hover {
+  color: var(--accent);
+}
+.acctDialog form,
+.acctDialog form label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.acctDialog form {
+  gap: 15px;
+}
+.acctDialog input {
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  padding: 11px 13px;
+  border-radius: 9px;
+  width: 100%;
+  font-size: 14px;
+}
+.acctDialog .acctSubmit {
+  padding: 12px;
+  background: var(--accent);
+  color: var(--panel);
+  font-weight: 650;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.acctSwitch,
+.acctLine button {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.acctLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.acctLine p {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.acctLine button {
+  flex: none;
+}
+.acctHistory {
+  max-height: 200px;
+  overflow: auto;
+}
+.acctHistory .acctLine {
+  padding: 7px 0;
+  border-top: 1px solid var(--edge);
+}
+.acctHistory small {
+  display: block;
+  color: var(--muted);
+}
+.acctStats {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.acctStats b {
+  font-size: 21px;
+  display: block;
+  color: var(--ink);
+}
+.acctStats > div + div {
+  border-left: 1px solid var(--edge);
+}
+.acctDialog .cloudHeading > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1120px) {
+  .acctButton b {
+    display: none;
+  }
+  .bar .right {
+    gap: 6px;
+  }
+  .bar .mac {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .bar .right {
+    gap: 2px;
+  }
+  .bar .acctButton,
+  .bar .right .icon {
+    width: 26px;
+  }
+  .bar .brand small {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .bar .brand img {
+    display: none;
+  }
+  .bar .right .primary svg {
+    display: none;
+  }
+  header .acctButton {
+    width: 20px;
+  }
+  header .acctButton span {
+    width: 23px;
+    height: 23px;
+  }
+  .shell header {
+    gap: 5px;
+  }
+}

@@ -10,6 +10,7 @@ import threading
 from updates import Updates
 from backup import LIMIT
 import webbrowser
+import list_sync
 from urllib.parse import urlsplit
 
 from manager import Manager, ROOT, PROJECT
@@ -28,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(data)))
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:")
+        self.send_header('Content-Security-Policy',"default-src 'self'; connect-src 'self' https://ewzanwnliacnrdptelnc.supabase.co; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:")
         self.send_header('Referrer-Policy','no-referrer')
         if mime=='application/zip':
             self.send_header('Content-Disposition','attachment; filename=skillX.zip')
@@ -81,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError('无法保存备份')
                     return self.reply(self.server.native('backup-save',data))
                 return self.reply(mgr.backups.preview(data))
-            if not 0<size<(512000 if self.path=='/api/skills/apply' else 100000):
+            if not 0<size<(512000 if self.path in ('/api/skills/apply','/api/lists/apply','/api/lists/import','/api/lists/save','/api/session/pending','/api/lists/local') else 100000):
                 raise ValueError('请求大小超限')
             obj=json.loads(self.rfile.read(size))
             if not isinstance(obj,dict):
@@ -132,13 +133,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(mgr.repositories.change(self.path.split('/')[-1],obj))
             if self.path=='/api/catalog':
                 return self.reply(mgr.catalog(scope))
-            if self.path=='/api/stars':
+            if self.path.startswith('/api/session/') and self.server.native:
+                return self.reply(mgr.vault.account_session(self.path.split('/')[-1],obj))
+            if self.path.startswith('/api/lists/'):
+                return self.reply(list_sync.handle(mgr,self.server.native,self.path.split('/')[-1],obj))
+            if self.path in ('/api/stars','/api/queue'):
                 with mgr.lock,mgr.db:
-                    values=set(mgr.pref('stars',[]))
-                    if obj['id'] not in mgr.byid:
+                    key='stars' if self.path=='/api/stars' else 'queue'
+                    values=set(mgr.pref(key,[]))
+                    if obj['id'] not in mgr.byid and (obj['star'] or obj['id'] not in values):
                         raise ValueError('技能不存在')
                     (values.add if obj['star'] else values.discard)(obj['id'])
-                    mgr.set_pref('stars',sorted(values))
+                    mgr.set_pref(key,sorted(values))
                     return self.reply(sorted(values))
             if self.path=='/api/apply':
                 with mgr.lock:

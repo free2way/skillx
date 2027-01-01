@@ -26,7 +26,7 @@ class DownloadSite(unittest.TestCase):
                      'site/web.html','site/compiled/market.css','site/compiled/market.js',
                      'site/files.json','data/mcp.json','data/skills.zip']
             inputs = ['data/catalog.json','data/official-index.json','data/official-zh.json']
-            inputs += ['licenses/'+n+'.txt' for n in ('react','react-dom','scheduler','lucide-react','lobehub','fflate')]
+            inputs += ['licenses/'+n+'.txt' for n in ('react','react-dom','scheduler','lucide-react','lobehub','fflate','auth-js','tslib')]
             for name in inputs + [n for n in files if not n.startswith('site/')]:
                 shutil.copyfile(ROOT/name, root/name)
             for cwd in (root/'macos', root):

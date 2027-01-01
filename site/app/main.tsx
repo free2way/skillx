@@ -37,6 +37,8 @@ import {
   type Skill,
 } from "./files";
 import "./market.css";
+import { useAccount } from "../../web/Account";
+import { CloudLists } from "../../web/Cloud";
 const pages = ["技能市场", "MCP 服务", "我的收藏"];
 const featured = [
   "cursor-team-kit/fix-ci",
@@ -112,12 +114,32 @@ function App({ data }: { data: Data }) {
     [kind, category] = useState(""),
     [page, turn] = useState(0),
     [signal, requirement] = useState("");
-  const [likes, like] = useState(() =>
+  const [guestLikes, saveLikes] = useState(() =>
       read("likes").filter((id) => skills.some((x) => x.id === id)),
     ),
-    [list, select] = useState(() =>
+    [guestList, saveList] = useState(() =>
       read("list").filter((id) => skills.some((x) => x.id === id)),
     );
+  const ids = React.useMemo(
+    () => new Set(skills.map((row) => row.id)),
+    [skills],
+  );
+  const account = useAccount(ids, { likes: guestLikes, list: guestList });
+  const { likes, list } = account.values;
+  const like: typeof saveLikes = (action) =>
+    account.me ? account.replace("likes", action) : saveLikes(action);
+  const select: typeof saveList = (action) =>
+    account.me ? account.replace("list", action) : saveList(action);
+  useEffect(() => {
+    const update = (event: StorageEvent) => {
+      if (event.key === "sx.web.likes")
+        saveLikes(read("likes").filter((id) => ids.has(id)));
+      if (event.key === "sx.web.list")
+        saveList(read("list").filter((id) => ids.has(id)));
+    };
+    window.addEventListener("storage", update);
+    return () => window.removeEventListener("storage", update);
+  }, [ids]);
   const [dark, theme] = useState(() => read("theme")[0] === "dark"),
     [detail, view] = useState<Skill>(),
     [service, showService] = useState<Service>(),
@@ -138,8 +160,8 @@ function App({ data }: { data: Data }) {
     document.documentElement.dataset.mode = dark ? "dark" : "light";
     save("theme", [dark ? "dark" : "light"]);
   }, [dark]);
-  useEffect(() => save("likes", likes), [likes]);
-  useEffect(() => save("list", list), [list]);
+  useEffect(() => save("likes", guestLikes), [guestLikes]);
+  useEffect(() => save("list", guestList), [guestList]);
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -262,6 +284,7 @@ function App({ data }: { data: Data }) {
         (chosen.length === 1 ? chosen[0].name : chosen.length + "-skills") +
         (portable ? ".skillx" : ".zip");
       a.click();
+      account.downloaded(chosen.map((row) => row.id));
       setTimeout(() => URL.revokeObjectURL(href), 60000);
       tell(
         portable
@@ -338,6 +361,17 @@ function App({ data }: { data: Data }) {
               <Monitor />
               桌面版
             </a>
+            {account.button}
+            {!account.me && (
+              <CloudLists
+                values={{ likes, list }}
+                ids={ids}
+                change={(next) => {
+                  saveLikes(next.likes);
+                  saveList(next.list);
+                }}
+              />
+            )}
             <button
               className="icon"
               aria-label="切换主题"
@@ -568,7 +602,7 @@ function App({ data }: { data: Data }) {
         )}
       </main>
       <footer className="wrap">
-        <span>skillX Web · 收藏与下载清单仅保存在当前浏览器</span>
+        <span>skillX Web · 登录后可在 Web 和 Mac 间同步收藏与下载记录</span>
         <a href="/notices.txt" target="_blank" rel="noreferrer">
           开源许可
         </a>

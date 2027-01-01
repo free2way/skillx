@@ -108,7 +108,16 @@ await writeFile(
   JSON.stringify({ skills, vendors }),
 );
 const licenses = await Promise.all(
-  ["react", "react-dom", "scheduler", "lucide-react", "lobehub", "fflate"].map(
+  [
+    "react",
+    "react-dom",
+    "scheduler",
+    "lucide-react",
+    "lobehub",
+    "fflate",
+    "auth-js",
+    "tslib",
+  ].map(
     async (n) =>
       n + "\n" + (await readFile(local("../licenses/" + n + ".txt"), "utf8")),
   ),

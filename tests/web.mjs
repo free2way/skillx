@@ -92,6 +92,72 @@ try {
   await click("收藏 fix-ci");
   await click("加入清单 fix-ci");
   await page.reload();
+  // Use real browser file/directory handles in an isolated private filesystem.
+  await page.addInitScript(() => {
+    window.showDirectoryPicker = async () =>
+      (await navigator.storage.getDirectory()).getDirectoryHandle("skillX", {
+        create: true,
+      });
+  });
+  await page.reload();
+  await click("跨设备同步");
+  await click("选择同步文件夹");
+  await page.getByText(/上次同步/).waitFor();
+  await click("关闭");
+  await page.reload();
+  await page.locator(".cloudButton.linked").waitFor();
+  const entries = await page.evaluate(async () => {
+    const dir = await (
+      await navigator.storage.getDirectory()
+    ).getDirectoryHandle("skillX");
+    const entries = [];
+    for await (const handle of dir.values())
+      entries.push(JSON.parse(await (await handle.getFile()).text()));
+    const remote = await dir.getFileHandle(
+      "skillx-" + "f".repeat(32) + ".json",
+      { create: true },
+    );
+    const writer = await remote.createWritable();
+    await writer.write(
+      JSON.stringify({
+        format: "skillx-lists/1",
+        changes: { "f:cursor-team-kit/fix-ci": -2, "q:pstack/tdd": 1 },
+      }),
+    );
+    await writer.close();
+    return entries;
+  });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].changes["f:cursor-team-kit/fix-ci"], 1);
+  await click("跨设备同步");
+  await click("立即同步");
+  await page.getByText(/可同步 0 个收藏 · 2 个待下载技能/).waitFor();
+  const exported = page.waitForEvent("download");
+  await click("导出清单");
+  const doc = JSON.parse(await readFile(await (await exported).path(), "utf8"));
+  assert.equal(doc.changes["q:pstack/tdd"], 1);
+  assert.equal(doc.changes["f:cursor-team-kit/fix-ci"], undefined);
+  await click("断开同步");
+  await page.getByText(/已断开/).waitFor();
+  const loadFile = (changes) =>
+    page
+      .locator(".cloudDialog input")
+      .setInputFiles({
+        name: "skillX-lists.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(
+          JSON.stringify({ format: "skillx-lists/1", changes }),
+        ),
+      });
+  await loadFile({ "f:gh-private/secret": 1 });
+  await page.getByText(/未知技能/).waitFor();
+  await loadFile({ "f:cursor-team-kit/fix-ci": 1 });
+  await page.getByText(/已合并清单/).waitFor();
+  await click("关闭");
+  await click("移出清单 tdd");
+  console.log(
+    "PASS: folder sync, reconnect, tombstones, export, unknown item rejection, merge",
+  );
   await click("我的收藏 1");
   assert.equal(await page.locator(".number").innerText(), "1");
   await click("技能市场");

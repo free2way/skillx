@@ -7,8 +7,8 @@ root = Path(__file__).resolve().parents[1]
 version = json.loads((root/'package.json').read_text())['version']
 out = root/f'skillX-{version}-source.zip'
 files = [
-    'web', 'site', 'vercel.json', 'public', 'adapter', 'data', 'tests', 'licenses', 'labels.tsv',
-    'manager.py', 'backup.py', 'preview-backup.png', 'preview-web.png', 'skill_updates.py', 'preview-skills.png', 'updates.py', 'clients.py', 'diagnostics.py', 'LICENSE', 'preview-check.png', 'preview-updates.png', 'macos', 'desktop.py', 'vault.py', 'github_archive.py',
+    'web', 'supabase', 'site', 'vercel.json', 'public', 'adapter', 'data', 'tests', 'licenses', 'labels.tsv',
+    'manager.py', 'list_sync.py', 'backup.py', 'preview-backup.png', 'preview-web.png', 'skill_updates.py', 'preview-skills.png', 'updates.py', 'clients.py', 'diagnostics.py', 'LICENSE', 'preview-check.png', 'preview-updates.png', 'macos', 'desktop.py', 'vault.py', 'github_archive.py',
     'transport.py', 'mcp.py', 'repositories.py', 'official.py', 'server.py',
     'catalog.py', 'package.json', 'package-lock.json', 'tsconfig.json',
     '启动 skillX.command', 'README.md', '.gitignore', 'preview.png',

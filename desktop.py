@@ -72,14 +72,19 @@ def run():
                     A.NSWorkspace.sharedWorkspace().openURL_(NSURL.URLWithString_(content))
                     result['ok']=True
                     return
-                if mode in ('project','backup-open'):
+                if mode in ('project','backup-open','lists-open','sync-folder'):
                     box=A.NSOpenPanel.openPanel()
-                    box.setCanChooseFiles_(mode=='backup-open')
-                    box.setCanChooseDirectories_(mode=='project')
+                    box.setCanChooseFiles_(mode in ('backup-open','lists-open'))
+                    box.setCanChooseDirectories_(mode in ('project','sync-folder'))
                     box.setAllowsMultipleSelection_(False)
+                    if mode=='sync-folder':
+                        box.setCanCreateDirectories_(True)
+                        box.setMessage_('在云盘内选择 skillX 专用同步文件夹')
                 else:
                     box=A.NSSavePanel.savePanel()
-                    if mode=='backup-save':
+                    if mode=='lists-save':
+                        box.setNameFieldStringValue_('skillX-lists.json')
+                    elif mode=='backup-save':
                         import time
                         box.setNameFieldStringValue_(time.strftime('skillX-%Y%m%d-%H%M.skillx'))
                     else:
@@ -87,7 +92,7 @@ def run():
                 if box.runModal()==A.NSModalResponseOK:
                     path=Path(str(box.URL().path()))
                     if content is not None:
-                        if mode=='backup-save':
+                        if mode in ('backup-save','lists-save'):
                             import tempfile
                             with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
                                 tmp=Path(f.name)
@@ -162,7 +167,7 @@ def run():
                 elif not ok:
                     app.terminate_(None)
             self.view.evaluateJavaScript_completionHandler_(
-                "document.querySelector('.updateButton')!==null && document.querySelector('.brand')!==null && document.querySelector('.content .heading')!==null && document.body.textContent.includes('认证管理') && document.body.textContent.includes('官方来源') && document.body.textContent.includes('兼容性检测') && document.body.textContent.includes('备份与迁移') && !!window.crypto.subtle",finish)
+                "document.querySelector('.updateButton')!==null && document.querySelector('.brand')!==null && document.querySelector('.content .heading')!==null && document.body.textContent.includes('认证管理') && document.body.textContent.includes('官方来源') && document.body.textContent.includes('兼容性检测') && document.body.textContent.includes('备份与迁移') && document.querySelector('.cloudButton')!==null && document.body.textContent.includes('下载清单') && !!window.crypto.subtle",finish)
 
     bar=A.NSMenu.new()
     for name,actions in [('skillX',[('关于 skillX','orderFrontStandardAboutPanel:',''),('检查更新…','checkUpdates:',''),('隐藏 skillX','hide:','h'),('退出 skillX','terminate:','q')]),

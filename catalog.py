@@ -1,5 +1,6 @@
 """Build the Chinese index and the offline payload from a Cursor marketplace checkout."""
 import hashlib
+import os
 import json
 from pathlib import Path
 import re
@@ -32,7 +33,8 @@ def category(p, n):
 
 
 def git(folder, *args):
-    return subprocess.check_output(['git', '-C', str(folder), *args], text=True, timeout=150).strip()
+    return subprocess.check_output(['git', '-c', 'core.hooksPath=/dev/null', '-C', str(folder), *args], text=True, timeout=150,
+                                   env=dict(os.environ,GIT_TERMINAL_PROMPT='0')).strip()
 
 
 def fetch(dest):

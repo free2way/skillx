@@ -1,0 +1,233 @@
+.su {
+  max-width: 1150px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.suPanel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.suOverview {
+  padding: 22px;
+  background: linear-gradient(115deg, var(--panel) 60%, var(--light));
+}
+.suIntro,
+.suSources,
+.suSources > span,
+.suBar,
+.suTabs,
+.suTools,
+.su label,
+.suVersions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.suIntro {
+  gap: 15px;
+  flex-wrap: nowrap;
+}
+.suIntro h2 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.suIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 15px;
+  background: var(--light);
+  color: var(--accent);
+}
+.suIcon svg {
+  width: 27px;
+  height: 27px;
+}
+.su small,
+.suConfirm small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.suSources {
+  margin-top: 18px;
+  gap: 7px;
+}
+.suSources > span {
+  font-size: 12px;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.suSources span span {
+  color: var(--sub);
+}
+.suSources .ok svg,
+.suDone {
+  color: var(--accent);
+}
+.suSources .error,
+.suError {
+  color: var(--danger);
+}
+.suNote {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 16px;
+}
+.suBar,
+.suTools {
+  justify-content: space-between;
+}
+.suBar {
+  margin: 24px 0 14px;
+}
+.suTabs {
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+}
+.suTabs button {
+  border-radius: 8px;
+  color: var(--sub);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.suTabs b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.suTabs button[aria-pressed="true"] {
+  background: var(--panel);
+  box-shadow: 0 1px 4px #0001;
+  color: var(--accent);
+  font-weight: 650;
+}
+.su select {
+  max-width: min(100%, 280px);
+  font-size: 13px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 8px;
+  border-radius: 8px;
+}
+.suTools {
+  padding: 13px 20px;
+  background: var(--soft);
+}
+.su label {
+  font-size: 13px;
+  color: var(--sub);
+  gap: 8px;
+  cursor: pointer;
+}
+.su input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.suRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(140px, 1fr) minmax(0, auto);
+  gap: 14px;
+  border-top: 1px solid var(--edge);
+  padding: 17px 20px;
+}
+.suRow.picked {
+  background: color-mix(in srgb, var(--light) 38%, var(--panel));
+}
+.suVersions {
+  font-size: 12px;
+  color: var(--sub);
+  justify-content: flex-end;
+}
+.suVersions code,
+.suConfirm code {
+  border-radius: 6px;
+  background: var(--soft);
+  padding: 4px 8px;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+.suVersions .suNew {
+  background: var(--light);
+  color: var(--accent);
+}
+.suEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  padding: 56px 15px;
+  color: var(--sub);
+}
+.suEmpty svg {
+  color: var(--accent);
+}
+.suConfirm {
+  max-height: 40vh;
+  overflow: auto;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.suConfirm > div {
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+}
+.suConfirm code {
+  display: inline-block;
+  margin-top: 6px;
+}
+@media (max-width: 1060px) {
+  .suRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+  .suVersions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .su .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+  .su .heading .buttons {
+    justify-content: flex-start;
+  }
+  .suTabs button {
+    padding: 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .suOverview,
+  .suTools,
+  .suRow {
+    padding: 14px;
+  }
+  .suVersions {
+    gap: 5px;
+  }
+  .suVersions code {
+    font-size: 11px;
+  }
+  .suTools button {
+    padding: 9px;
+  }
+  .su .heading .buttons button {
+    flex: initial;
+  }
+}

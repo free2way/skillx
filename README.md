@@ -2,15 +2,17 @@
 
 在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.6.0 · macOS 安装包（17.8 MiB）](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.6.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-SHA256.txt)
+**[下载 skillX v0.7.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.7.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
-> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.6.0 后，后续正式版可使用[软件更新](#软件更新)。
+> **从 v0.6.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
+
+> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.7.0 后，后续正式版可使用[软件更新](#软件更新)。
 
 ## 三步开始使用
 
-1. 下载并打开 `skillX-0.6.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+1. 下载并打开 `skillX-0.7.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
 2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
 3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
@@ -23,10 +25,10 @@
 
 ```sh
 cd ~/Downloads
-grep 'macOS-arm64.dmg$' skillX-0.6.0-SHA256.txt | shasum -a 256 -c -
+grep 'macOS-arm64.dmg$' skillX-0.7.0-SHA256.txt | shasum -a 256 -c -
 ```
 
-安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.6.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.6.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.7.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.7.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
 
 </details>
 
@@ -37,6 +39,20 @@ grep 'macOS-arm64.dmg$' skillX-0.6.0-SHA256.txt | shasum -a 256 -c -
 [选择与安装](#选择与安装) · [认证管理](#认证管理) · [管理 MCP 服务](#管理-mcp-服务) · [导入 GitHub 技能](#导入-github-技能) · [Vercel 下载页](#vercel-下载页)
 
 **升级与迁移**　同一用户升级时沿用已有收藏、安装和历史记录。换电脑后需重新配置凭据和安装技能。退出 skillX 不会卸载技能。移动应用后请编辑并重新保存带认证的 MCP 服务，卸载前请先解绑或移除相关服务。
+
+## 技能更新
+
+打开左侧「技能更新」管理由 skillX 安装的技能。同一个技能在不同位置有独立的版本和历史。外部安装的技能仍由原安装工具管理。
+
+1. **检查更新**　桌面应用运行时默认每 24 小时自动检查一次，可在本页关闭。也可点击「立即检查」。源码网页版使用手动检查。只查询已安装、已启用且未锁定的来源。检查会缓存变更快照，不会自动切换安装版本。
+2. **批量升级**　在「可升级」里按项目路径、来源或技能名筛选，勾选条目或全选，核对版本、指纹和安装位置后确认。确认后会同步相关来源的目录，只切换选中的安装入口。建议在目标客户端重新打开会话。
+3. **版本回滚**　在「版本回滚」里选择本机保留的版本并确认。回滚无需联网，也会保留切换前的版本。旧版记录中可用的上一版本将自动纳入历史。回滚只恢复技能文件，不会撤销技能执行过的操作或修改客户端配置。
+
+自动检查会向 GitHub 请求对应仓库和分支的提交号。私有仓库只使用导入时绑定的 GitHub 凭据，按原目录和已选路径检查。来源不可用、路径变化或技能被移除时，请核对「全部安装」与来源设置。仓库限流后可稍后重试，其他来源仍可使用。
+
+切换前会核验当前文件与目标文件。入口被替换、文件遭手动修改或历史缓存缺失时会停止。批量写入出错会尝试恢复已切换的入口。快照与历史版本保存在本机的 `~/.local/share/skillX`，包括私有仓库内容，保留历史会占用磁盘空间。
+
+![技能更新界面示例，使用模拟版本数据](preview-skills.png)
 
 ## 软件更新
 
@@ -109,7 +125,7 @@ grep 'macOS-arm64.dmg$' skillX-0.6.0-SHA256.txt | shasum -a 256 -c -
 
 ## 源码版启动
 
-下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.6.0/skillX-0.6.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open
@@ -165,14 +181,14 @@ python3 -B server.py --project /path/to/project --open
 
 1. 打开「GitHub 仓库」，公开仓库可直接访问，私有仓库请在「访问方式」选择授权凭据。填写 `vercel-labs/agent-skills`、HTTPS 仓库地址或 GitHub 的 tree 目录链接。可填写分支或标签和子目录。分支名带斜杠时，请使用仓库地址并单独指定完整分支名。
 2. 点「读取仓库」，核对提交、文件路径、脚本和许可，选中需要的技能。预览有效期为 15 分钟。确认后加入本地市场，再选择安装位置或下载 ZIP。
-3. 在「我的来源」重新扫描可更新同一仓库、分支和子目录的清单。重新导入会用本次选择替换旧清单，已安装版本需在「可用更新」中确认升级。移除来源保留已安装入口，可在「已安装」中卸载。
+3. 在「我的来源」重新扫描可更新同一仓库、分支和子目录的清单。重新导入会用本次选择替换旧清单，已安装版本需在「技能更新」中确认升级。移除来源保留已安装入口，可在「已安装」中卸载。
 4. 支持 github.com 公开和私有仓库，尚不支持自建 Enterprise 域名。桌面版通过 GitHub API 读取压缩包，认证令牌只发往 api.github.com，下载跳转只接受 codeload.github.com。压缩包不得超过 64 MiB 或 7 万个文件条目。源码版公开仓库使用 Git。导入识别 UTF-8 的 `SKILL.md` 和常规 `name`、`description` 元数据。每次最多扫描 600 个候选技能，最多处理 1 万个技能文件、48 MiB，Git 浅克隆本身可能更大。忽略符号链接和子模块。只保留选择的技能目录与可用的仓库许可，外部共享目录、特殊 YAML、Git LFS 和复杂插件可能需要手动适配。第三方指令、钩子和脚本按原文保留，安装前请审阅。
 
 私有技能与历史版本缓存在本机，移除来源或卸载入口不会清空缓存。导出的 ZIP 含所选源文件和来源信息，分享前请核对权限。
 
 ## 同步与权限
 
-在「官方来源」中检查 Cursor 更新会下载其官方仓库的最新标准技能、资料和 MCP 端点，重新生成本地快照。它不会升级已安装的技能或改写客户端 MCP 配置。自定义仓库需单独重新扫描。新增 8 个来源按单个技能与仓库许可检测更新。Cursor 与自定义来源按插件内容指纹检测更新，同一套件的文件变动可能使多个技能提示可更新。打开「可用更新」选择更新，更新后可在已安装详情回切上个版本。若上游的 pstack 结构发生不兼容变化，构建会中止并保留原快照。
+在「官方来源」中检查 Cursor 更新会下载其官方仓库的最新标准技能、资料和 MCP 端点，重新生成本地快照。它不会升级已安装的技能或改写客户端 MCP 配置。如需改变自定义仓库的技能选择，请重新扫描并导入。新增 8 个来源按单个技能与仓库许可检测更新。Cursor 与自定义来源按插件内容指纹检测更新，同一套件的文件变动可能使多个技能提示可更新。打开「技能更新」选择更新，更新后可在已安装详情回切上个版本。若上游的 pstack 结构发生不兼容变化，构建会中止并保留原快照。
 
 技能来自第三方。安装只注册技能，不执行脚本，不启用 Hooks，不连接 MCP，不写入凭据，也不自动安装自定义子代理、规则和自动化。启用前请审阅关联文件。某些工作流需要用户另行配置服务或使用 Cursor 专属能力。pstack 的技能已做中文适配，独立版已注册的角色可沿用。部分说明和脚本仍是英文。内置技能目录不含纯 MCP 插件、重复的 Claude Code 镜像及自动化内部技能。
 
@@ -192,6 +208,7 @@ python3 -B server.py --project /path/to/project --open
 - official.py 维护厂商清单、固定版本与独立更新逻辑。data/official-index.json 存储预览路径和指纹，data/official-zh.json 存储中文简介。运行 python3 -B tests/verify_sources.py 可在临时目录联网核验所有新增来源并模拟注册、卸载，不执行技能。
 - UI 的部分品牌图标来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)，随包附带 licenses/lobehub.txt。
 
+- `skill_updates.py` 负责已安装来源检查、候选快照和多位置升级，`manager.py` 维护本地安装记录和版本历史。
 - `catalog.py` 根据上游插件清单构建 `data/catalog.json` 、`data/skills.zip` 和 `data/mcp.json`。运行 `python3 -B catalog.py` 可从网络重新生成随包数据。普通用户可在官方来源中检查更新。
 - `manager.py` 负责本地版本、校验、安装和卸载。`mcp.py` 处理服务配置和备份，`repositories.py` 处理仓库预览及选装。`server.py` 提供仅限本机访问的接口。
 - `web/` 为 React 和 TypeScript 源码，运行 `npm ci` 和 `npm run build` 后刷新页面。
@@ -219,7 +236,7 @@ PYTHON=/tmp/skillx-venv/bin/python bash macos/build.sh
 `updates.py` 读取 [GitHub 最新正式版 API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，只接受 `v主版本.次版本.修订号` 格式。维护者需在原签名 Mac 上用构建虚拟环境运行以下命令，确认签名和升级演练成功后再发布。
 
 ```sh
-/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.6.0-macOS-arm64.dmg
+/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.7.0-macOS-arm64.dmg
 python3 -B tests/verify_upgrade.py
 ```
 

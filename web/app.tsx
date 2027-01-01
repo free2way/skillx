@@ -48,6 +48,7 @@ import { Official, Vendor, Matrix, Brand, compat } from "./Official";
 import { Updates } from "./Updates";
 import { Diagnostics } from "./Diagnostics";
 import { KeyRound, BadgeCheck, Stethoscope } from "lucide-react";
+import { SkillUpdates, useSkillUpdates } from "./SkillUpdates";
 import { api, Dialog, desktop } from "./shared";
 import { Services, Sources, Repo } from "./Connect";
 import { Plug, GitBranch, Box as CursorLogo, Asterisk } from "lucide-react";
@@ -121,7 +122,7 @@ const menus = [
   ["技能套件", Boxes],
   ["我的收藏", Star],
   ["已安装", PackageCheck],
-  ["可用更新", RefreshCw],
+  ["技能更新", RefreshCw],
   ["操作记录", History],
   ["MCP 服务", Plug],
   ["GitHub 仓库", GitBranch],
@@ -413,9 +414,7 @@ function App() {
       ? stars.includes(s.id)
       : view === 3
         ? installed(s) || s.state === "changed"
-        : view === 4
-          ? s.update
-          : !s.retired,
+        : !s.retired,
   );
   const matches = base
     .filter(
@@ -473,7 +472,7 @@ function App() {
   const max = Math.max(1, Math.ceil(visible.length / 12)),
     pg = Math.min(max - 1, page),
     slice = visible.slice(pg * 12, pg * 12 + 12);
-  const updated = items.filter((i) => i.update),
+  const skillUpdates = useSkillUpdates(data, view === 4),
     ready = chosen.filter((s) => s.state === "free"),
     removable = chosen.filter((s) => s.state === "managed");
   const groups = plugins.filter((p) => visible.some((s) => s.plugin === p));
@@ -495,7 +494,7 @@ function App() {
     0,
     stars.length,
     items.filter(installed).length,
-    updated.length,
+    skillUpdates.report?.rows.filter((x) => x.target).length || 0,
     0,
   ];
   const human = (key: string) =>
@@ -683,7 +682,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.6.0</small>
+          安装设置<small>v0.7.0</small>
         </button>
       </aside>
       <main>
@@ -776,7 +775,14 @@ function App() {
             </div>
           ) : (
             <>
-              {view === 10 ? (
+              {view === 4 ? (
+                <SkillUpdates
+                  state={skillUpdates}
+                  search={search}
+                  refresh={refresh}
+                  market={() => go(0)}
+                />
+              ) : view === 10 ? (
                 <Diagnostics
                   items={matches}
                   selected={checkId}
@@ -1095,14 +1101,6 @@ function App() {
                             清空
                           </button>
                         </div>
-                      )}
-                      {view === 4 && updated.length > 0 && (
-                        <button
-                          className="primary allup"
-                          onClick={() => ask("update", updated)}
-                        >
-                          全部更新
-                        </button>
                       )}
                       <div className={"cards " + (list ? "list" : "")}>
                         {slice.map(card)}
@@ -1487,7 +1485,7 @@ function App() {
                       <Trash2 />
                       卸载
                     </button>
-                    {detail.back && !detail.retired && (
+                    {detail.back && (
                       <button
                         className="secondary"
                         onClick={() => ask("rollback", [detail])}

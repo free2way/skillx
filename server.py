@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
         mgr=self.server.mgr
         try:
             size=int(self.headers.get('Content-Length','0'))
-            if not 0<size<100000:
+            if not 0<size<(512000 if self.path=='/api/skills/apply' else 100000):
                 raise ValueError('请求大小超限')
             obj=json.loads(self.rfile.read(size))
             if not isinstance(obj,dict):
@@ -79,10 +79,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith('/api/update/'):
                 action=self.path.removeprefix('/api/update/')
                 with self.server.activities:
-                    if action=='install' and self.server.inflight:
+                    if action=='install' and (self.server.inflight or mgr.skill_updates.running):
                         raise ValueError('其他操作尚未完成，请稍后再升级')
                     result=self.server.updates.handle(action,obj)
                 return self.reply(result)
+            if self.path.startswith('/api/skills/'):
+                return self.reply(mgr.skill_updates.handle(self.path.removeprefix('/api/skills/'),obj))
             scope=obj.get('scope','both')
             if self.path in ('/api/check','/api/repair'):
                 return self.reply(mgr.diagnostics.handle(self.path, obj))

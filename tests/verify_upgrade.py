@@ -48,7 +48,7 @@ def verify():
         with u.mounted(local) as source:
             u.validate(source,version)
             u.run('/usr/bin/ditto',str(source),str(app))
-        u.run('/usr/libexec/PlistBuddy','-c','Set :CFBundleShortVersionString 0.5.1',str(app/'Contents/Info.plist'))
+        u.run('/usr/libexec/PlistBuddy','-c','Set :CFBundleShortVersionString 0.6.0',str(app/'Contents/Info.plist'))
         u.run('/usr/bin/codesign','--force','--deep','--sign','-',str(app))
         def fetch(url, limit, *, out=None, progress=None):
             if out is None:
@@ -57,13 +57,13 @@ def verify():
             progress(dmg.stat().st_size)
             return digest
         info = dict(url='fixture', size=dmg.stat().st_size, sha=digest, latest=version)
-        with patch.object(u,'VERSION','0.5.1'), patch.object(u,'fetch',fetch):
+        with patch.object(u,'VERSION','0.6.0'), patch.object(u,'fetch',fetch):
             stage = u.stage_update(app,info,lambda *s: print(*s,flush=True))
         code = launch(app,stage)
         print('New app launch code',code,flush=True)
         assert code==0 and (stage/'ready').exists()
         u.validate(app,version)
-        assert u.bundle_info(stage/'skillX.app')['CFBundleShortVersionString']=='0.5.1'
+        assert u.bundle_info(stage/'skillX.app')['CFBundleShortVersionString']=='0.6.0'
         # Simulate an early crash using a test-only replacement executable.
         broken = stage/'skillX.app'
         (stage/'ready').unlink()

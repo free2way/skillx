@@ -54,6 +54,8 @@ class Manager:
         self.db.row_factory=sqlite3.Row
         self.db.executescript("""
           CREATE TABLE IF NOT EXISTS installed(scope TEXT, name TEXT, skill TEXT, info TEXT, previous TEXT, PRIMARY KEY(scope,name));
+          CREATE TABLE IF NOT EXISTS skill_history(
+            scope TEXT,skill TEXT,digest TEXT,info TEXT,changed INTEGER,PRIMARY KEY(scope,skill,digest));
           CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, created INTEGER, scope TEXT, action TEXT, items TEXT);
           CREATE TABLE IF NOT EXISTS prefs(key TEXT PRIMARY KEY,value TEXT);
         """)
@@ -68,6 +70,8 @@ class Manager:
         self.repositories=Repositories(self)
         from diagnostics import Diagnostics
         self.diagnostics=Diagnostics(self)
+        from skill_updates import SkillUpdates
+        self.skill_updates=SkillUpdates(self)
 
     def pref(self,key,default=None):
         r=self.db.execute('SELECT value FROM prefs WHERE key=?',(key,)).fetchone()
@@ -181,15 +185,15 @@ class Manager:
                         'Antigravity':bool(shutil.which('agy') or (self.home/'.gemini/config').exists())},
                         events=[dict(r) for r in self.db.execute('SELECT * FROM events ORDER BY id DESC LIMIT 100')])
 
-    def materialize(self,row):
-        root=self.root/'objects'
+    def materialize(self,row,archive_dir=None):
+        root=safe_dir(self.root,'objects')
         root.mkdir(exist_ok=True)
         dest=root/row['hash']
         if dest.is_symlink():
             raise ValueError('版本目录被替换')
         if not dest.exists():
             prefix=row['plugin']+'/'
-            with tempfile.TemporaryDirectory(dir=root) as temp, zipfile.ZipFile(self.archives.get(row['plugin'],self.src)/'skills.zip') as archive:
+            with tempfile.TemporaryDirectory(dir=root) as temp, zipfile.ZipFile((archive_dir or self.archives.get(row['plugin'],self.src))/'skills.zip') as archive:
                 stage=Path(temp)/'release'
                 for e in archive.infolist():
                     if not e.filename.startswith(prefix) or e.is_dir():
@@ -207,7 +211,11 @@ class Manager:
                 stage.rename(dest)
 
     def validate_object(self,row):
-        folder=self.root/'objects'/row['hash']
+        if (not NAME.fullmatch(row['name']) or not NAME.fullmatch(row['plugin'])
+                or row['id']!=row['plugin']+'/'+row['name'] or len(row['hash'])!=64
+                or any(c not in '0123456789abcdef' for c in row['hash'])):
+            raise ValueError('技能记录无效')
+        folder=safe_dir(self.root,'objects')/row['hash']
         h=hashlib.sha256()
         if folder.is_symlink() or not (self.link_target(row)/'SKILL.md').is_file():
             raise ValueError('技能文件缺失')
@@ -257,7 +265,7 @@ class Manager:
                 row=self.byid.get(sid)
                 if not row:
                     rec=next((r for r in recs.values() if r['skill']==sid),None)
-                    if not rec or action!='remove':
+                    if not rec or action not in ('remove','rollback'):
                         raise ValueError('目录中没有该项')
                     row=json.loads(rec['info'])
                 name=row['name']
@@ -271,16 +279,23 @@ class Manager:
                     if os.path.lexists(folder/name):
                         raise ValueError('入口已被更改，未覆盖 '+name)
                     self.validate_object(old)
-                    changes.append((folder/name,None,old))
+                    changes.append((key,folder/name,None,old))
                     continue
                 if status['state']!=('free' if action=='install' else 'managed'):
                     raise ValueError('无法变更 '+name+'，请检查已有安装或同名目录')
+                if old and action in ('update','rollback') and old['hash'] not in verified:
+                    self.validate_object(old)
+                    verified.add(old['hash'])
                 new=None
                 if action=='rollback':
                     if not rec['previous']:
                         raise ValueError('缺少可回滚版本')
                     new=json.loads(rec['previous'])
+                    if new['id']!=sid:
+                        raise ValueError('回滚来源不一致')
                 elif action in ('install','update'):
+                    if action=='update' and self.skill_updates.locked(row):
+                        raise ValueError('来源已锁定，请先解锁')
                     if action=='update' and not status['update']:
                         raise ValueError('已是当前版本')
                     self.materialize(row)
@@ -288,31 +303,52 @@ class Manager:
                 if new and new['hash'] not in verified:
                     self.validate_object(new)
                     verified.add(new['hash'])
-                changes.append((folder/name,old,new))
+                changes.append((key,folder/name,old,new))
             folder.mkdir(parents=True,exist_ok=True)
-            touched=[]
-            try:
-                with self.db:
-                    for path,old,new in changes:
-                        before=self.link_target(old) if old else None
-                        after=self.link_target(new) if new else None
-                        self.replace(path,before,after)
-                        touched.append((path,after,before))
-                        if new:
-                            if not (path/'SKILL.md').is_file():
-                                raise ValueError('写入后检查失败')
-                            if repair and path.name in recs:
-                                continue
-                            self.db.execute('INSERT OR REPLACE INTO installed VALUES(?,?,?,?,?)',
-                                            (key,path.name,new['id'],json.dumps(new),json.dumps(old) if old else None))
-                        else:
-                            self.db.execute('DELETE FROM installed WHERE scope=? AND name=?',(key,path.name))
+            return self.commit_changes(changes,'repair' if repair else action)
+
+    def commit_changes(self,changes,action,promote=None):
+        """Callers hold both management locks. Restore links if a database or filesystem write fails."""
+        touched=[]
+        events={}
+        try:
+            with self.db:
+                if promote:
+                    promote()
+                for key,path,old,new in changes:
+                    before=self.link_target(old) if old else None
+                    after=self.link_target(new) if new else None
+                    self.replace(path,before,after)
+                    touched.append((path,after,before))
+                    events.setdefault(key,[]).append((new or old)['id'])
+                    if not new:
+                        self.db.execute('DELETE FROM installed WHERE scope=? AND name=?',(key,path.name))
+                        continue
+                    if not (path/'SKILL.md').is_file():
+                        raise ValueError('写入后检查失败')
+                    if action=='repair' and self.db.execute(
+                            'SELECT 1 FROM installed WHERE scope=? AND name=?',(key,path.name)).fetchone():
+                        continue
+                    if old:
+                        self.db.execute('INSERT OR REPLACE INTO skill_history VALUES(?,?,?,?,?)',
+                            (key,old['id'],old['hash'],json.dumps(old),time.time_ns()))
+                    self.db.execute('INSERT OR REPLACE INTO installed VALUES(?,?,?,?,?)',
+                        (key,path.name,new['id'],json.dumps(new),json.dumps(old) if old else None))
+                for key,ids in events.items():
                     self.db.execute('INSERT INTO events(created,scope,action,items) VALUES(?,?,?,?)',
-                                    (int(time.time()),key,'repair' if repair else action,', '.join(ids)))
-            except BaseException:
-                for args in reversed(touched):
+                        (int(time.time()),key,action,', '.join(ids)))
+        except BaseException as exc:
+            failed=[]
+            for args in reversed(touched):
+                try:
                     self.replace(*args)
-                raise
+                except (OSError,ValueError):
+                    failed.append(str(args[0]))
+            if promote:
+                self.load()
+            if failed:
+                raise ValueError('以下入口被外部修改，无法自动恢复：'+'、'.join(failed)) from exc
+            raise
         return {'count':len(changes)}
 
     def download(self,ids):

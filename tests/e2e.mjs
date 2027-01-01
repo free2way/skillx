@@ -86,21 +86,21 @@ try {
     if (op === "settings") auto = req.auto;
     if (op === "check") phase = "available";
     if (op === "install") {
-      upgrade = req.version === "0.6.1";
+      upgrade = req.version === "0.7.1";
       phase = "downloading";
     }
     await route.fulfill({
       json: {
         phase,
         auto,
-        current: "0.6.0",
-        latest: "0.6.1",
+        current: "0.7.0",
+        latest: "0.7.1",
         checked: Math.floor(Date.now() / 1000),
         size: 18709232,
         received: 7000000,
         notes:
           "## 本次更新\n- 示例版本说明，用于演示更新界面。\n- 自动验证安装包签名，升级后保留已有技能和设置。",
-        link: "https://github.com/free2way/skillx/releases/tag/v0.6.1",
+        link: "https://github.com/free2way/skillx/releases/tag/v0.7.1",
       },
     });
   });
@@ -129,6 +129,112 @@ try {
   await updatePage.close();
   console.log(
     "PASS: desktop update controls, preferences and progress with simulated offer.",
+  );
+  const skillsPage = await b.newPage({
+    viewport: { width: 1320, height: 870 },
+  });
+  skillsPage.on("pageerror", (e) => errors.push(String(e)));
+  skillsPage.setDefaultTimeout(6000);
+  const sources = ["Cursor", "OpenAI", "Anthropic"].map((name, i) => ({
+    name,
+    key: name,
+    state: "ok",
+    checked: Math.floor(Date.now() / 1000),
+    message: ["6806285b", "ca89e132", "390d4a8c"][i],
+  }));
+  const version = (version, hash) => ({ version, hash: hash.repeat(8) });
+  const skillRows = [
+    ["fix-ci", 0, "~/.agents/skills", "1.1.0", "1.2.0", "bb3fe3ae", "2836c9c7"],
+    [
+      "pdf",
+      2,
+      "~/.claude/skills",
+      "674fe093",
+      "390d4a8c",
+      "e47123ad",
+      "29ae263b",
+    ],
+    [
+      "playwright",
+      1,
+      "~/.codex/skills",
+      "322a1c20",
+      "ca89e132",
+      "a7b8a41b",
+      "62bde007",
+    ],
+    [
+      "verify-this",
+      0,
+      "~/.cursor/skills",
+      "1.1.0",
+      "1.2.0",
+      "bb3fe3ae",
+      "2836c9c7",
+    ],
+  ].map(([name, i, location, v, w, a, z]) => ({
+    key: name,
+    id: name,
+    name,
+    source: sources[i].name,
+    location,
+    current: version(v, a),
+    target: version(w, z),
+    history: [],
+    blocked: "",
+    reason: "已是最新",
+  }));
+  let revision = 0;
+  await skillsPage.route("**/api/skills/*", async (route) => {
+    const op = route.request().url().split("/").pop(),
+      req = route.request().postDataJSON();
+    if (op === "apply") {
+      assert.equal(req.revision, String(revision));
+      assert.equal(req.action, revision ? "rollback" : "update");
+      assert.equal(req.choices.length, 4);
+      for (const [i, r] of skillRows.entries()) {
+        const target = revision ? r.history[0] : r.target;
+        assert.equal(req.choices[i].hash, target.hash);
+        r.history = [r.current];
+        r.current = target;
+        r.target = null;
+      }
+      revision++;
+      await route.fulfill({ json: { count: 4 } });
+    } else
+      await route.fulfill({
+        json: {
+          auto: true,
+          checking: false,
+          sources,
+          rows: skillRows,
+          revision: String(revision),
+        },
+      });
+  });
+  await skillsPage.goto(url);
+  const press = async (name) =>
+    skillsPage.getByRole("button", { name, exact: true }).click();
+  await press("技能更新 4");
+  await skillsPage.getByLabel("全选可升级项").check();
+  await skillsPage.mouse.move(0, 0);
+  if (process.env.SHOTS)
+    await skillsPage.screenshot({
+      path: join(process.env.SHOTS, "skills.png"),
+    });
+  await press("升级所选（4）");
+  await press("确认升级");
+  await press("版本回滚 4");
+  await skillsPage.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await skillsPage.evaluate(() => document.body.scrollWidth), 390);
+  await skillsPage.getByLabel("全选可回滚项").check();
+  await press("回滚所选（4）");
+  await press("确认回滚");
+  await skillsPage.getByText(/已回滚 4/).waitFor();
+  assert.equal(revision, 2);
+  await skillsPage.close();
+  console.log(
+    "PASS: skill update confirmation, bulk upgrade, mobile history and rollback.",
   );
   await click("官方来源");
   await page.locator(".vendorTile").first().waitFor();
@@ -201,6 +307,12 @@ try {
     ).includes("修复 CI"),
   );
   await page.reload();
+  await click("技能更新");
+  await click("查看全部安装");
+  await page.locator(".suRow").nth(1).waitFor();
+  assert.equal(await page.locator(".suRow").count(), 2);
+  await page.getByLabel("筛选安装位置").selectOption("~/.claude/skills");
+  assert.equal(await page.locator(".suRow").count(), 1);
   await click("已安装 1");
   await click("fix-ci");
   await click("卸载");

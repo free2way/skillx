@@ -336,3 +336,30 @@ footer strong {
     font-size: 26px;
   }
 }
+.actions .openWeb {
+  color: var(--green);
+  border-color: #aed7c7;
+}
+.openWeb span {
+  color: inherit;
+  font-size: 15px;
+  background: none;
+  padding: 0;
+}
+@media (max-width: 580px) {
+  .actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .actions .sourceZip {
+    flex-basis: 100%;
+    border: 0;
+    background: none;
+    height: 32px;
+    font-size: 13px;
+    box-shadow: none;
+  }
+  .actions a {
+    padding: 0 12px;
+  }
+}

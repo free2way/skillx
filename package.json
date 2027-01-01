@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && esbuild web/app.tsx --bundle --minify --outfile=public/app.js",
-    "start": "python3 server.py"
+    "start": "python3 server.py",
+    "build:web": "tsc --noEmit && esbuild site/app/main.tsx --bundle --minify --outfile=site/compiled/market.js && node site/build.mjs"
   },
   "dependencies": {
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "lucide-react": "0.545.0"
+    "lucide-react": "0.545.0",
+    "fflate": "0.8.2"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -1,6 +1,6 @@
 # skillX
 
-在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
+使用 **[skillX Web](https://skillx-gilt.vercel.app/web)** 在线选取和下载技能，或在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
 **[下载 skillX v0.8.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.8.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-SHA256.txt)
 
@@ -9,6 +9,19 @@
 > **从 v0.6.0 或 v0.7.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
 
 > **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.8.0 后，后续正式版可使用[软件更新](#软件更新)。
+
+## Web 版
+
+在浏览器中直接打开 **[skillX Web](https://skillx-gilt.vercel.app/web)**，无需登录或启动本地服务。公开目录包含 9 个来源的 683 条技能和 580 个 MCP 端点，固定版本取自仓库内的目录快照。桌面版仍可通过 [Mac 下载页](https://skillx-gilt.vercel.app/) 获取。
+
+![skillX Web 技能市场](preview-web.png)
+
+1. 用中文关键词、厂商、类别和依赖要求筛选。点击技能查看上游文件、静态兼容性提示和同名来源。主页的 pstack 入口支持一次选择整套中文技能。
+2. 加入下载清单，选择目标客户端。使用 **ZIP 文件** 可手动安装，解压后先查看安装说明和脚本。文件按来源分开存放，有同名技能时只安装其中一个。需要套件共享文件时推荐使用导入包。
+3. 使用 **skillX 导入包** 可生成加密的 `.skillx` 文件。请设置独立密码，在桌面版 v0.8.0 的「备份与迁移」中解锁，**取消勾选「合并收藏与来源」** 以保留本机更新偏好，核对安装位置后确认。Web 导入包中的两项自动检查默认开启。若需要跟进官方来源更新，请在桌面版启用对应来源。
+4. 在「MCP 服务」中选择服务和目标客户端，复制生成的 TOML 或 JSON 片段，合并到现有文件中。请保留已有配置并单独处理认证。
+
+收藏和清单存于当前浏览器，不会跨设备同步。Cursor 文件来自网站自带的中文快照，其他来源由浏览器在打包时向 `raw.githubusercontent.com` 请求固定提交的文件并核对 SHA-256。密码只在浏览器本地用于加密。请使用支持 Web Crypto 的现代浏览器。Web 版不读取电脑上的客户端配置或钥匙串。安装管理、依赖检测、真实 MCP 连接测试和私有仓库导入请使用桌面版或本地服务。
 
 ## 三步开始使用
 
@@ -223,17 +236,19 @@ python3 -B server.py --project /path/to/project --open
 
 若日志显示 `PYTHON_ENTRYPOINT_NOT_FOUND` 或 `Cannot find module '/vercel/build/macos/site/build.mjs'`，请检查是否误选了用于构建桌面安装包的 `macos/` 目录。在允许构建时读取上层目录的项目中，默认构建命令也能从 `macos/` 找到下载页。建议仍使用仓库根目录，以便下载页文件变化时自动触发部署。
 
-本地检查下载页可运行 `node site/build.mjs`，再运行 `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`，在浏览器中打开 http://127.0.0.1:8080。
+本地检查下载页和 Web 市场可运行 `node site/build.mjs`，再运行 `python3 -m http.server 8080 --bind 127.0.0.1 --directory site-dist`，本地静态服务请直接打开 http://127.0.0.1:8080/web.html 。线上地址 /web 由 Vercel 重写到 web.html。
 
 ## 开发与测试
 
+- `site/app/` 是独立的公开 Web 前端。运行 `npm ci` 和 `npm run build:web` 更新 `site/compiled/` 中的前端资源并构建站点。更新来源快照后先运行 `python3 -B site/index_files.py` 校验固定提交并生成文件索引。Vercel 仅使用已提交的前端资源和公开数据构建站点，不需要 Python。
+- 在装有 Playwright Chromium 的环境中运行 `node tests/web.mjs` 验证浏览器选择、打包与桌面导入。设置 `LIVE_FILES=1` 可附加真实 OpenAI 文件下载验证。
 - `clients.py` 与 `diagnostics.py` 实现客户端探测、依赖检查和修复。用 `python3 -B tests/check_clients.py` 在临时目录检查本机真实 CLI。
 - official.py 维护厂商清单、固定版本与独立更新逻辑。data/official-index.json 存储预览路径和指纹，data/official-zh.json 存储中文简介。运行 python3 -B tests/verify_sources.py 可在临时目录联网核验所有新增来源并模拟注册、卸载，不执行技能。
 - UI 的部分品牌图标来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)，随包附带 licenses/lobehub.txt。
 
 - `skill_updates.py` 负责已安装来源检查、候选快照和多位置升级，`manager.py` 维护本地安装记录和版本历史。
 - `catalog.py` 根据上游插件清单构建 `data/catalog.json` 、`data/skills.zip` 和 `data/mcp.json`。运行 `python3 -B catalog.py` 可从网络重新生成随包数据。普通用户可在官方来源中检查更新。
-- `backup.py` 管理便携快照、路径映射、冲突预览和恢复。加密和解密由 `web/Backups.tsx` 在本机完成。
+- `backup.py` 管理便携快照、路径映射、冲突预览和恢复。加密和解密由 `web/portable.ts` 在本机完成。
 - `manager.py` 负责本地版本、校验、安装和卸载。`mcp.py` 处理服务配置和备份，`repositories.py` 处理仓库预览及选装。`server.py` 提供仅限本机访问的接口。
 - `web/` 为 React 和 TypeScript 源码，运行 `npm ci` 和 `npm run build` 后刷新页面。
 - `python3 -B -m unittest discover -s tests -v` 在临时目录测试安装、更新回滚、冲突和故障恢复。

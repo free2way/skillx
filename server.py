@@ -8,6 +8,7 @@ import subprocess
 import sys
 import threading
 from updates import Updates
+from backup import LIMIT
 import webbrowser
 from urllib.parse import urlsplit
 
@@ -71,6 +72,15 @@ class Handler(BaseHTTPRequestHandler):
         mgr=self.server.mgr
         try:
             size=int(self.headers.get('Content-Length','0'))
+            if self.path in ('/api/backup/save','/api/backup/preview'):
+                if not 0<size<=LIMIT+64:
+                    raise ValueError('备份大小超限')
+                data=self.rfile.read(size)
+                if self.path.endswith('save'):
+                    if not self.server.native or not data.startswith(b'SKILLX01'):
+                        raise ValueError('无法保存备份')
+                    return self.reply(self.server.native('backup-save',data))
+                return self.reply(mgr.backups.preview(data))
             if not 0<size<(512000 if self.path=='/api/skills/apply' else 100000):
                 raise ValueError('请求大小超限')
             obj=json.loads(self.rfile.read(size))
@@ -83,6 +93,24 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError('其他操作尚未完成，请稍后再升级')
                     result=self.server.updates.handle(action,obj)
                 return self.reply(result)
+            if self.path.startswith('/api/backup/'):
+                op=self.path.removeprefix('/api/backup/')
+                if op=='open' and self.server.native:
+                    path=Path(self.server.native('backup-open',None)['path'])
+                    if not path.is_file() or path.stat().st_size>LIMIT+64:
+                        raise ValueError('请选择有效的备份文件')
+                    data=path.read_bytes()
+                    if not data.startswith(b'SKILLX01'):
+                        raise ValueError('请选择 skillX 加密备份文件')
+                    return self.reply(data,mime='application/octet-stream')
+                project=None
+                if op=='map' and not obj.get('clear') and self.server.native:
+                    project=Path(self.server.native('project',None)['path'])
+                result=mgr.backups.handle(op,obj,project)
+                if op=='apply' and result['settings']:
+                    with self.server.updates.lock,mgr.lock:
+                        self.server.updates.auto=mgr.pref('update.auto',True)
+                return self.reply(result,mime='application/octet-stream' if op=='export' else 'application/json')
             if self.path.startswith('/api/skills/'):
                 return self.reply(mgr.skill_updates.handle(self.path.removeprefix('/api/skills/'),obj))
             scope=obj.get('scope','both')

@@ -14,11 +14,17 @@ export async function api(endpoint: string, obj: unknown = {}) {
     throw new Error("请从 skillX 桌面应用或启动终端中显示的完整链接打开。");
   const res = await fetch("/api/" + endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-SkillX": token },
-    body: JSON.stringify(obj),
+    headers: {
+      "Content-Type":
+        obj instanceof Blob ? "application/octet-stream" : "application/json",
+      "X-SkillX": token,
+    },
+    body: obj instanceof Blob ? obj : JSON.stringify(obj),
   });
   if (!res.ok) throw new Error((await res.json()).error || "请求失败");
-  return endpoint === "download" ? res.blob() : res.json();
+  return ["download", "backup/export", "backup/open"].includes(endpoint)
+    ? res.blob()
+    : res.json();
 }
 export function Dialog({
   children,

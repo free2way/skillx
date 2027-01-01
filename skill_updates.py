@@ -23,7 +23,7 @@ def fingerprint(value):
 
 def head(info, token):
     conn = HTTPSConnection('api.github.com', context=github_archive.context(), timeout=18)
-    headers = {'User-Agent': 'skillX/0.7.0', 'Accept': 'application/vnd.github.sha'}
+    headers = {'User-Agent': 'skillX/0.8.0', 'Accept': 'application/vnd.github.sha'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
     try:
@@ -67,7 +67,7 @@ class SkillUpdates:
         keys = {origin(json.loads(r[0])) for r in self.m.db.execute('SELECT info FROM installed')}
         sources = {r['key']: r for r in self.m.official.listing()}
         for key, repo in self.m.repos.items():
-            sources[key] = dict(**repo, name=repo['repo'], enabled=True)
+            sources[key] = dict(**repo, name=repo['repo'], enabled=not repo.get('pending'))
         return {key: sources.get(key, dict(name=key, enabled=False)) for key in sorted(keys)}
 
     def archive(self, key, result):
@@ -193,7 +193,9 @@ class SkillUpdates:
             if prev.get('base') != fingerprint(src):
                 prev = {}
             state, message = 'idle', '待检查'
-            if not src['enabled']:
+            if src.get('pending'):
+                state, message = 'paused', '请重新连接仓库'
+            elif not src['enabled']:
                 state, message = 'paused', '来源已停用或移除'
             elif src.get('locked'):
                 state, message = 'paused', '来源已锁定'

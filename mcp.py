@@ -179,7 +179,7 @@ class MCP:
             if (active and cfg!=entry['spec']) or (not active and name in servers):
                 status='changed'
             c=entry.get('direct',entry['spec'])
-            out.append(dict(name=name,status=status,auth=entry.get('auth',''),transport='stdio' if 'command' in c else 'http',
+            out.append(dict(name=name,status=status,needsAuth=entry.get('needsAuth',False),auth=entry.get('auth',''),transport='stdio' if 'command' in c else 'http',
                             url=c.get('url',c.get('serverUrl','')),command=c.get('command',''),args=c.get('args',[])))
         return dict(path=str(path),displayPath=str(path) if project else "~/"+FILES[host][0],items=out)
 
@@ -195,6 +195,8 @@ class MCP:
             raise ValueError('已有同名服务，请换一个名称')
         if action!='add' and not record:
             raise ValueError('只能管理 skillX 新增的服务')
+        if record and record.get('needsAuth') and action=='resume':
+            raise ValueError('请先编辑此服务并重新绑定凭据')
         if record and not record['active'] and name in servers:
             raise ValueError('当前入口已由其他服务占用')
         old=record['spec'] if record and record['active'] else None

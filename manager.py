@@ -72,6 +72,8 @@ class Manager:
         self.diagnostics=Diagnostics(self)
         from skill_updates import SkillUpdates
         self.skill_updates=SkillUpdates(self)
+        from backup import Backups
+        self.backups=Backups(self)
 
     def pref(self,key,default=None):
         r=self.db.execute('SELECT value FROM prefs WHERE key=?',(key,)).fetchone()
@@ -89,6 +91,8 @@ class Manager:
         self.official.load()
         self.repos=self.pref('repos',{})
         for plugin,repo in self.repos.items():
+            if repo.get('pending'):
+                continue
             if not NAME.fullmatch(repo['archive']):
                 raise ValueError('仓库缓存路径不合法')
             folder=self.root/'sources'/repo['archive']
@@ -326,7 +330,7 @@ class Manager:
                         continue
                     if not (path/'SKILL.md').is_file():
                         raise ValueError('写入后检查失败')
-                    if action=='repair' and self.db.execute(
+                    if (action=='repair' or (action=='restore' and (not old or old['hash']==new['hash']))) and self.db.execute(
                             'SELECT 1 FROM installed WHERE scope=? AND name=?',(key,path.name)).fetchone():
                         continue
                     if old:

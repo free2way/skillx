@@ -21,7 +21,7 @@ def download(info,token):
     if info['branch']:
         target+='/'+quote(info['branch'],safe='')
     api=HTTPSConnection('api.github.com',context=context(),timeout=30)
-    common={'User-Agent':'skillX/0.7.0'}
+    common={'User-Agent':'skillX/0.8.0'}
     try:
         headers={**common,'Accept':'application/vnd.github+json'}
         if token:

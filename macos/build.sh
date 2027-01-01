@@ -26,15 +26,15 @@ mkdir -p "$APP/Contents/Helpers"
 cp "$WORK/skillXUpgrade" "$APP/Contents/Helpers/"
 codesign --force --sign - "$APP/Contents/Helpers/skillXUpgrade"
 INFO="$APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.7.0" "$INFO"
-/usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 8" "$INFO"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.8.0" "$INFO"
+/usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 9" "$INFO"
 /usr/libexec/PlistBuddy -c "Set :NSHighResolutionCapable true" "$INFO" || true
 /usr/libexec/PlistBuddy -c "Add :LSMinimumSystemVersion string 15.0" "$INFO" || true
 codesign --force --deep --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 ln -s /Applications "$WORK/disk/Applications"
 if [ "${BUILD_ONLY:-}" != "1" ]; then
- hdiutil create -ov -volname 'skillX 0.7.0' -srcfolder "$WORK/disk" -format UDZO "$WORK/skillX.dmg"
+ hdiutil create -ov -volname 'skillX 0.8.0' -srcfolder "$WORK/disk" -format UDZO "$WORK/skillX.dmg"
  hdiutil verify "$WORK/skillX.dmg"
- cp "$WORK/skillX.dmg" skillX-0.7.0-macOS-arm64.dmg
+ cp "$WORK/skillX.dmg" skillX-0.8.0-macOS-arm64.dmg
 fi

@@ -84,8 +84,13 @@ export function Updates() {
         void request("check");
       }
     };
+    const restored = () => void request("status");
+    window.addEventListener("backup-restored", restored);
     window.addEventListener("check-updates", check);
-    return () => window.removeEventListener("check-updates", check);
+    return () => {
+      window.removeEventListener("check-updates", check);
+      window.removeEventListener("backup-restored", restored);
+    };
   }, [busy]);
   useEffect(() => {
     if (!busy || phase === "restarting") return;

@@ -2,17 +2,17 @@
 
 在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 查找、安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.7.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.7.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-SHA256.txt)
+**[下载 skillX v0.8.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.8.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
-> **从 v0.6.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
+> **从 v0.6.0 或 v0.7.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
 
-> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.7.0 后，后续正式版可使用[软件更新](#软件更新)。
+> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.8.0 后，后续正式版可使用[软件更新](#软件更新)。
 
 ## 三步开始使用
 
-1. 下载并打开 `skillX-0.7.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+1. 下载并打开 `skillX-0.8.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
 2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
 3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
@@ -25,10 +25,10 @@
 
 ```sh
 cd ~/Downloads
-grep 'macOS-arm64.dmg$' skillX-0.7.0-SHA256.txt | shasum -a 256 -c -
+grep 'macOS-arm64.dmg$' skillX-0.8.0-SHA256.txt | shasum -a 256 -c -
 ```
 
-安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.7.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.7.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.8.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.8.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
 
 </details>
 
@@ -38,7 +38,30 @@ grep 'macOS-arm64.dmg$' skillX-0.7.0-SHA256.txt | shasum -a 256 -c -
 
 [选择与安装](#选择与安装) · [认证管理](#认证管理) · [管理 MCP 服务](#管理-mcp-服务) · [导入 GitHub 技能](#导入-github-技能) · [Vercel 下载页](#vercel-下载页)
 
-**升级与迁移**　同一用户升级时沿用已有收藏、安装和历史记录。换电脑后需重新配置凭据和安装技能。退出 skillX 不会卸载技能。移动应用后请编辑并重新保存带认证的 MCP 服务，卸载前请先解绑或移除相关服务。
+**升级与迁移**　同一用户升级时沿用已有收藏、安装和历史记录。换电脑时可通过[备份与迁移](#备份与迁移)离线恢复技能，再重新配置凭据。退出 skillX 不会卸载技能。移动应用后请编辑并重新保存带认证的 MCP 服务，卸载前请先解绑或移除相关服务。
+
+## 备份与迁移
+
+从 v0.8.0 起，可以把 skillX 管理的全局和项目安装迁移到另一台 Mac，也可以在原设备恢复之前的备份。
+
+1. **在原设备创建备份。** 打开「备份与迁移」，按需勾选历史版本和 MCP 配置。点击「创建备份」，设置至少 10 位的密码并保存 `.skillx` 文件。请使用独立的长密码并另行保管。skillX 不保存密码，遗失后无法解锁。
+2. **复制到新设备。** 在目标设备安装同版本或兼容新版 skillX。通过你信任的方式传输备份。打开「备份与迁移 → 选择备份文件」，输入密码并预览。技能文件可离线恢复，无需先克隆原始仓库。
+3. **指定项目目录。** 全局入口自动匹配当前用户目录。项目默认跳过，在预览页为每个项目选择新的根目录。源码网页版使用启动时 `--project` 指定的项目，迁移多个项目时可逐次导入。备份不包含项目源代码。
+4. **确认恢复。** 默认合并收藏和来源、应用备份中的软件和技能更新偏好，保留本机已有版本。需要恢复较早版本时，勾选「将同来源的已有技能切换到备份版本」。当前版本会保留供回滚。确认前请核对整个清单，搜索仅筛选显示。预览有效期 15 分钟。
+5. **检查环境。** 重新打开目标客户端。在「官方来源」启用尚未缓存的来源，在「GitHub 仓库」重新连接迁移的仓库。私有仓库需重新选择凭据。核对 MCP 地址、命令、参数和本机依赖，编辑并重新绑定所需凭据后再启用。可用「兼容性检测」检查运行条件。
+
+| 数据 | 迁移方式 |
+| --- | --- |
+| 受管技能 | 包含已安装版本及其套件文件，可选历史版本。恢复时重建本机入口，不执行技能脚本。 |
+| 收藏、来源与偏好 | 合并收藏与来源，已有来源设置优先。保存自定义仓库、分支、子目录和选中路径。仓库需重新连接后才能继续检查更新。 |
+| MCP 服务 | 可选导入技能管理器登记的地址或命令和参数。恢复为停用状态，不直接改写客户端配置文件。同名服务保留本机版本。 |
+| 排除项 | 钥匙串密钥、凭据绑定、外部安装、第三方客户端完整配置、项目源码、操作日志和未安装的来源目录缓存。 |
+
+仅导入自己信任的备份。技能文件、脚本、私有仓库内容和 MCP 启动参数可能包含敏感信息。文件在本机通过 Web Crypto 使用 PBKDF2-SHA-256 和 AES-256-GCM 加密，损坏或密码不匹配时拒绝恢复。仅在本机处理备份，自动检查更新仍按各自的设置访问 GitHub。
+
+单个压缩包上限 128 MiB，解压内容上限 384 MiB，最多 30,000 个文件（含清单）。超限时可先取消历史版本。当前文件指纹或入口异常时请先核对，避免丢失手动修改。切换失败时会尝试恢复已切换的入口，未引用的校验缓存可能保留在磁盘上。请保留原始备份，直至验证迁移结果。
+
+![备份与迁移界面，使用测试安装记录](preview-backup.png)
 
 ## 技能更新
 
@@ -125,7 +148,7 @@ grep 'macOS-arm64.dmg$' skillX-0.7.0-SHA256.txt | shasum -a 256 -c -
 
 ## 源码版启动
 
-下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.7.0/skillX-0.7.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.8.0/skillX-0.8.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open
@@ -140,7 +163,7 @@ python3 -B server.py --port 0 --open
 3. 点「安装」或「多选」。核对实际文件位置与依赖后再确认。名称冲突时在确认页移除多余来源。对于部分已知的跨插件关联，确认页可一并加入。工具只检查已知依赖和文件路径，不保证每种环境都满足运行要求。
 4. 新开对话。在 Codex 输入 `$fix-ci` 或在 Antigravity、Cursor、Claude Code 中输入 `/fix-ci` 等已安装技能。若客户端还没刷新，请重新打开客户端。
 5. 「已安装」只管理当前所选位置。打开技能详情可卸载或回滚。原先独立安装的 pstack 中文版会显示为已安装并受到保护。其他已占用的同名路径也不会被覆盖。由其他位置注册的技能可切回相应位置管理。
-6. 详情页和多选工具栏可以下载 ZIP。ZIP 内含选择的技能、来源清单及可获取的许可证，适合审阅或归档。若要在其他电脑上使用相同界面，请复制完整 skillX 发布包。单项导出的 ZIP 不一定包含所有跨目录依赖。
+6. 详情页和多选工具栏可以下载 ZIP。ZIP 内含选择的技能、来源清单及可获取的许可证，适合审阅或归档。换机请使用「备份与迁移」创建加密备份，普通 ZIP 不能导入恢复。单项导出的 ZIP 不一定包含所有跨目录依赖。
 
 ### 安装位置
 
@@ -210,6 +233,7 @@ python3 -B server.py --project /path/to/project --open
 
 - `skill_updates.py` 负责已安装来源检查、候选快照和多位置升级，`manager.py` 维护本地安装记录和版本历史。
 - `catalog.py` 根据上游插件清单构建 `data/catalog.json` 、`data/skills.zip` 和 `data/mcp.json`。运行 `python3 -B catalog.py` 可从网络重新生成随包数据。普通用户可在官方来源中检查更新。
+- `backup.py` 管理便携快照、路径映射、冲突预览和恢复。加密和解密由 `web/Backups.tsx` 在本机完成。
 - `manager.py` 负责本地版本、校验、安装和卸载。`mcp.py` 处理服务配置和备份，`repositories.py` 处理仓库预览及选装。`server.py` 提供仅限本机访问的接口。
 - `web/` 为 React 和 TypeScript 源码，运行 `npm ci` 和 `npm run build` 后刷新页面。
 - `python3 -B -m unittest discover -s tests -v` 在临时目录测试安装、更新回滚、冲突和故障恢复。
@@ -236,7 +260,7 @@ PYTHON=/tmp/skillx-venv/bin/python bash macos/build.sh
 `updates.py` 读取 [GitHub 最新正式版 API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，只接受 `v主版本.次版本.修订号` 格式。维护者需在原签名 Mac 上用构建虚拟环境运行以下命令，确认签名和升级演练成功后再发布。
 
 ```sh
-/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.7.0-macOS-arm64.dmg
+/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.8.0-macOS-arm64.dmg
 python3 -B tests/verify_upgrade.py
 ```
 

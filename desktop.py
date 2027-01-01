@@ -72,18 +72,32 @@ def run():
                     A.NSWorkspace.sharedWorkspace().openURL_(NSURL.URLWithString_(content))
                     result['ok']=True
                     return
-                if mode=='project':
+                if mode in ('project','backup-open'):
                     box=A.NSOpenPanel.openPanel()
-                    box.setCanChooseFiles_(False)
-                    box.setCanChooseDirectories_(True)
+                    box.setCanChooseFiles_(mode=='backup-open')
+                    box.setCanChooseDirectories_(mode=='project')
                     box.setAllowsMultipleSelection_(False)
                 else:
                     box=A.NSSavePanel.savePanel()
-                    box.setNameFieldStringValue_('skillX.zip')
+                    if mode=='backup-save':
+                        import time
+                        box.setNameFieldStringValue_(time.strftime('skillX-%Y%m%d-%H%M.skillx'))
+                    else:
+                        box.setNameFieldStringValue_('skillX.zip')
                 if box.runModal()==A.NSModalResponseOK:
                     path=Path(str(box.URL().path()))
                     if content is not None:
-                        path.write_bytes(content)
+                        if mode=='backup-save':
+                            import tempfile
+                            with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+                                tmp=Path(f.name)
+                                f.write(content)
+                            try:
+                                tmp.replace(path)
+                            finally:
+                                tmp.unlink(missing_ok=True)
+                        else:
+                            path.write_bytes(content)
                     result['path']=str(path)
             finally:
                 done.set()
@@ -148,7 +162,7 @@ def run():
                 elif not ok:
                     app.terminate_(None)
             self.view.evaluateJavaScript_completionHandler_(
-                "document.querySelector('.updateButton')!==null && document.querySelector('.brand')!==null && document.querySelector('.content .heading')!==null && document.body.textContent.includes('认证管理') && document.body.textContent.includes('官方来源') && document.body.textContent.includes('兼容性检测')",finish)
+                "document.querySelector('.updateButton')!==null && document.querySelector('.brand')!==null && document.querySelector('.content .heading')!==null && document.body.textContent.includes('认证管理') && document.body.textContent.includes('官方来源') && document.body.textContent.includes('兼容性检测') && document.body.textContent.includes('备份与迁移') && !!window.crypto.subtle",finish)
 
     bar=A.NSMenu.new()
     for name,actions in [('skillX',[('关于 skillX','orderFrontStandardAboutPanel:',''),('检查更新…','checkUpdates:',''),('隐藏 skillX','hide:','h'),('退出 skillX','terminate:','q')]),

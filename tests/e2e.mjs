@@ -86,21 +86,21 @@ try {
     if (op === "settings") auto = req.auto;
     if (op === "check") phase = "available";
     if (op === "install") {
-      upgrade = req.version === "0.7.1";
+      upgrade = req.version === "0.8.1";
       phase = "downloading";
     }
     await route.fulfill({
       json: {
         phase,
         auto,
-        current: "0.7.0",
-        latest: "0.7.1",
+        current: "0.8.0",
+        latest: "0.8.1",
         checked: Math.floor(Date.now() / 1000),
         size: 18709232,
         received: 7000000,
         notes:
           "## 本次更新\n- 示例版本说明，用于演示更新界面。\n- 自动验证安装包签名，升级后保留已有技能和设置。",
-        link: "https://github.com/free2way/skillx/releases/tag/v0.7.1",
+        link: "https://github.com/free2way/skillx/releases/tag/v0.8.1",
       },
     });
   });
@@ -313,6 +313,25 @@ try {
   assert.equal(await page.locator(".suRow").count(), 2);
   await page.getByLabel("筛选安装位置").selectOption("~/.claude/skills");
   assert.equal(await page.locator(".suRow").count(), 1);
+  await click("备份与迁移");
+  await page.locator(".bkStats b").first().getByText("2").waitFor();
+  await page.mouse.move(0, 0);
+  await snap("backup");
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.evaluate(() => document.body.scrollWidth), 390);
+  await page.setViewportSize({ width: 1366, height: 870 });
+  await click("创建备份");
+  const phrase = "backup-test-only";
+  await page.getByLabel("备份密码", { exact: true }).fill(phrase);
+  await page.getByLabel("再次输入密码").fill(phrase);
+  const saving = page.waitForEvent("download");
+  await click("加密并保存");
+  const archive = await saving;
+  const local = join(home, "copy.skillx");
+  await archive.saveAs(local);
+  const bytes = await readFile(local);
+  assert.equal(bytes.subarray(0, 8).toString(), "SKILLX01");
+  assert(!bytes.includes("fix-ci"));
   await click("已安装 1");
   await click("fix-ci");
   await click("卸载");
@@ -356,6 +375,23 @@ try {
   await click("操作记录");
   await page.locator(".events").waitFor();
   assert.equal(await page.locator(".events>div").count(), 4);
+  await click("备份与迁移");
+  await page.locator(".bk input[type=file]").setInputFiles(local);
+  await page.getByLabel("备份密码", { exact: true }).fill("wrong-password");
+  await click("解锁并预览");
+  await page.getByText(/密码错误或文件已损坏/).waitFor();
+  await page.getByLabel("备份密码", { exact: true }).fill(phrase);
+  await click("解锁并预览");
+  await text("新安装");
+  await assert.rejects(lstat(join(home, ".agents/skills/fix-ci")));
+  await click("核对并恢复");
+  await click("确认恢复");
+  await text("恢复完成");
+  assert((await lstat(join(home, ".agents/skills/fix-ci"))).isSymbolicLink());
+  console.log(
+    "PASS: encrypted export, password rejection, preview and offline restore.",
+  );
+  await click("操作记录");
   await click("技能市场");
   await click("卡片视图");
   await page.setViewportSize({ width: 390, height: 844 });

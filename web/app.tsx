@@ -48,6 +48,8 @@ import { Official, Vendor, Matrix, Brand, compat } from "./Official";
 import { Updates } from "./Updates";
 import { Diagnostics } from "./Diagnostics";
 import { KeyRound, BadgeCheck, Stethoscope } from "lucide-react";
+import { Backups } from "./Backups";
+import { ArchiveRestore } from "lucide-react";
 import { SkillUpdates, useSkillUpdates } from "./SkillUpdates";
 import { api, Dialog, desktop } from "./shared";
 import { Services, Sources, Repo } from "./Connect";
@@ -129,6 +131,7 @@ const menus = [
   ["认证管理", KeyRound],
   ["官方来源", BadgeCheck],
   ["兼容性检测", Stethoscope],
+  ["备份与迁移", ArchiveRestore],
 ] as const;
 const categories = [
   "全部",
@@ -628,7 +631,7 @@ function App() {
           </b>
         </button>
         <nav>
-          {[0, 9, 1, 2, 3, 10, 4, 5, 6, 7, 8].map((i) => {
+          {[0, 9, 1, 2, 3, 10, 4, 11, 5, 6, 7, 8].map((i) => {
             const [label, Icon] = menus[i];
             return (
               <React.Fragment key={label}>
@@ -682,7 +685,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.7.0</small>
+          安装设置<small>v0.8.0</small>
         </button>
       </aside>
       <main>
@@ -701,15 +704,17 @@ function App() {
               ref={input}
               type="search"
               placeholder={
-                view === 9
-                  ? "搜索厂商、仓库或方向"
-                  : view === 6
-                    ? "搜索 MCP 服务或域名"
-                    : view === 8
-                      ? "搜索凭据名称或地址"
-                      : view === 7
-                        ? "搜索已导入的仓库"
-                        : "搜索技能、插件或关键词"
+                view === 11
+                  ? "搜索待恢复的技能或服务"
+                  : view === 9
+                    ? "搜索厂商、仓库或方向"
+                    : view === 6
+                      ? "搜索 MCP 服务或域名"
+                      : view === 8
+                        ? "搜索凭据名称或地址"
+                        : view === 7
+                          ? "搜索已导入的仓库"
+                          : "搜索技能、插件或关键词"
               }
               value={search}
               onChange={(e) => {
@@ -775,7 +780,9 @@ function App() {
             </div>
           ) : (
             <>
-              {view === 4 ? (
+              {view === 11 ? (
+                <Backups search={search} refresh={refresh} go={go} />
+              ) : view === 4 ? (
                 <SkillUpdates
                   state={skillUpdates}
                   search={search}
@@ -949,6 +956,7 @@ function App() {
                                 (
                                   {
                                     repair: "修复",
+                                    restore: "恢复备份",
                                     "mcp-add": "添加 MCP",
                                     "mcp-pause": "停用 MCP",
                                     "mcp-resume": "启用 MCP",

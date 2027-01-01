@@ -47,6 +47,7 @@ const states = {
   changed: "外部已修改",
 };
 type Service = {
+  needsAuth?: boolean;
   auth?: string;
   name: string;
   transport: string;
@@ -79,6 +80,7 @@ type ScanRow = {
   count: number;
 };
 export type Repo = {
+  pending?: boolean;
   auth?: string;
   plugin: string;
   repo: string;
@@ -328,6 +330,9 @@ export function Services({ search, project, refresh, notice, commit }: Props) {
                 </span>
                 <div className="flextext">
                   <b>{s.name}</b>
+                  {s.needsAuth && (
+                    <span className="tag">请编辑并重新绑定凭据</span>
+                  )}
                   {s.auth && <span className="tag">已关联凭据</span>}
                   <small>
                     {s.url ||
@@ -617,6 +622,7 @@ export function Services({ search, project, refresh, notice, commit }: Props) {
 }
 
 export function Sources({ search, repos, refresh, notice, open }: Props) {
+  const [reconnect, reconnectTo] = useState<Repo>();
   const [auth, selectAuth] = useState("");
   const [url, setUrl] = useState(""),
     [branch, setBranch] = useState(""),
@@ -649,7 +655,16 @@ export function Sources({ search, repos, refresh, notice, open }: Props) {
       setFilter("");
       pick(
         out.items
-          .filter((s) => !r || r.paths.includes(s.path))
+          .filter((s) => {
+            const source =
+              r ||
+              (reconnect?.repo === url &&
+              reconnect?.branch === branch &&
+              reconnect?.folder === folder
+                ? reconnect
+                : undefined);
+            return !source || source.paths.includes(s.path);
+          })
           .map((s) => s.index),
       );
     } catch (e) {
@@ -790,18 +805,40 @@ export function Sources({ search, repos, refresh, notice, open }: Props) {
               </small>
             </div>
             <div className="serviceActions">
-              <button className="secondary" onClick={() => open(r.plugin)}>
-                查看技能
-              </button>
-              <button
-                disabled={pending}
-                aria-label="重新扫描"
-                title="重新扫描"
-                className="bare"
-                onClick={() => read(r)}
-              >
-                <RefreshCw size={16} />
-              </button>
+              {r.pending ? (
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    setUrl(r.repo);
+                    setFolder(r.folder);
+                    setBranch(r.branch);
+                    selectAuth("");
+                    reconnectTo(r);
+                    setErr("");
+                    window.scrollTo(0, 0);
+                    notice(
+                      "请核对仓库，私有来源需重新选择凭据，再扫描并确认导入。",
+                    );
+                  }}
+                >
+                  重新连接
+                </button>
+              ) : (
+                <>
+                  <button className="secondary" onClick={() => open(r.plugin)}>
+                    查看技能
+                  </button>
+                  <button
+                    disabled={pending}
+                    aria-label="重新扫描"
+                    title="重新扫描"
+                    className="bare"
+                    onClick={() => read(r)}
+                  >
+                    <RefreshCw size={16} />
+                  </button>
+                </>
+              )}
               <button
                 disabled={pending}
                 aria-label="移除来源"
@@ -816,7 +853,7 @@ export function Sources({ search, repos, refresh, notice, open }: Props) {
         ))}
         <div className="footnote">
           <ShieldCheck size={15} />
-          移除来源不会卸载技能。重新导入同一来源会替换目录清单，已安装版本需在「可用更新」中升级。
+          移除来源不会卸载技能。重新导入同一来源会替换目录清单，已安装版本需在「技能更新」中升级。
         </div>
       </div>
       {remove && (

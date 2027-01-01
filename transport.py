@@ -105,7 +105,7 @@ class HTTP:
 
 def handshake(send):
     hello={'jsonrpc':'2.0','id':1,'method':'initialize','params':{
-        'clientInfo':{'name':'skillX','version':'0.7.0'},'capabilities':{},'protocolVersion':VERSIONS[0]}}
+        'clientInfo':{'name':'skillX','version':'0.8.0'},'capabilities':{},'protocolVersion':VERSIONS[0]}}
     reply=send(hello)
     result=reply.get('result')
     if not isinstance(result,dict) or not isinstance(result.get('capabilities'),dict):

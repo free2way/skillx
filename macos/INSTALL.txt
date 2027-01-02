@@ -1,4 +1,4 @@
-skillX 0.10.0  |  macOS 15 及以上 · Apple Silicon
+skillX 0.10.1  |  macOS 15 及以上 · Apple Silicon
 
 1. 将 skillX.app 拖入 Applications（应用程序），再从应用程序中打开。
 2. 安装完成后可以推出磁盘镜像。请勿直接从镜像配置带认证的 MCP 服务，客户端需要稳定的应用路径。

@@ -23,7 +23,7 @@ def fingerprint(value):
 
 def head(info, token):
     conn = HTTPSConnection('api.github.com', context=github_archive.context(), timeout=18)
-    headers = {'User-Agent': 'skillX/0.10.0', 'Accept': 'application/vnd.github.sha'}
+    headers = {'User-Agent': 'skillX/0.10.1', 'Accept': 'application/vnd.github.sha'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
     try:

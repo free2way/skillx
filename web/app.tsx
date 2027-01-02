@@ -748,7 +748,7 @@ function App() {
           }}
         >
           <Settings2 />
-          安装设置<small>v0.9.0</small>
+          安装设置<small>v0.10.0</small>
         </button>
       </aside>
       <main>

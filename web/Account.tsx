@@ -11,10 +11,18 @@ import {
 } from "lucide-react";
 import { url, apiKey } from "./supabase";
 import { type Lists } from "./listSync";
+import { Security } from "./Security";
 import "./account.css";
 
 type Edits = Record<string, number | true | null>;
-type Profile = { id: string; email: string; items: Edits; pending: Edits };
+type Profile = {
+  id: string;
+  username: string;
+  nickname: string;
+  joined: string;
+  items: Edits;
+  pending: Edits;
+};
 type StorageApi = (op: string, obj?: unknown) => Promise<any>;
 const storageKey = "skillx-session-v1";
 function createAuth(api?: StorageApi) {
@@ -93,7 +101,14 @@ export function useAccount(ids: Set<string>, guest: Lists, store?: StorageApi) {
     const {
       data: { subscription },
     } = auth.onAuthStateChange((_event, session) => {
-      if (session?.user.id === current.current?.id) return;
+      const label = session?.user.user_metadata?.nickname;
+      const nickname =
+        typeof label === "string" ? label.trim().slice(0, 24) : "";
+      const prev = current.current;
+      if (session?.user.id === prev?.id) {
+        if (prev && prev.nickname !== nickname) update({ ...prev, nickname });
+        return;
+      }
       warn("");
       tell("");
       prepared("");
@@ -101,7 +116,9 @@ export function useAccount(ids: Set<string>, guest: Lists, store?: StorageApi) {
       if (!session) return update();
       update({
         id: session.user.id,
-        email: session.user.email?.split("@")[0] || "",
+        username: session.user.email?.split("@")[0] || "",
+        nickname,
+        joined: new Date(session.user.created_at).toLocaleDateString("zh-CN"),
         items: {},
         pending: {},
       });
@@ -274,11 +291,24 @@ function Account({
     [message, tell] = useState(""),
     [error, fail] = useState("");
   const ref = useRef<HTMLDialogElement>(null);
+  const [panel, setPanel] = useState<"main" | "security" | "recover">("main");
+  const label = me?.nickname || me?.username || "";
+  function navigate(next: typeof panel) {
+    setPanel(next);
+    fail("");
+    tell("");
+    mode(false);
+  }
+  const secured = me ? panel === "security" : panel === "recover";
+  useEffect(() => {
+    if (open) ref.current?.scrollTo(0, 0);
+  }, [panel, open]);
   useEffect(() => {
     if (open) ref.current?.showModal();
   }, [open]);
   function close() {
     show(false);
+    setPanel("main");
     fail("");
     tell("");
     mode(false);
@@ -372,11 +402,11 @@ function Account({
           "acctButton " + (me ? "signed" : "") + (warning ? " bad" : "")
         }
         aria-label={me ? "我的账号" : "登录或注册"}
-        title={me ? me.email : "登录或注册"}
+        title={me ? "个人中心 · " + label : "登录或注册"}
         onClick={() => show(true)}
       >
         {me ? (
-          <span>{me.email[0]?.toUpperCase()}</span>
+          <span>{Array.from(label)[0]?.toUpperCase()}</span>
         ) : (
           <>
             <CircleUserRound size={18} />
@@ -399,18 +429,62 @@ function Account({
               <button className="cloudExit" aria-label="关闭" onClick={close}>
                 <X size={19} />
               </button>
-              <div className="cloudHeading">
+              <div className={"cloudHeading " + (me ? "profileHead" : "")}>
                 <span>
-                  <img src="/mark.svg" alt="" width="30" />
+                  {me ? (
+                    Array.from(label)[0]?.toUpperCase()
+                  ) : (
+                    <img src="/mark.svg" alt="" width="30" />
+                  )}
                 </span>
                 <div>
                   <h2>
-                    {me ? "我的账号" : register ? "注册 skillX" : "登录 skillX"}
+                    {me
+                      ? label
+                      : secured
+                        ? "找回密码"
+                        : register
+                          ? "注册 skillX"
+                          : "登录 skillX"}
                   </h2>
-                  <p>{me ? me.email : "在 Web 和 Mac 之间同步你的技能"}</p>
+                  <p>
+                    {me
+                      ? "@" + me.username + " · " + me.joined + " 加入"
+                      : secured
+                        ? "重置密码后继续使用原来的用户名"
+                        : "在 Web 和 Mac 之间同步你的技能"}
+                  </p>
                 </div>
               </div>
-              {me ? (
+              {me && (
+                <div className="acctSection">
+                  <button
+                    aria-pressed={!secured}
+                    onClick={() => navigate("main")}
+                  >
+                    个人中心
+                  </button>
+                  <button
+                    aria-pressed={secured}
+                    onClick={() => navigate("security")}
+                  >
+                    账号与安全
+                  </button>
+                </div>
+              )}
+              {secured ? (
+                <Security
+                  key={me?.id || "guest"}
+                  auth={auth}
+                  id={me?.id}
+                  nickname={me?.nickname || ""}
+                  back={() => navigate("main")}
+                  done={(note) => {
+                    navigate("main");
+                    tell(note);
+                  }}
+                />
+              ) : me ? (
                 <>
                   <div className="acctStats">
                     {[
@@ -536,7 +610,7 @@ function Account({
                     )}
                     {register && (
                       <p>
-                        用户名不区分大小写。请保存好密码，目前无法通过邮件找回。
+                        用户名不区分大小写。注册后可在「账号与安全」绑定邮箱或生成恢复码。
                       </p>
                     )}
                     <button className="acctSubmit" disabled={busy}>
@@ -544,24 +618,39 @@ function Account({
                       <ArrowRight size={16} />
                     </button>
                   </form>
-                  <button
-                    className="acctSwitch"
-                    disabled={busy}
-                    onClick={() => {
-                      mode(!register);
-                      fail("");
-                      tell("");
-                    }}
-                  >
-                    {register ? "已有账号？登录" : "没有账号？注册"}
-                  </button>
+                  <div className="acctActions">
+                    <button
+                      className="acctSwitch"
+                      disabled={busy}
+                      onClick={() => {
+                        mode(!register);
+                        fail("");
+                        tell("");
+                      }}
+                    >
+                      {register ? "已有账号？登录" : "没有账号？注册"}
+                    </button>
+                    {!register && (
+                      <button
+                        className="acctSwitch"
+                        disabled={busy}
+                        onClick={() => navigate("recover")}
+                      >
+                        忘记密码？
+                      </button>
+                    )}
+                  </div>
                   <p>
                     登录后，内置公开技能的收藏、清单与最近下载时间保存到
                     Supabase。访客清单可手动合并。私有仓库、凭据和文件内容留在本机。
                   </p>
                 </>
               )}
-              {message && <p role="status">{message}</p>}
+              {message && (
+                <p className="profileNote" role="status">
+                  {message}
+                </p>
+              )}
               {error && (
                 <p className="bad" role="alert">
                   {error}

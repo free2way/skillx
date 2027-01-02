@@ -21,7 +21,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         if not item.exists():
             raise FileNotFoundError(item)
         for f in sorted(item.rglob('*') if item.is_dir() else (item,)):
-            if f.is_file() and not f.is_symlink() and '__pycache__' not in f.parts and not f.name.startswith(('._','.DS_Store')):
+            if f.is_file() and not f.is_symlink() and '__pycache__' not in f.parts and '.temp' not in f.parts and not f.name.startswith('.env') and not f.name.startswith(('._','.DS_Store')):
                 z.write(f, 'skillX/'+f.relative_to(root).as_posix())
 with zipfile.ZipFile(out) as z:
     assert not z.testzip()

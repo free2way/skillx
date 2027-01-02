@@ -65,11 +65,11 @@ const synced = (page) =>
     .locator(".acctDialog [role=status]")
     .filter({ hasText: "已同步" })
     .waitFor();
-async function login(page, register) {
+async function login(page, register, credential = password) {
   await click(page, "登录或注册");
   if (register) await click(page, "没有账号？注册");
   await page.locator("input[name=name]").fill(user);
-  await page.locator("input[name=password]").fill(password);
+  await page.locator("input[name=password]").fill(credential);
   if (register) await page.locator("input[name=repeat]").fill(password);
   await page.locator(".acctSubmit").click();
   await synced(page);
@@ -132,6 +132,79 @@ try {
   }
   await btn(web, "我的收藏 1").waitFor();
   await btn(web, "下载清单 0").waitFor();
+  const pass = () => randomBytes(20).toString("hex");
+  const newPassword = pass(),
+    finalPassword = pass();
+  const change = async (page, p) => {
+    await page.locator("input[name=next]").fill(p);
+    await page.locator("input[name=repeat]").fill(p);
+  };
+  const confirm = async (page, label) => {
+    await click(page, label);
+    await page
+      .locator(
+        ".acctDialog [role=alert],.acctDialog .profileNote,.recoveryKey,.acctDialog input[name=code]",
+      )
+      .first()
+      .waitFor({ timeout: 35000 });
+    const problem = await page
+      .locator(".acctDialog [role=alert]")
+      .textContent({ timeout: 150 })
+      .catch(() => null);
+    if (problem) throw Error(problem);
+  };
+  await login(web, false);
+  await click(web, "账号与安全");
+  await web
+    .getByRole("button", { name: "账号与安全", pressed: true })
+    .waitFor();
+  await web.locator(".securityLinks").waitFor();
+  if (process.env.SHOTS)
+    await web.screenshot({ path: join(process.env.SHOTS, "security.png") });
+  await click(web, "编辑昵称");
+  await web.locator("input[name=nickname]").fill("林小夏");
+  await confirm(web, "保存昵称");
+  await web.getByRole("heading", { name: "林小夏" }).waitFor();
+  await click(web, "账号与安全");
+  await click(web, "修改密码");
+  await web.locator("input[name=current]").fill(pass());
+  await change(web, newPassword);
+  await click(web, "确认修改");
+  await web.getByText(/当前密码不正确/).waitFor();
+  await web.locator("input[name=current]").fill(password);
+  await confirm(web, "确认修改");
+  await btn(web, "登录").waitFor();
+  await click(web, "关闭");
+  await login(app, false, newPassword);
+  await click(app, "账号与安全");
+  await click(app, "一次性恢复码");
+  await app.locator("input[name=current]").fill(newPassword);
+  await confirm(app, "生成恢复码");
+  const recovery = await app.locator(".recoveryKey code").textContent();
+  assert(recovery.length === 39);
+  await click(app, "已保存");
+  await click(app, "个人中心");
+  await click(app, "退出登录");
+  await click(web, "登录或注册");
+  await click(web, "忘记密码？");
+  await click(web, "使用恢复码找回");
+  await web.locator("input[name=name]").fill(user);
+  await web.locator("input[name=code]").fill(recovery);
+  await change(web, finalPassword);
+  await click(web, "重置密码");
+  await web.getByText(/密码已重置/).waitFor({ timeout: 30000 });
+  await click(web, "关闭");
+  await login(web, false, finalPassword);
+  await web.getByRole("heading", { name: "林小夏" }).waitFor();
+  assert.deepEqual(await web.locator(".acctStats b").allTextContents(), [
+    "0",
+    "1",
+    "1",
+  ]);
+  await click(web, "退出登录");
+  console.log(
+    "PASS: nickname, incorrect password rejection, password change, recovery and retained account history",
+  );
   assert.deepEqual(errors, []);
   console.log(
     "PASS: register, Web download, desktop login, history, removal, refresh, logout, guest isolation",

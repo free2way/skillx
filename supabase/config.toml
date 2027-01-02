@@ -1,2 +1,6 @@
 [functions.register]
 verify_jwt = false
+
+[functions.account]
+# Recovery starts signed out. The handler validates session or single-use proof per operation.
+verify_jwt = false

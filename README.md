@@ -2,13 +2,13 @@
 
 使用 **[skillX Web](https://skillx-gilt.vercel.app/web)** 在线选取和下载技能，或在 Mac 上为 **Codex、Antigravity、Cursor 和 Claude Code** 安装和管理技能。你可以查看中文介绍、检测本机兼容性、修复缺失的安装入口，也可以导入 GitHub 仓库和管理 MCP 服务。
 
-**[下载 skillX v0.9.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.9.0/skillX-0.9.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.9.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.9.0/skillX-0.9.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.9.0/skillX-0.9.0-SHA256.txt)
+**[下载 skillX v0.10.0 · macOS 安装包（17.9 MiB）](https://github.com/free2way/skillx/releases/download/v0.10.0/skillX-0.10.0-macOS-arm64.dmg)**　·　[官网下载页](https://skillx-gilt.vercel.app/)　·　[版本说明](https://github.com/free2way/skillx/releases/tag/v0.10.0)　·　[源码包](https://github.com/free2way/skillx/releases/download/v0.10.0/skillX-0.10.0-source.zip)　·　[SHA-256 校验文件](https://github.com/free2way/skillx/releases/download/v0.10.0/skillX-0.10.0-SHA256.txt)
 
 > 适用于 **Apple Silicon（M 系列）和 macOS 15 或更高版本**，已在 macOS 15.5 测试。桌面版自带 Python 和前端，无需安装开发环境。Intel Mac 暂无安装包，可参考[源码版启动](#源码版启动)。
 
-> **从 v0.6.0 至 v0.8.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
+> **从 v0.6.0 至 v0.9.0 升级**　打开「软件更新」，检查新版并选择「一键升级并重启」。
 
-> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.9.0 后，后续正式版可使用[软件更新](#软件更新)。
+> **从 v0.5.1 或更早版本升级**　请先退出旧版，手动安装本次 DMG。安装 v0.10.0 后，后续正式版可使用[软件更新](#软件更新)。
 
 ## Web 版
 
@@ -25,18 +25,31 @@
 
 ## 账号与同步
 
-1. 在 [Web 版](https://skillx-gilt.vercel.app/web) 或 Mac 版右上角点击「登录 → 没有账号？注册」。用户名为 3 到 32 位英文字母、数字、短横线或下划线，以字母或数字开头，不区分大小写。密码至少 10 位，最多 72 字节。**请用密码管理器保存，当前无法通过邮件找回。**
+1. 在 [Web 版](https://skillx-gilt.vercel.app/web) 或 Mac 版右上角点击「登录 → 没有账号？注册」。用户名为 3 到 32 位英文字母、数字、短横线或下划线，以字母或数字开头，不区分大小写。密码至少 10 位，最多 72 字节。**请保存好密码，并在「账号与安全」中提前设置找回方式。**
 2. 在另一端登录相同账号。打开头像可查看收藏、待下载项和每个技能的最近下载时间。点击购物袋可重新加入下载清单，点击 × 可删除该条下载记录。Web 在生成文件并发起下载后记录时间，无法判断浏览器是否最终保存了文件。
 3. 访客清单独立保留。想把原有公开收藏和清单加入账号，选择「合并本机公开条目」。退出登录后恢复本机视图。登录不会安装技能，也不会启用来源。若桌面版提示条目不可用，请在「官方来源」启用对应厂商。
 4. 打开应用时会提交变更、回到前台时检查更新，并约每 30 秒刷新。也可点击「立即同步」。不同条目独立合并，同一条目以服务器最后收到的更改为准。遇到网络中断，请保持页面打开并等到显示「已同步」再离开。
 
 账号由 Supabase Auth 管理。注册函数把用户名映射到不可投递的内部账号标识，无需提交真实邮箱。公开目录中技能的编号、收藏及清单状态和最近下载时间存储在新加坡项目中，按账号隔离。Web 会话保存在浏览器，Mac 应用会话保存在钥匙串。私有仓库、自定义技能、MCP 凭据和本机路径不参加同步。请在共用设备上退出账号。离线备份沿用本机收藏，不包含账号会话和云端历史。
 
+### 个人中心与账号安全
+
+点击右上角头像，个人中心会显示昵称、用户名、加入日期、收藏和下载记录。「账号与安全」提供以下操作。
+
+- **编辑昵称**。昵称最长 24 个字符。修改后仍使用原用户名登录。
+- **修改密码**。输入当前密码，两次填写新密码，确认后重新登录。改密或找回不会更换账号或删除收藏、下载记录。
+- **绑定或更换邮箱**。输入当前密码和可收信的邮箱，在原窗口填写邮件中的 8 位验证码。验证码 10 分钟有效，最多尝试 5 次。更换时，新地址验证通过后再替代旧地址。邮箱只用于找回，不代替用户名。
+- **一次性恢复码**。验证当前密码后生成，完整内容只显示一次，请存入密码管理器。重新生成会让旧码失效。使用任一方式找回密码后，请重新生成恢复码。
+
+忘记密码时点「登录 → 忘记密码？」。输入已验证的邮箱，查收邮件并填写验证码和新密码。也可以选「使用恢复码找回」，填写用户名、已保存的恢复码和新密码。邮件服务未配置时请使用恢复码。若两种方式均未提前设置，无法自助重置。
+
+绑定邮箱为可选项。Supabase 保存验证过的邮箱和恢复凭证的校验值，Resend 负责投递验证码。应用不会将登录密码或恢复码发送给邮件服务。
+
 **免登录同步**　访客可点云朵图标，在 iCloud Drive 或 OneDrive 等本机同步盘中选择同一专用文件夹。应用为每台设备写入独立的明文 JSON 文件，保存公开技能编号和增删版本。请使用个人目录，访问者能查看和改动清单。云盘客户端负责传输，断开不会删除本机或目录中的数据。最多支持 32 份设备文件。浏览器不支持目录授权时，可以选择「导出清单」和「合并清单文件」手动转移。该方式只同步收藏和待下载项。
 
 ## 三步开始使用
 
-1. 下载并打开 `skillX-0.9.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
+1. 下载并打开 `skillX-0.10.0-macOS-arm64.dmg`，把 **skillX.app** 拖到 **Applications（应用程序）**。升级时先退出旧版并停止旧版服务，再替换应用。
 2. 推出磁盘镜像，从「应用程序」打开 skillX。请先安装再配置带认证的 MCP 服务，客户端需要稳定的应用路径。
 3. 打开「技能市场」，选择安装位置和技能，核对来源、依赖后点「确认安装」。重新打开目标客户端或新建对话。可从技能详情进入[兼容性检测与修复](#兼容性检测与修复)。
 
@@ -49,10 +62,10 @@
 
 ```sh
 cd ~/Downloads
-grep 'macOS-arm64.dmg$' skillX-0.9.0-SHA256.txt | shasum -a 256 -c -
+grep 'macOS-arm64.dmg$' skillX-0.10.0-SHA256.txt | shasum -a 256 -c -
 ```
 
-安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.9.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.9.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
+安装包应显示 `OK`。如果还下载了源码包，可执行 `shasum -a 256 -c skillX-0.10.0-SHA256.txt` 同时核对两个文件。请选择名为 `skillX-0.10.0-source.zip` 的附件，GitHub 自动生成的 Source code 文件有不同的校验值。
 
 </details>
 
@@ -172,7 +185,7 @@ grep 'macOS-arm64.dmg$' skillX-0.9.0-SHA256.txt | shasum -a 256 -c -
 
 ## 源码版启动
 
-下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.9.0/skillX-0.9.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
+下载并解压[源码包](https://github.com/free2way/skillx/releases/download/v0.10.0/skillX-0.10.0-source.zip)，进入解压后的 `skillX` 目录。需要 Python 3.11 或更新版本。可在 macOS 双击「启动 skillX.command」，或在该目录执行以下命令。
 
 ```sh
 python3 -B server.py --port 0 --open
@@ -251,9 +264,11 @@ python3 -B server.py --project /path/to/project --open
 
 ### 自行部署账号服务
 
-官方构建使用 skillX 的 Supabase 项目。自行部署时，请在独立项目依次应用 `supabase/migrations/` 下的 SQL，用自己的项目 URL 和 **publishable key** 替换 `web/supabase.ts` 和 `supabase/functions/register/client.ts`。修改 `vercel.json` 和 `server.py` 的连接白名单，将注册函数中允许的官网来源改为实际域名，再部署 `register` 并重新构建两端。注册是登录前入口，网关关闭 JWT 校验，函数检查公开应用标识、请求格式和注册频率。管理密钥只通过函数的服务端环境读取。禁止把服务端密钥写入前端或提交到仓库。
+官方构建使用 skillX 的 Supabase 项目。自行部署时，请在独立项目依次应用 `supabase/migrations/` 下的 SQL，用自己的项目 URL 和 **publishable key** 替换 `web/supabase.ts` 、`supabase/functions/register/client.ts` 和 `supabase/functions/account/client.ts`。修改 `vercel.json` 和 `server.py` 的连接白名单，将两个函数中允许的官网来源改为实际域名，再部署 `register` 和 `account` 并重新构建两端。注册是登录前入口，网关关闭 JWT 校验，函数检查公开应用标识、请求格式和注册频率。管理密钥只通过函数的服务端环境读取。禁止把服务端密钥写入前端或提交到仓库。
 
-在独立测试项目执行 `tests/library.sql` 可回滚验证两个用户的行级隔离。运行 `LIVE_ACCOUNT=1 node tests/account.mjs` 会在所配项目实际创建随机账号，测试后请清理该测试用户。
+要启用邮件功能，请在 [Resend](https://resend.com/domains) 验证发信子域名，创建仅限该域名的 Sending access 密钥。在 [Supabase Edge Function Secrets](https://supabase.com/dashboard) 保存 `RESEND_API_KEY` 和 `SKILLX_MAIL_FROM`（例如 `skillX <noreply@auth.example.com>`）。不要在 Vercel 或客户端暴露这些值。找回入口允许未登录访问，个人资料、改密、邮箱绑定和生成恢复码由服务端校验会话及相应的密码或验证码。
+
+运行 `deno test --no-lock tests/account_mail_test.ts` 可离线测试验证码流程。在独立测试项目执行 `tests/library.sql` 和 `tests/recovery.sql` 可回滚验证两个用户的行级隔离。运行 `LIVE_ACCOUNT=1 node tests/account.mjs` 会在所配项目实际创建随机账号，测试后请清理该测试用户。
 
 ## 开发与测试
 
@@ -292,7 +307,7 @@ PYTHON=/tmp/skillx-venv/bin/python bash macos/build.sh
 `updates.py` 读取 [GitHub 最新正式版 API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)，只接受 `v主版本.次版本.修订号` 格式。维护者需在原签名 Mac 上用构建虚拟环境运行以下命令，确认签名和升级演练成功后再发布。
 
 ```sh
-/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.9.0-macOS-arm64.dmg
+/tmp/skillx-venv/bin/python macos/sign_update.py skillX-0.10.0-macOS-arm64.dmg
 python3 -B tests/verify_upgrade.py
 ```
 

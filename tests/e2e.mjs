@@ -86,21 +86,21 @@ try {
     if (op === "settings") auto = req.auto;
     if (op === "check") phase = "available";
     if (op === "install") {
-      upgrade = req.version === "0.9.1";
+      upgrade = req.version === "0.10.1";
       phase = "downloading";
     }
     await route.fulfill({
       json: {
         phase,
         auto,
-        current: "0.9.0",
-        latest: "0.9.1",
+        current: "0.10.0",
+        latest: "0.10.1",
         checked: Math.floor(Date.now() / 1000),
         size: 18709232,
         received: 7000000,
         notes:
           "## 本次更新\n- 示例版本说明，用于演示更新界面。\n- 自动验证安装包签名，升级后保留已有技能和设置。",
-        link: "https://github.com/free2way/skillx/releases/tag/v0.9.1",
+        link: "https://github.com/free2way/skillx/releases/tag/v0.10.1",
       },
     });
   });

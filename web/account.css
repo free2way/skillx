@@ -144,3 +144,120 @@
     gap: 5px;
   }
 }
+.acctDialog .profileHead {
+  align-items: center;
+  flex-wrap: nowrap;
+  padding-right: 27px;
+}
+.acctDialog .profileHead > span {
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--panel);
+  font-size: 21px;
+  font-weight: 700;
+  flex: none;
+}
+.profileHead h2 {
+  letter-spacing: -0.3px;
+}
+.acctSection {
+  padding: 4px;
+  background: var(--soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  border-radius: 11px;
+}
+.acctSection button {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 34px;
+  border-radius: 8px;
+  color: var(--sub);
+}
+.acctSection button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.security,
+.recoveryKey {
+  display: grid;
+  min-width: 0;
+  gap: 15px;
+}
+.securityTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.securityTitle button {
+  height: 28px;
+  width: 28px;
+  border-radius: 8px;
+  color: var(--sub);
+  background: var(--soft);
+}
+.securityLinks {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.securityLinks button {
+  display: flex;
+  width: 100%;
+  padding: 14px;
+  gap: 13px;
+  text-align: left;
+  color: var(--accent);
+}
+.securityLinks button + button {
+  border-top: 1px solid var(--edge);
+}
+.securityLinks span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+.securityLinks small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.securityLinks button:hover,
+.securityTitle button:hover {
+  background: var(--soft);
+}
+.recoveryKey code {
+  padding: 15px;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  background: var(--light);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  font:
+    600 16px/1.8 ui-monospace,
+    monospace;
+  user-select: all;
+}
+.security p {
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.acctDialog .acctActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acctDialog .profileNote {
+  color: var(--accent);
+  font-weight: 600;
+}
